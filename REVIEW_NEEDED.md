@@ -13,6 +13,8 @@
 
 ## 公式確認待ち（二次ソースのみで裏が取れていない）
 
+- **JPN154の全154問の唯一解監査**（2026-12-04）: 利用者提供の資料を出典JPN154として収録。構造・回答参照は全件検証し、主要論点と補正5件を公式資料で確認。全問の唯一解を逐問で完全監査したとは扱わない。類似6組の正解の意味は一致。監査原本と記録は非公開sf-exam-dataに保存。既存問題・利用者履歴は保持。
+
 - ✅ 解決済み（2026-09-22）: Agentforce Specialist の公式試験ガイドを確認。
   公式5分野は AI Agents 35% / Prompt Engineering 20% / Data 360 Fundamentals 20% / Development Lifecycle 20% / Multi-Agent Interoperability 5%。現在の `deploy` 10% と `gov` 10% は Development Lifecycle の内部的な学習分類であり、合計20%を維持する。データベース側の設問分類を移行しない限り統合しない。
 

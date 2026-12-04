@@ -323,8 +323,8 @@ let sHint=0,loopMode=false,loopStreak={},loopTotal=0;
 let eQ=[],eCur=0,eAns={},eTimer=null,eSecs=0,eWrongOnly=false,eFlag={},eQTime={};
 let eN=EXAM_N,eTimed=true,eBudget=EXAM_MIN*60;
 let fBm=false,fShuf=true,fMulti=false,fKw='',fWrong=false;
-const SRC_KEYS=['tyson','gen','jpnshiken'];
-const SRC_LABEL={tyson:'タイソン',gen:'生成',jpnshiken:'jpnshiken'};
+const SRC_KEYS=['tyson','gen','jpnshiken','JPN154'];
+const SRC_LABEL={tyson:'タイソン',gen:'生成',jpnshiken:'jpnshiken',JPN154:'JPN154'};
 let srcSel=(function(){try{const v=localStorage.getItem('sfq_src');if(!v||v==='all')return new Set();return new Set(v.split(',').filter(s=>SRC_KEYS.includes(s)));}catch(e){return new Set();}})();
 function saveSrcSel(){try{localStorage.setItem('sfq_src',srcSel.size?Array.from(srcSel).join(','):'all');}catch(e){}}
 function inScope(q){return srcSel.size===0||(q&&srcSel.has(q.source));}

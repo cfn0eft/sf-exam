@@ -653,5 +653,30 @@ t('分野改訂を未設定の資格は従来の時間キーを維持する', ()
   } finally {sandbox.__restoreStore=backup;run('store=__restoreStore;');}
 });
 
+
+t('JPN154: 出典の単独・複数選択と保存、全件への復帰', () => {
+  const backup=run('({allQ,QDATA,srcSel})');
+  const savedSource=run("localStorage.getItem('sfq_src')");
+  try {
+    sandbox.__jpnCatalog=JSON.parse(fs.readFileSync(path.join(__dirname,'../question-catalog.json'),'utf8')).agentforce.items;
+    run("allQ=__jpnCatalog.map(q=>({...q,question:'test',choices:['A','B','C'],answers:['A'],keywords:[],diff:2}));QDATA=allQ;srcSel=new Set();");
+    eq(run("SRC_LABEL.JPN154"),'JPN154');
+    run("setSrcFilter('JPN154')");
+    eq(run('scopedQ().length'),154);
+    ok(run("scopedQ().every(q=>q.source==='JPN154')"));
+    eq(run("localStorage.getItem('sfq_src')"),'JPN154');
+    eq(run("document.getElementById('chip-src-JPN154').getAttribute('aria-pressed')"),'true');
+    eq(run("document.getElementById('src-JPN154-count').textContent"),' 154');
+    run("setSrcFilter('gen')");
+    eq(run('scopedQ().length'),run("allQ.filter(q=>q.source==='gen'||q.source==='JPN154').length"));
+    run("setSrcFilter('all')");
+    eq(run('scopedQ().length'),365);
+    eq(run("localStorage.getItem('sfq_src')"),'all');
+  } finally {
+    sandbox.__jpnBackup=backup;sandbox.__jpnSaved=savedSource;
+    run("allQ=__jpnBackup.allQ;QDATA=__jpnBackup.QDATA;srcSel=__jpnBackup.srcSel;if(__jpnSaved==null)localStorage.removeItem('sfq_src');else localStorage.setItem('sfq_src',__jpnSaved);");
+  }
+});
+
 console.log('\n' + (fail ? '❌ 失敗 ' + fail + '件 / 成功 ' + pass + '件' : '✅ 全 ' + pass + '件成功'));
 process.exit(fail ? 1 : 0);
