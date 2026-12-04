@@ -10,7 +10,7 @@
 ![Authentication](https://img.shields.io/badge/問題配信-認証必須-5A0FC8)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth_+_Firestore-FFCA28?logo=firebase&logoColor=black)
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-deployed-222?logo=github)
-![Questions](https://img.shields.io/badge/総問題数-2364-1f6feb)
+![Questions](https://img.shields.io/badge/総問題数-2559-1f6feb)
 ![Static Site](https://img.shields.io/badge/site-static-success)
 
 </div>
@@ -44,12 +44,15 @@
 | ☁️ | **クラウド同期** | 簡易 ID/PW でログインすると進捗を端末間で同期（任意・Firebase） |
 | 🔐 | **アクセス承認制** | 管理者が承認したアカウントだけ問題にアクセス可（ホワイトリスト）。未承認は承認待ち画面でお名前を入力して利用申請できる |
 | 👑 | **管理者ビュー** | 全アカウントの進捗・統計を集約。承認/停止/却下/削除、新規申請の通知バッジ、フィードバック集約、CSV/JSON 書き出し |
-| 🏷️ | **出典フィルタ** | 「タイソンブログ / jpnshiken / AI 生成」を複数選択で切り替え。学習・試験・SRS・復習すべてに反映 |
+| 🏷️ | **出典フィルタ** | 「タイソンブログ / jpnshiken / AI 生成 / JPN154」を複数選択で切り替え。学習・試験・SRS・復習すべてに反映 |
 | 🌙 | **その他** | ダークモード / 未回答・自信なしフィルタ / 個人メモ / 選択肢シャッフル / キーボードショートカット |
 
 ---
 
 ## 📚 収録資格
+
+2026年12月4日にAgentforce Specialistの全365問（JPN154の154問を含む）を現行公式資料と逐問照合しました。正答・唯一解・解説・適用条件・分類を見直し、直前対策、用語集、比較表、設定マップも更新しました。公式試験ガイドはSpring ’26・6分野・合格72%。問題ID、JPN154出典、用語の進捗キーを維持し、分野再分類前の学習時間は旧分類として保持します。
+
 
 | 資格 | 試験コード | 問題数 | 分野 | 用語 | 授業 | 合格ライン |
 |---|---|---:|---:|---:|---:|---:|

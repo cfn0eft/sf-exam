@@ -13,10 +13,9 @@
 
 ## 公式確認待ち（二次ソースのみで裏が取れていない）
 
-- **JPN154の全154問の唯一解監査**（2026-12-04）: 利用者提供の資料を出典JPN154として収録。構造・回答参照は全件検証し、主要論点と補正5件を公式資料で確認。全問の唯一解を逐問で完全監査したとは扱わない。類似6組の正解の意味は一致。監査原本と記録は非公開sf-exam-dataに保存。既存問題・利用者履歴は保持。
+- ✅ 解決済み（2026-12-04）: JPN154全154問と既存211問の合計365問を逐問照合。設問・全選択肢・正答・解説・唯一解・現行条件・出典・分野を確認し、非公開sf-exam-data/audits/agentforce-review-2026-12-04.jsonに各問の根拠と確認後ハッシュを保存。資料番号・出典・問題IDを保持。三択154問は資料形式を維持。
 
-- ✅ 解決済み（2026-09-22）: Agentforce Specialist の公式試験ガイドを確認。
-  公式5分野は AI Agents 35% / Prompt Engineering 20% / Data 360 Fundamentals 20% / Development Lifecycle 20% / Multi-Agent Interoperability 5%。現在の `deploy` 10% と `gov` 10% は Development Lifecycle の内部的な学習分類であり、合計20%を維持する。データベース側の設問分類を移行しない限り統合しない。
+- ✅ 再確認（2026-12-04）: 現行Agentforce Specialist公式試験ガイド005298924はSpring26を対象とし、6分野（AI Agents35 / Prompt Engineering20 / Data360 Fundamentals20 / Testing Deployment Maintenance10 / Governance Observability10 / Multi-Agent Orchestration5）。以前の5分野という確認記録を訂正。現在のアプリ比率と一致。
 
 - **2027-02-01 廃止の24資格に当サイトの8資格が含まれていないか**（未確認）
   二次ソースでは Administrator / Advanced Admin / Platform App Builder / Platform Developer I・II は残留と明記。Sharing and Visibility Architect・Experience Cloud Consultant は廃止リストに見当たらないが、完全なリストは未確認。

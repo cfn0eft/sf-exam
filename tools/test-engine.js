@@ -627,7 +627,7 @@ t('分野改訂: 過去の学習時間を保持し、新しい分野の時間と
 t('分野改訂: 時間の弱点コメントも新分類と旧分類を区別する', () => {
   sandbox.__insightBackup=run('({store,DOMAIN_TIME_PREFIX,DOMAIN_LEGACY_TIME,DOMAIN_DEFS,DOMAIN_BY})');
   try {
-    for(const [slug,code] of [['service-cloud','analytics'],['sales-cloud','data']]){
+    for(const [slug,code] of [['service-cloud','analytics'],['sales-cloud','data'],['agentforce','prompt']]){
       sandbox.__insightDom=JSON.parse(fs.readFileSync(path.join(__dirname,'../certifications/'+slug+'/data/domains.json'),'utf8'));
       sandbox.__insightCode=code;
       run('DOMAIN_DEFS=__insightDom.domains;buildDomainIndex();DOMAIN_TIME_PREFIX=__insightDom.timeKeyPrefix;DOMAIN_LEGACY_TIME=Object.fromEntries(__insightDom.legacyTimeDomains.map(d=>[d.code,d]));store={hist:{},time:{tot:300,dom:{strat:{sec:90,n:3}},hour:{}}};');
@@ -641,6 +641,25 @@ t('分野改訂: 時間の弱点コメントも新分類と旧分類を区別す
   } finally {
     run('store=__insightBackup.store;DOMAIN_TIME_PREFIX=__insightBackup.DOMAIN_TIME_PREFIX;DOMAIN_LEGACY_TIME=__insightBackup.DOMAIN_LEGACY_TIME;DOMAIN_DEFS=__insightBackup.DOMAIN_DEFS;DOMAIN_BY=__insightBackup.DOMAIN_BY;');
     for(const key of ['__insightBackup','__insightDom','__insightCode','__insightLegacy'])delete sandbox[key];
+  }
+});
+
+t('Agentforce分野再分類: 旧集計を保持し、新しい学習時間を分離する', () => {
+  sandbox.__afTimeBackup=run('({store,DOMAIN_TIME_PREFIX,DOMAIN_LEGACY_TIME,DOMAIN_DEFS,DOMAIN_BY})');
+  try {
+    sandbox.__afTimeDom=JSON.parse(fs.readFileSync(path.join(__dirname,'../certifications/agentforce/data/domains.json'),'utf8'));
+    run("DOMAIN_DEFS=__afTimeDom.domains;buildDomainIndex();DOMAIN_TIME_PREFIX=__afTimeDom.timeKeyPrefix;DOMAIN_LEGACY_TIME=Object.fromEntries(__afTimeDom.legacyTimeDomains.map(d=>[d.code,d]));store={hist:{26:{c:2,w:1}},bm:{26:true},time:{tot:90,dom:{gov:{sec:90,n:3}},hour:{}}};");
+    run("recStudyTime('prompt',true,30);save();");
+    eq(run('store.time.dom.gov.sec'),90);
+    eq(run("store.time.dom['agentforce2612:prompt'].sec"),30);
+    eq(run('store.time.tot'),120);
+    eq(run('store.hist[26].c'),2);eq(run('store.bm[26]'),true);
+    ok(run("timeHTML().includes('旧分類: ガバナンスと可観測性')"));
+    run('window.__setStore(JSON.parse(localStorage.getItem(SKEY)));');
+    eq(run('store.time.dom.gov.sec'),90);
+    eq(run("store.time.dom['agentforce2612:prompt'].sec"),30);
+  } finally {
+    run('store=__afTimeBackup.store;DOMAIN_TIME_PREFIX=__afTimeBackup.DOMAIN_TIME_PREFIX;DOMAIN_LEGACY_TIME=__afTimeBackup.DOMAIN_LEGACY_TIME;DOMAIN_DEFS=__afTimeBackup.DOMAIN_DEFS;DOMAIN_BY=__afTimeBackup.DOMAIN_BY;');
   }
 });
 

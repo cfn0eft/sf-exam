@@ -1,34 +1,34 @@
 [
-{
-  "title": "生成AI / Agentforce の有効化",
-  "content": "**場所**: セットアップ → クイック検索で「Einstein」または「Agentforce」\n\n生成AI機能（Einstein Generative AI）と Agentforce を有効化します。多くの機能はここでオンにしてから各ビルダーが使えるようになります。\n\n**ポイント**: 機能が見当たらないときは、まず有効化とライセンス・権限セットの割り当てを確認する。"
-},
-{
-  "title": "エージェントの作成（Agent Builder / Agentforce Studio）",
-  "content": "**場所**: セットアップ → クイック検索で「Agents」/「Agentforce Studio」\n\nエージェントを作成し、トピック（業務範囲）とアクション（処理）、自然言語の指示を構成します。Agentforce Studio から作成・テスト・管理・最適化まで行えます。\n\n**ポイント**: 標準トピック/アクションを活用し、足りない処理だけカスタム（Flow・Apex・プロンプト）で追加する。"
-},
-{
-  "title": "プロンプトテンプレート（Prompt Builder）",
-  "content": "**場所**: セットアップ → クイック検索で「Prompt Builder」\n\nプロンプトテンプレートを作成・グラウンディング・テストし、保存して**有効化**します。種別は 項目生成 / レコード要約 / 営業メール / Flex。\n\n**ポイント**: 利用には有効化が必要。アクセスは権限で制御。"
-},
-{
-  "title": "データライブラリ（グラウンディング）",
-  "content": "**場所**: セットアップ → クイック検索で「Data Library」（または Agentforce の設定内）\n\nナレッジ記事やファイルを取り込み、検索インデックスとリトリーバーを生成して、エージェント/プロンプトの根拠にします。\n\n**ポイント**: 設定直後は**検索インデックスが Ready になるまで待つ**。リトリーバー名の接頭辞（KA_／File_）でソースを判別。"
-},
-{
-  "title": "Einstein Trust Layer の設定",
-  "content": "**場所**: セットアップ → クイック検索で「Einstein Trust Layer」\n\nデータマスキングや毒性検出、監査などの安全機能を確認・構成します。送信データはモデルの学習に使われません（ゼロデータ保持）。\n\n**ポイント**: LLM向けマスキングはエージェントでは無効、埋め込み機能（Service Replies 等）では設定可能。"
-},
-{
-  "title": "モデルの選択・管理（Model Playground / Einstein Studio）",
-  "content": "**場所**: セットアップ → クイック検索で「Einstein」→ モデル関連、または Einstein Studio\n\nモデルプレイグラウンドで基盤モデルを試して選び、Einstein Studio（Model Builder）で独自モデルを取り込み（BYOM）ます。\n\n**ポイント**: 組織ポリシーに応じて利用可能なモデルを管理し、特定モデルの利用を制限できる。"
-},
-{
-  "title": "Testing Center（エージェントの検証）",
-  "content": "**場所**: セットアップ → クイック検索で「Testing Center」（または Agent Builder の Batch Test）\n\nCSVテンプレートや生成AIでテストケースを用意し、エージェントの応答・選択アクションをまとめて評価します。\n\n**ポイント**: 公開前に評価して、想定外の挙動を洗い出す。"
-},
-{
-  "title": "チャネル接続（Messaging / 音声）",
-  "content": "**場所**: セットアップ → クイック検索で「Messaging」など各チャネルの設定\n\nサービスエージェントを Web チャット・アプリ内・メール・音声などのチャネルに接続して顧客に提供します。\n\n**ポイント**: エージェントは複数チャネルに接続可能。実行ユーザー（指定/ゲスト）の権限でデータにアクセス。"
-}
+  {
+    "title": "生成AI / Agentforce の有効化",
+    "content": "| 項目 | 設定・確認する内容 |\n|---|---|\n| 場所 | SetupのEinstein・Agentforce設定。新しい組織やリリースによっては既定で有効です。 |\n| 構成と条件 | ライセンス、Einstein Generative AI、Agentforce、必要なData 360の構成と利用者権限を確認します。機能が見当たらない場合は権限・対応環境・提供条件を調べます。 |\n\n> [公式資料](https://help.salesforce.com/s/articleView?id=ai.agent_employee_agent_setup.htm&language=en_US&type=5)"
+  },
+  {
+    "title": "エージェントの作成（Agent Builder / Agentforce Studio）",
+    "content": "| 項目 | 設定・確認する内容 |\n|---|---|\n| 場所 | App Launcher → Agentforce Studio → Agents。旧BuilderにはSetupからの経路もあります。 |\n| 構成と条件 | 新しいBuilderではCanvas ViewとScript Viewで同じAgent Scriptを扱い、サブエージェント・ツール・アクション・変数・条件を構成します。自然言語の指示と、runなどの明示的な制御を使い分けます。旧トピックの設定を単に名称だけ置換したものとは扱いません。 |\n\n> [公式資料](https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-flow.html)"
+  },
+  {
+    "title": "プロンプトテンプレート（Prompt Builder）",
+    "content": "| 項目 | 設定・確認する内容 |\n|---|---|\n| 場所 | Setup → Prompt Builder。 |\n| 構成と条件 | 作成・リソースによるグラウンディング・テスト・保存・有効化を行います。項目生成、Record Summary、Sales Email、Flexは代表的な種別です。作成管理はPrompt Template Manager、Builder外の実行はPrompt Template Userなど、利用先の権限も確認します。 |\n\n> [公式資料](https://help.salesforce.com/s/articleView?id=prompt_builder_enable.htm&language=en_US&type=5)"
+  },
+  {
+    "title": "データライブラリ（グラウンディング）",
+    "content": "| 項目 | 設定・確認する内容 |\n|---|---|\n| 場所 | AgentforceのData Library設定。 |\n| 構成と条件 | ライブラリごとに一つのソース種別を選び、作成後に種別は変更できません。Knowledgeやファイルから根拠を取得する場合は、取り込み・インデックス・レトリーバー・対応アクションの割当てと動作を確認します。設定直後に検索できるとは限りません。名前の接頭辞だけで用途を判断せず、ソース設定を確認します。 |\n\n> [公式資料](https://help.salesforce.com/s/articleView?id=ai.data_library_choose_data_source.htm&language=en_US&type=5)"
+  },
+  {
+    "title": "Einstein Trust Layer の設定",
+    "content": "| 項目 | 設定・確認する内容 |\n|---|---|\n| 場所 | Setup → Einstein Trust Layer。 |\n| 構成と条件 | Einstein Generative AIとData 360の構成などの前提を確認します。AgentforceではLLM向けマスキングは無効で、対応する埋め込み生成AI機能では設定可能です。外部LLMプロバイダーの保持・学習に関する保護と、Salesforceに保存する監査ログは区別します。 |\n\n> [公式資料](https://help.salesforce.com/s/articleView?id=ai.generative_ai_trust_setup.htm&language=en_US&type=5)"
+  },
+  {
+    "title": "モデルの選択・管理（Model Playground / Einstein Studio）",
+    "content": "| 項目 | 設定・確認する内容 |\n|---|---|\n| 場所 | Data 360のAI Models（旧Einstein Studio）→ Model Playground。 |\n| 構成と条件 | 基盤モデルの構成を作り、対応するパラメーターで応答を比較します。外部の基盤LLMを接続する機能はBYOLLM。任意の外部モデルが無条件に使えるわけではなく、プロバイダー対応・ネットワーク・権限・データ取扱条件を確認します。 |\n\n> [公式資料](https://help.salesforce.com/s/articleView?id=data.c360_a_ai_byom_connect_model.htm&language=en_US&type=5)"
+  },
+  {
+    "title": "Testing Center（エージェントの検証）",
+    "content": "| 項目 | 設定・確認する内容 |\n|---|---|\n| 場所 | Agentforce Studio → Testing Center。旧SetupのTesting CenterやBuilderのプレビューとは区別します。 |\n| 構成と条件 | ターン単位のアクション・応答評価、会話全体の評価など、要件に合うテストを構成します。カスタムスコアラーの対応範囲も確認します。アクションによるデータ変更を考慮し、Sandboxなどで本番に影響しない検証を行います。Testing Centerのテストが従量対象外でもData 360クエリは計測されます。 |\n| 補足 | Studio画面のカスタムスコアラーはターン単位です。新Testing APIでは会話単位も対応します。利用する画面・APIを明確にして評価を設計します。 |\n\n> [公式資料](https://help.salesforce.com/s/articleView?id=ai.agent_testing_center_considerations.htm&language=en_US&type=5)"
+  },
+  {
+    "title": "チャネル接続（Messaging / 音声）",
+    "content": "| 項目 | 設定・確認する内容 |\n|---|---|\n| 場所 | Messaging、Email、Voiceなど対応チャネルの設定とエージェント接続。 |\n| 構成と条件 | 必要なチャネルごとに利用条件・ルーティング・有人引継ぎを構成します。Serviceエージェントは専用Agent Userなど、接続チャネルに適用される実行主体を確認します。会話中の顧客本人の権限が常にそのまま使われるとは限りません。対象の本人確認、共有、項目権限も必要です。 |\n\n> [公式資料](https://help.salesforce.com/s/articleView?id=ai.agent_user.htm&language=en_US&type=5)"
+  }
 ]

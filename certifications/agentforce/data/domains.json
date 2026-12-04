@@ -1,10 +1,73 @@
 {
   "domains": [
-    { "code": "agents",  "name": "AIエージェント",             "weight": 35, "emoji": "🤖" },
-    { "code": "prompt",  "name": "プロンプトエンジニアリング", "weight": 20, "emoji": "✍️" },
-    { "code": "data360", "name": "Data 360 の基礎",            "weight": 20, "emoji": "🗄️" },
-    { "code": "deploy",  "name": "テスト・デプロイ・維持",     "weight": 10, "emoji": "🚀" },
-    { "code": "gov",     "name": "ガバナンスと可観測性",       "weight": 10, "emoji": "🛡️" },
-    { "code": "orch",    "name": "マルチエージェント連携",     "weight": 5,  "emoji": "🔗" }
+    {
+      "code": "agents",
+      "name": "AIエージェント",
+      "weight": 35,
+      "emoji": "🤖"
+    },
+    {
+      "code": "prompt",
+      "name": "プロンプトエンジニアリング",
+      "weight": 20,
+      "emoji": "✍️"
+    },
+    {
+      "code": "data360",
+      "name": "Data 360 の基礎",
+      "weight": 20,
+      "emoji": "🗄️"
+    },
+    {
+      "code": "deploy",
+      "name": "テスト・デプロイ・維持",
+      "weight": 10,
+      "emoji": "🚀"
+    },
+    {
+      "code": "gov",
+      "name": "ガバナンスと可観測性",
+      "weight": 10,
+      "emoji": "🛡️"
+    },
+    {
+      "code": "orch",
+      "name": "マルチエージェント連携",
+      "weight": 5,
+      "emoji": "🔗"
+    }
+  ],
+  "timeKeyPrefix": "agentforce2612:",
+  "legacyTimeDomains": [
+    {
+      "code": "agents",
+      "name": "旧分類: AIエージェント",
+      "emoji": "🤖"
+    },
+    {
+      "code": "prompt",
+      "name": "旧分類: プロンプトエンジニアリング",
+      "emoji": "✍️"
+    },
+    {
+      "code": "data360",
+      "name": "旧分類: Data 360 の基礎",
+      "emoji": "🗄️"
+    },
+    {
+      "code": "deploy",
+      "name": "旧分類: テスト・デプロイ・維持",
+      "emoji": "🚀"
+    },
+    {
+      "code": "gov",
+      "name": "旧分類: ガバナンスと可観測性",
+      "emoji": "🛡️"
+    },
+    {
+      "code": "orch",
+      "name": "旧分類: マルチエージェント連携",
+      "emoji": "🔗"
+    }
   ]
 }

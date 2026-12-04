@@ -1,4 +1,9 @@
 window.SFQ_CHANGELOG = [
+  {id:'2026-12-04-agentforce-review', date:'2026-12-04', title:'Agentforce全365問と教材を見直しました', items:[
+    '📖 公式資料で全365問を確認し、正答・解説・適用条件と分野分類を更新しました。JPN154の154問も対象です',
+    '🧭 現行試験の6分野・合格ライン72%に合わせ、直前対策・用語集・比較表・設定マップを更新しました',
+    '🔄 新旧Builder・Testing API・マスキングの適用範囲を整理しました。問題IDと学習履歴は引き続き利用できます'
+  ]},
   {id:'2026-12-04-jpn154', date:'2026-12-04', title:'AgentforceにJPN154の154問を追加', items:[
     '📕 Agentforce Specialistに154問を追加しました。出題設定で「JPN154」を選ぶと今回の問題だけを学習できます',
     '📚 Agentforce Specialistは計365問になりました。既存の学習履歴・ブックマークは引き続き利用できます'
