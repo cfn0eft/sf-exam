@@ -1,0 +1,33 @@
+[
+  {
+    "chapter": "統合の取得と監視",
+    "terms": [
+      {
+        "title": "UI API",
+        "jaName": "UI API",
+        "enName": "",
+        "definition": "UI APIはレコードデータとレイアウト・項目等のUIメタデータを取得し、権限を反映した独自画面の構築を支援する。汎用RESTやStreamingとは目的が異なる。",
+        "examPoints": [
+          "画面を再現する要件か、単にレコードを処理する要件かを分ける",
+          "UIメタデータ取得とイベント購読は別の役割"
+        ],
+        "questions": [
+          1
+        ]
+      },
+      {
+        "title": "Bulk APIの監視",
+        "jaName": "Bulk APIの監視",
+        "enName": "",
+        "definition": "Bulk API1.0はジョブ/バッチの状態と各行の結果を確認する。Completedだけで全行成功とは判断せず、結果ファイルとエラーを確認する。",
+        "examPoints": [
+          "Bulk API2.0に1.0と同じバッチ管理APIを当てはめない",
+          "監視・再試行・重複防止を実装計画に含める"
+        ],
+        "questions": [
+          2
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "domains": [
+    {
+      "code": "model",
+      "name": "データモデリングとデータベース設計",
+      "weight": 25,
+      "emoji": "📘"
+    },
+    {
+      "code": "master",
+      "name": "マスターデータ管理",
+      "weight": 5,
+      "emoji": "📘"
+    },
+    {
+      "code": "manage",
+      "name": "Salesforceデータ管理",
+      "weight": 25,
+      "emoji": "📘"
+    },
+    {
+      "code": "governance",
+      "name": "データガバナンス",
+      "weight": 10,
+      "emoji": "📘"
+    },
+    {
+      "code": "volume",
+      "name": "大規模データの考慮事項",
+      "weight": 20,
+      "emoji": "📘"
+    },
+    {
+      "code": "migration",
+      "name": "データ移行",
+      "weight": 15,
+      "emoji": "📘"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "domains": [
+    {
+      "code": "security",
+      "name": "セキュリティとアクセス",
+      "weight": 20,
+      "emoji": "📘"
+    },
+    {
+      "code": "objects",
+      "name": "オブジェクトとアプリケーション",
+      "weight": 19,
+      "emoji": "📘"
+    },
+    {
+      "code": "audit",
+      "name": "監査と監視",
+      "weight": 10,
+      "emoji": "📘"
+    },
+    {
+      "code": "cloud",
+      "name": "クラウドアプリケーション",
+      "weight": 11,
+      "emoji": "📘"
+    },
+    {
+      "code": "data",
+      "name": "データと分析管理",
+      "weight": 13,
+      "emoji": "📘"
+    },
+    {
+      "code": "deploy",
+      "name": "環境管理とデプロイ",
+      "weight": 7,
+      "emoji": "📘"
+    },
+    {
+      "code": "automation",
+      "name": "プロセス自動化",
+      "weight": 20,
+      "emoji": "📘"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "domains": [
+    {
+      "code": "types",
+      "name": "変数・型・コレクション",
+      "weight": 23,
+      "emoji": "📘"
+    },
+    {
+      "code": "objects",
+      "name": "オブジェクト・関数・クラス",
+      "weight": 25,
+      "emoji": "📘"
+    },
+    {
+      "code": "browser",
+      "name": "ブラウザーとイベント",
+      "weight": 17,
+      "emoji": "📘"
+    },
+    {
+      "code": "debug",
+      "name": "デバッグとエラー処理",
+      "weight": 7,
+      "emoji": "📘"
+    },
+    {
+      "code": "async",
+      "name": "非同期プログラミング",
+      "weight": 13,
+      "emoji": "📘"
+    },
+    {
+      "code": "server",
+      "name": "サーバー側JavaScript",
+      "weight": 8,
+      "emoji": "📘"
+    },
+    {
+      "code": "testing",
+      "name": "テスト",
+      "weight": 7,
+      "emoji": "📘"
+    }
+  ]
+}

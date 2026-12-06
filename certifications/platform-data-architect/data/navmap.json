@@ -1,0 +1,6 @@
+[
+  {
+    "title": "公式資料と設定の入口",
+    "content": "| 入口 | 確認内容 |\n|---|---|\n| イベントの取得 | 公式Event Monitoringドキュメントと対応イベント一覧 |\n| 大量ロードの監視 | [設定] > [一括データロードジョブ] / Bulk APIの結果 |\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298972&language=en_US&type=1) / [資料2](https://trailhead.salesforce.com/content/learn/modules/event-log-files-quick-look/access-and-use-your-event-log-files) / [資料3](https://developer.salesforce.com/docs/platform/object-reference/references/eventlogfile-supported-event-types/object-eventlogfile-packageinstall.html) / [資料4](https://www.salesforce.com/partners/become-an-isv-partner/) / [資料5](https://developer.salesforce.com/docs/platform/api-asynch/guide/datafiles-organize-data.html)"
+  }
+]

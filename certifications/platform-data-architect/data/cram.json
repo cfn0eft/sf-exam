@@ -1,0 +1,10 @@
+[
+  {
+    "title": "試験の概要と学習範囲",
+    "content": "公式ガイドでは採点対象60問、非採点問題は最大5問、105分、合格58%。対象リリースはSpring 23です。\n\n現在の収録は30問です。出題範囲すべての網羅や本番1回分の在庫がそろっていることは意味しません。\n\n| 分野 | 比率 |\n|---|---|\n| データモデリングとデータベース設計 | 25% |\n| マスターデータ管理 | 5% |\n| Salesforceデータ管理 | 25% |\n| データガバナンス | 10% |\n| 大規模データの考慮事項 | 20% |\n| データ移行 | 15% |\n\n[公式試験ガイド](https://help.salesforce.com/s/articleView?id=005298972&language=en_US&type=1)\n\n追加予定の資格です。ここにある学習補助は一部の論点を確認するもので、公式範囲の全教材が完成したことを示しません。"
+  },
+  {
+    "title": "収録範囲の確認ポイント",
+    "content": "### 利用者操作の監査\n\nEvent Monitoringはログイン・ログアウト・ファイル取得・パッケージ導入等の対応イベントを確認する。項目履歴や設定監査証跡とは対象が異なる。\n\n- イベント種別・提供間隔・保持期間とライセンスを確認\n- 全操作が同じイベント・同じタイミングで取得できると仮定しない\n\n### 親レコードのロック競合\n\n複数のロードジョブで同じ親を参照する子を同時更新すると親ロックが競合することがある。親キーで投入データを整理し、同じ親を同一ジョブへまとめる等で競合を減らす。\n\n- Bulk API2の内部バッチはサービスが管理する\n- 親キーで整理しても他処理との競合まで完全にはなくならない\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298972&language=en_US&type=1) / [資料2](https://trailhead.salesforce.com/content/learn/modules/event-log-files-quick-look/access-and-use-your-event-log-files) / [資料3](https://developer.salesforce.com/docs/platform/object-reference/references/eventlogfile-supported-event-types/object-eventlogfile-packageinstall.html) / [資料4](https://www.salesforce.com/partners/become-an-isv-partner/) / [資料5](https://developer.salesforce.com/docs/platform/api-asynch/guide/datafiles-organize-data.html)"
+  }
+]

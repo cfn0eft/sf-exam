@@ -1,0 +1,10 @@
+[
+  {
+    "title": "試験の概要と学習範囲",
+    "content": "公式ガイドでは採点対象60問、非採点問題は最大5問、120分、合格70%。対象リリースはWinter 24です。\n\n現在の収録は41問です。出題範囲すべての網羅や本番1回分の在庫がそろっていることは意味しません。\n\n| 分野 | 比率 |\n|---|---|\n| 開発者の高度な基礎 | 15% |\n| 自動化・ロジック・統合 | 27% |\n| ユーザーインターフェース | 20% |\n| テスト・デバッグ・デプロイ | 20% |\n| パフォーマンス | 18% |\n\n[公式試験ガイド](https://help.salesforce.com/s/articleView?id=005298967&language=en_US&type=1)\n\n追加予定の資格です。ここにある学習補助は一部の論点を確認するもので、公式範囲の全教材が完成したことを示しません。"
+  },
+  {
+    "title": "収録範囲の確認ポイント",
+    "content": "### 再現可能なテストデータ\n\nTest.loadDataでCSV静的リソースからデータを作成でき、自作のデータファクトリーも利用できる。テストは組織内の業務データや固定Idに依存させない。\n\n- loadDataには型トークンと静的リソース名を渡す\n- ファクトリーのメソッドは実装済みの自作コードで、標準のDatabaseメソッドではない\n\n### Metadata APIとデータAPI\n\nMetadata APIは設定・カスタマイズを取得/配置/変更する。レコードのCRUDや大量データの移行には対応するREST/SOAP/Bulk API等を選ぶ。\n\n- retrieveとdeployの方向を区別する\n- Metadata APIのdeployでは指定したテストも実行できる\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298967&language=en_US&type=1) / [資料2](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-load-data.html) / [資料3](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-best-practices.html) / [資料4](https://developer.salesforce.com/docs/platform/api-metadata/guide/meta-intro.html)"
+  }
+]

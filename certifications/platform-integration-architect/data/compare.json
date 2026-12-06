@@ -1,0 +1,6 @@
+[
+  {
+    "title": "学習範囲内の使い分け",
+    "content": "| 要件 | 候補 |\n|---|---|\n| レコードと画面メタデータをまとめて取得 | UI API |\n| 大量データの非同期取込 | Bulk API等 |\n| 完了の判定 | 状態に加え各行の成功・失敗結果を確認 |\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298980&language=en_US&type=1) / [資料2](https://developer.salesforce.com/docs/platform/user-interface/guide/ui-api-get-started) / [資料3](https://developer.salesforce.com/docs/platform/api-asynch/guide/asynch-api-batches-get-info.html) / [資料4](https://developer.salesforce.com/docs/platform/api-asynch/guide/asynch-api-batches-get-results.html)"
+  }
+]

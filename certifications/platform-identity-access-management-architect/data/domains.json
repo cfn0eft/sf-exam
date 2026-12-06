@@ -1,0 +1,40 @@
+{
+  "domains": [
+    {
+      "code": "concepts",
+      "name": "ID管理の概念",
+      "weight": 17,
+      "emoji": "📘"
+    },
+    {
+      "code": "thirdparty",
+      "name": "外部IDの受け入れ",
+      "weight": 21,
+      "emoji": "📘"
+    },
+    {
+      "code": "provider",
+      "name": "SalesforceをIDプロバイダーとして利用",
+      "weight": 17,
+      "emoji": "📘"
+    },
+    {
+      "code": "access",
+      "name": "アクセス管理のベストプラクティス",
+      "weight": 15,
+      "emoji": "📘"
+    },
+    {
+      "code": "identity",
+      "name": "Salesforce Identity",
+      "weight": 12,
+      "emoji": "📘"
+    },
+    {
+      "code": "community",
+      "name": "パートナー・顧客サイト",
+      "weight": 18,
+      "emoji": "📘"
+    }
+  ]
+}

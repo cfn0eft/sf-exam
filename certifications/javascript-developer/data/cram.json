@@ -1,0 +1,10 @@
+[
+  {
+    "title": "試験の概要と学習範囲",
+    "content": "公式ガイドでは採点対象60問、非採点問題は最大5問、105分、合格65%。対象リリースはSummer 22です。\n\n現在の収録は2問です。出題範囲すべての網羅や本番1回分の在庫がそろっていることは意味しません。\n\n| 分野 | 比率 |\n|---|---|\n| 変数・型・コレクション | 23% |\n| オブジェクト・関数・クラス | 25% |\n| ブラウザーとイベント | 17% |\n| デバッグとエラー処理 | 7% |\n| 非同期プログラミング | 13% |\n| サーバー側JavaScript | 8% |\n| テスト | 7% |\n\n[公式試験ガイド](https://help.salesforce.com/s/articleView?id=005298945&language=en_US&type=1)\n\n追加予定の資格です。ここにある学習補助は一部の論点を確認するもので、公式範囲の全教材が完成したことを示しません。"
+  },
+  {
+    "title": "収録範囲の確認ポイント",
+    "content": "### JSON変換\n\nJSON.stringifyは値をJSON文字列にし、JSON.parseはJSON文字列からJavaScriptの値へ戻す。独自のserialize/deserializeメソッドと混同しない。\n\n- JSONに表せる値とJavaScriptの全ての値は同一ではない\n- 保存・読込の両方向を区別する\n\n### アクセシブルなロケーター\n\nPlaywrightでroleとアクセシブルな名前を使うロケーターは、見た目のCSSクラスだけを指定するロケーターよりUIの意味に沿って要素を特定できる。\n\n- buttonとlinkの役割を区別する\n- ボタンの見える名前とCSSクラスは別の情報\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298945&language=en_US&type=1) / [資料2](https://tc39.es/ecma262/multipage/structured-data.html#sec-json-object) / [資料3](https://playwright.dev/docs/locators#locate-by-role)"
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "domains": [
+    {
+      "code": "resources",
+      "name": "リソース管理",
+      "weight": 16,
+      "emoji": "📘"
+    },
+    {
+      "code": "work",
+      "name": "作業指示管理",
+      "weight": 23,
+      "emoji": "📘"
+    },
+    {
+      "code": "schedule",
+      "name": "スケジュールと最適化",
+      "weight": 28,
+      "emoji": "📘"
+    },
+    {
+      "code": "mobile",
+      "name": "モバイルの構成",
+      "weight": 10,
+      "emoji": "📘"
+    },
+    {
+      "code": "inventory",
+      "name": "在庫管理",
+      "weight": 8,
+      "emoji": "📘"
+    },
+    {
+      "code": "assets",
+      "name": "資産管理",
+      "weight": 5,
+      "emoji": "📘"
+    },
+    {
+      "code": "maintenance",
+      "name": "メンテナンス計画",
+      "weight": 5,
+      "emoji": "📘"
+    },
+    {
+      "code": "security",
+      "name": "権限と共有",
+      "weight": 5,
+      "emoji": "📘"
+    }
+  ]
+}

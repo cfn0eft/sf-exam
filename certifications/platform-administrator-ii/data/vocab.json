@@ -1,0 +1,33 @@
+[
+  {
+    "chapter": "高度な管理の判断",
+    "terms": [
+      {
+        "title": "Sandboxのマスキング",
+        "jaName": "Sandboxのマスキング",
+        "enName": "",
+        "definition": "テスト用Sandboxでも、本番の機密値をそのままテスターへ見せる要件とは限らない。必要なレコードと関連を維持しながらData Mask & Seed等で対応項目の実値を置き換える。",
+        "examPoints": [
+          "リフレッシュだけでは本番の機密値もコピーされる",
+          "従来のData Mask管理パッケージと現行機能の手順を区別する"
+        ],
+        "questions": [
+          1
+        ]
+      },
+      {
+        "title": "全件参照とFLS",
+        "jaName": "全件参照とFLS",
+        "enName": "",
+        "definition": "View All Dataは共有を上書きする広い参照権限。対象者だけに権限セット等で付与できるが、項目の参照権限とは別に評価する。",
+        "examPoints": [
+          "単一オブジェクトならView All Records等で範囲を限定する",
+          "全件参照のためにOWDを全員へ開く必要はない"
+        ],
+        "questions": [
+          2
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {
+    "title": "公式資料と設定の入口",
+    "content": "| 入口 | 確認内容 |\n|---|---|\n| データ保護 | [設定] > Data Mask & Seed等の契約済み機能 |\n| 参照権限 | [設定] > [権限セット] / オブジェクト権限・項目権限 |\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298969&language=en_US&type=1) / [資料2](https://help.salesforce.com/s/articleView?id=platform.data_mask_and_seed.htm&language=en_US&type=5) / [資料3](https://trailhead.salesforce.com/content/learn/modules/salesforce-data-mask/get-to-know-salesforce-data-mask) / [資料4](https://help.salesforce.com/s/articleView?id=platform.users_profiles_view_all_mod_all.htm&language=en_US&type=5)"
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {
+    "title": "学習範囲内の使い分け",
+    "content": "| 対象 | API/仕組み |\n|---|---|\n| オブジェクト定義やレイアウト | Metadata API / Salesforce CLI |\n| 業務レコードのCRUD・大量データ | 対応するREST/SOAP/Bulk API |\n| 共通テストデータ | TestSetup、データファクトリー、CSVのTest.loadData |\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298967&language=en_US&type=1) / [資料2](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-load-data.html) / [資料3](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-best-practices.html) / [資料4](https://developer.salesforce.com/docs/platform/api-metadata/guide/meta-intro.html)"
+  }
+]

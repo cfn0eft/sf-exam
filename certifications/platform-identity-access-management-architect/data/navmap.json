@@ -1,0 +1,6 @@
+[
+  {
+    "title": "公式資料と設定の入口",
+    "content": "| 入口 | 確認内容 |\n|---|---|\n| SAML認証 | [設定] > [シングルサインオン設定] |\n| 証明書 | [設定] > [証明書と鍵の管理] |\n| ライフサイクル | SCIMの公式仕様と中央IAMのコネクター設定 |\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298975&language=en_US&type=1) / [資料2](https://help.salesforce.com/s/articleView?id=000385468&language=en_US&type=1) / [資料3](https://help.salesforce.com/s/articleView?id=xcloud.identity_scim_overview.htm&language=en_US&type=5) / [資料4](https://help.salesforce.com/s/articleView?id=xcloud.sso_jit_about.htm&language=en_US&type=5)"
+  }
+]

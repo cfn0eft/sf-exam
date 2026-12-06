@@ -1,0 +1,6 @@
+[
+  {
+    "title": "公式資料と設定の入口",
+    "content": "| 入口 | 確認内容 |\n|---|---|\n| ジョブ監視 | [設定] > [一括データロードジョブ] |\n| API仕様 | Salesforce DeveloperのUI API / Bulk APIドキュメント |\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298980&language=en_US&type=1) / [資料2](https://developer.salesforce.com/docs/platform/user-interface/guide/ui-api-get-started) / [資料3](https://developer.salesforce.com/docs/platform/api-asynch/guide/asynch-api-batches-get-info.html) / [資料4](https://developer.salesforce.com/docs/platform/api-asynch/guide/asynch-api-batches-get-results.html)"
+  }
+]

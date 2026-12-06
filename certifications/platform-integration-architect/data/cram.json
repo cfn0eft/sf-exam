@@ -1,0 +1,10 @@
+[
+  {
+    "title": "試験の概要と学習範囲",
+    "content": "公式ガイドでは採点対象60問、非採点問題は最大5問、105分、合格67%。対象リリースはSummer 23です。\n\n現在の収録は16問です。出題範囲すべての網羅や本番1回分の在庫がそろっていることは意味しません。\n\n| 分野 | 比率 |\n|---|---|\n| 現行システムの評価 | 8% |\n| ビジネスニーズの評価 | 11% |\n| 統合要件への変換 | 22% |\n| 統合ソリューションの設計 | 28% |\n| ソリューションの構築 | 23% |\n| 統合の維持 | 8% |\n\n[公式試験ガイド](https://help.salesforce.com/s/articleView?id=005298980&language=en_US&type=1)\n\n追加予定の資格です。ここにある学習補助は一部の論点を確認するもので、公式範囲の全教材が完成したことを示しません。"
+  },
+  {
+    "title": "収録範囲の確認ポイント",
+    "content": "### UI API\n\nUI APIはレコードデータとレイアウト・項目等のUIメタデータを取得し、権限を反映した独自画面の構築を支援する。汎用RESTやStreamingとは目的が異なる。\n\n- 画面を再現する要件か、単にレコードを処理する要件かを分ける\n- UIメタデータ取得とイベント購読は別の役割\n\n### Bulk APIの監視\n\nBulk API1.0はジョブ/バッチの状態と各行の結果を確認する。Completedだけで全行成功とは判断せず、結果ファイルとエラーを確認する。\n\n- Bulk API2.0に1.0と同じバッチ管理APIを当てはめない\n- 監視・再試行・重複防止を実装計画に含める\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298980&language=en_US&type=1) / [資料2](https://developer.salesforce.com/docs/platform/user-interface/guide/ui-api-get-started) / [資料3](https://developer.salesforce.com/docs/platform/api-asynch/guide/asynch-api-batches-get-info.html) / [資料4](https://developer.salesforce.com/docs/platform/api-asynch/guide/asynch-api-batches-get-results.html)"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "title": "試験の概要と学習範囲",
+    "content": "公式ガイドでは採点対象60問、非採点問題は最大5問、105分、合格65%。対象リリースはSummer 22です。\n\n現在の収録は59問です。出題範囲すべての網羅や本番1回分の在庫がそろっていることは意味しません。\n\n| 分野 | 比率 |\n|---|---|\n| セキュリティとアクセス | 20% |\n| オブジェクトとアプリケーション | 19% |\n| 監査と監視 | 10% |\n| クラウドアプリケーション | 11% |\n| データと分析管理 | 13% |\n| 環境管理とデプロイ | 7% |\n| プロセス自動化 | 20% |\n\n[公式試験ガイド](https://help.salesforce.com/s/articleView?id=005298969&language=en_US&type=1)\n\n追加予定の資格です。ここにある学習補助は一部の論点を確認するもので、公式範囲の全教材が完成したことを示しません。"
+  },
+  {
+    "title": "収録範囲の確認ポイント",
+    "content": "### Sandboxのマスキング\n\nテスト用Sandboxでも、本番の機密値をそのままテスターへ見せる要件とは限らない。必要なレコードと関連を維持しながらData Mask & Seed等で対応項目の実値を置き換える。\n\n- リフレッシュだけでは本番の機密値もコピーされる\n- 従来のData Mask管理パッケージと現行機能の手順を区別する\n\n### 全件参照とFLS\n\nView All Dataは共有を上書きする広い参照権限。対象者だけに権限セット等で付与できるが、項目の参照権限とは別に評価する。\n\n- 単一オブジェクトならView All Records等で範囲を限定する\n- 全件参照のためにOWDを全員へ開く必要はない\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298969&language=en_US&type=1) / [資料2](https://help.salesforce.com/s/articleView?id=platform.data_mask_and_seed.htm&language=en_US&type=5) / [資料3](https://trailhead.salesforce.com/content/learn/modules/salesforce-data-mask/get-to-know-salesforce-data-mask) / [資料4](https://help.salesforce.com/s/articleView?id=platform.users_profiles_view_all_mod_all.htm&language=en_US&type=5)"
+  }
+]

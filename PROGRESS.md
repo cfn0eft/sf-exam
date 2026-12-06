@@ -4,6 +4,62 @@
 
 ## ログ
 
+2026-12-06 | release準備 | 2026-12-06 v213ローカル最終検証: 15資格2465問の逐問照合・全75教材ファイル・非Agentforce図解73点の現行差分確認を完了。全問hash/採点/出典/ID/分野map、試験条件、storageKey・用語title・授業ID、既存アクセス制御の保持を確認。engine46/46、cloud61/61、question-bank、progression、build-site、test-built-siteがexit0。データ検証はエラー0/警告20（既存の短い選択肢と用語title重複4、追加予定8資格の在庫不足/反復16）。PC1440px/スマホ390pxで全15資格30通りの教材表示・進捗/ブックマーク/用語進捗・旧時間/新prefix保存と再読込を確認。初回UIで図解2点と長い比較見出しの横はみ出しを修正、折畳み本文のテストを修正し再実行成功。UIは認証・問題配信の模擬を使ったloopback検証で、本人のSalesforce組織実行は未実施。配信切替・CI・Pagesの実確認は未完了。 次は選択15資格の配信切替・CI・Pagesの実確認。
+
+2026-12-06 | content/audit（進行中・未公開） | 全15資格2465問の逐問照合完了 | 2026-12-06 全15資格2465問の逐問照合完了。全問の確認後hash/採点/選択肢/multi/分野/根拠と、全15資格ID/既存出典/全domain mapの整合を確認。engine46/46・question-bank・cloud-sync61/61・progression成功。16資格2830問再生成後dataエラー0/警告36。残る36警告は資料形式等の選択肢数・既存用語title重複4、追加予定8資格の空navmap/compare16、プール不足/反復16。全15資格教材と共通図解の現行差分照合・最終UI/build・配信/CI/Pagesは未実施。公開版はv212。 次は教材と共通図解の現行差分確認。
+
+2026-12-06 | content/audit（進行中・未公開） | Developer450問照合、Flowカスタムエラー・標準削除・再設定・TestSetup等を訂正 | 2026-12-06 Developer先頭450問照合後: 原本指定engine46/46・npm test成功。15資格ID/既存出典・全mapと確認済み2416問hash/採点/分野/根拠の整合を確認。16資格2830問再生成、data初回警告38→83/502の出典重複を異なる論点へ整理しエラー0/警告37。補正後502hash/採点と両repo diff --check成功。残りDev49問、全15教材・最終UI/build・配信/CI/Pagesは未実施。公開v212維持。 次はDev配列offset450。
+
+2026-12-06 | content/audit（進行中・未公開） | Developer先頭400問を逐問照合。部分成功rollbackの誤採点、保存前Flow、TestSetup、LWC設定/イベント等を訂正 | 2366/2465確認。原本指定engine46/46・npm test成功、15資格ID/出典/hash/採点/分野と全map整合。16資格2830問再生成、dataエラー0/警告37、新規問題警告0。両repo diff --check成功。次はDev配列offset400。Dev99と全15教材・最終UI/build・配信/CI/Pages未実施。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | Developer先頭350問を逐問照合。Postman/SOQLバインド/after未コミット/10万件ページング/共有等を訂正 | 2316/2465確認。原本指定engine46/46・npm test成功、15資格ID/出典/hash/採点/分野と全map整合。16資格2830問再生成、dataエラー0/警告37、新規問題警告0。両repo diff --check成功。次はDev配列offset350。Dev149と全15教材・最終UI/build・配信/CI/Pages未実施。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | Developer先頭300問を逐問照合。外部参照/共有/Visualforce/TestVisible/SVG/Aura/外部IDを訂正 | 2266/2465確認。原本指定engine46/46・npm test成功、15資格ID/出典/hash/採点/分野と全map整合。16資格2830問再生成、data初回警告39→Dev376文長補正後エラー0/警告38、新規問題警告0。補正後Dev300hash/正答と両repo diff --check成功。次はDev配列offset300。Dev199と全15教材・最終UI/build・配信/CI/Pages未実施。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | Developer先頭250問を逐問照合。Winter27 heap・共有宣言・DevHub・テストAPI・Chatter通知・関係・現行Flowを訂正 | 2216/2465確認。原本指定engine46/46・npm test成功、15資格ID/出典/hash/採点/分野と全map整合。16資格2830問再生成、dataエラー0/警告38、新規問題警告0。両repo diff --check成功。validate.js起動失敗後validate-data.jsで成功。次はDev配列offset250。Dev249と全15教材・最終UI/build・配信/CI/Pages未実施。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | Developer先頭200問を逐問照合。Date加算/CMD/共有/Queueable/DOM/テスト/Ant廃止等を訂正 | 2166/2465確認。原本指定engine46/46・npm test成功、15資格ID/出典とhash/採点/分野整合、全map一致。16資格2830問再生成後data初回警告39→Dev168文長補正後エラー0/警告38、新規問題警告0。両repo diff --check成功。次はDev配列offset200。Dev299と全15教材・最終UI/build・配信/CI/Pages未実施。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | Developer先頭150問を逐問照合。SOQL/API版・MixedDML・再帰制御・LWCキャッシュ・現行CLI等を訂正 | 2116/2465確認。原本指定engine46/46・npm test成功、15資格ID/出典とhash/採点/分野整合、全map一致。16資格2830問再生成後data初回警告39→Dev145文長補正後エラー0/警告38、新規問題警告0。両repo diff --check成功。次はDev配列offset150。Dev349と全15教材・最終UI/build・配信/CI/Pages未実施。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | Developer先頭100問を逐問照合。API67権限・一括処理・LWC現行API・QuickDeploy・管理パッケージの条件を訂正 | 2066/2465確認。原本指定engine46/46・npm test成功、15資格ID/出典とhash/採点/分野整合、全map一致。16資格2830問再生成後dataエラー0/警告38、新規問題警告0。両repo diff --check成功。次はDev配列offset100。Dev399と全15教材・最終UI/build・配信/CI/Pages未実施。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | Developer先頭50問を逐問照合。現行API権限・例外・Aura移行・テスト分離とカバレッジを訂正 | 2016/2465確認。原本指定engine46/46・npm test成功、15資格ID/出典とhash/採点/分野整合。Dev499/Admin437 map一致。16資格2830問再生成後dataエラー0/警告38、新規問題警告0。両repo diff --check成功。次はDev配列offset50。Dev449と全15教材・最終UI/build・配信/CI/Pages未実施。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | App Builder全445問の逐問照合完了。Assignment/Wait・モバイル承認・CMD・応募モデル・デプロイ検証を訂正。MFA延期日程をAdminへ再反映 | 1966/2465確認。原本指定engine46/46・npm test、cloud61/61・取得順回帰成功。15資格ID/出典とhash/採点/分野整合。16資格2830問再生成後data初回警告40→文長2問補正後エラー0/警告38、新規問題警告0。両repo diff --check成功。残りDev499・全15教材・最終UI/build・配信/CI/Pages未実施。次はDeveloper配列offset0。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | App Builder先頭250問まで逐問照合。現行inline編集/PE追加ライセンス/Flow API/共有・関係の仕様を反映 | 1771/2465確認。原本指定engine46/46・npm test成功、15資格ID/出典とhash/採点/分野整合。16資格2830問再生成後dataエラー0/警告38、新規問題警告0。両repo diff --check成功。残りApp195/Dev499・全15教材・最終UI/build・配信/CI/Pages未実施。次はApp配列offset250。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | App Builder先頭200問まで逐問照合。採点/日付境界/LWC公開/共有/BigObject/代理承認を修正 | 1721/2465確認。原本指定engine46/46・npm test成功、15資格ID/出典とhash/採点/分野整合。16資格2830問再生成後dataエラー0/警告38、新規問題警告0。両repo diff --check成功。残りApp245/Dev499・全15教材・最終UI/build・配信/CI/Pages未実施。次はApp配列offset200。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | App Builder先頭150問まで逐問照合。Classic承認キュー/入力規則/共有特権/削除承認の誤りを訂正 | 1671/2465確認。原本指定engine46/46・npm test成功、15資格ID/出典とhash/採点/分野整合。16資格2830問再生成後data初回警告39→文長1問補正後エラー0/警告38、新規問題警告0。両repo diff --check成功。残りApp295/Dev499・全15教材・最終UI/build・配信/CI/Pages未実施。次はApp配列offset150。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | App Builder先頭100問まで逐問照合。数式/共有/承認/Flow/インポートの現行条件を修正 | 1621/2465確認。原本指定engine46/46・npm test成功、15資格ID/出典とhash/採点/分野整合。16資格2830問再生成後dataエラー0/警告38、新規問題警告0。両repo diff --check成功。残りApp345/Dev499・全15教材・最終UI/build・配信/CI/Pages未実施。次はApp配列offset100。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | App Builder先頭50問まで逐問照合。積み上げ/数式・共有正答・現行UAP・Picklist・外部アクセスを修正 | 1571/2465確認。原本指定engine46/46・question-bank・npm test成功、15資格ID/出典とhash/正答/選択肢/multi整合。16資格2830問再生成後dataエラー0/警告38、新規問題警告0。両repo diff --check成功。残りApp395/Dev499・全15資格教材・最終UI/build・配信/CI/Pages未実施。次はApp配列offset50/ID31。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | 管理者全437問を逐問照合。CaseLifecycle/発話例/ユーザー無効化の採点を訂正しAgentExchange現行名を横断補足 | 1521/2465確認。原本指定engine46/46・cloud-sync61/61・progression・question-bank・npm test成功。15資格ID/出典とhash/正答/選択肢/multi整合、Admin437分野一致。16資格2830問再生成後dataエラー0/警告38（Admin/Sales/Service0）、両repo diff --check成功。残りApp445/Dev499と全15資格教材・最終UI/build・配信/CI/Pages未実施。次はApp Builder先頭（ID3,17,1…の既存順）。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | 他15資格の精査を管理者405問まで進行。Flow/Classic承認の実行順・一括処理・Knowledge/EnhancedOmni・Lightning既定権限・共有・Entitlement等を補正 | 1489/2465確認。原本指定engine46/46・npm test、15資格ID/出典保持・hash/正答整合・Admin437分野一致。16資格2830問再生成後data初回警告39→文長1問補正後エラー0/警告38（Admin/Sales/Service0）、両repo diff --check成功。残り976問・全15資格教材・最終UI/build・本番配信/CI/Pages未実施。次はAdmin406問目（ID412）から。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | 他15資格の精査を管理者355問まで進行。認証/接続・モバイル/通知・TaskQueue・SalesCoach誤訳・ECA・step-up・Sandbox/メール等を補正 | 1439/2465確認。原本指定engine46/46・npm test、15資格ID/出典保持・hash/正答整合・Admin437分野一致。16資格2830問再生成後data初回警告44→文長6問補正後エラー0/警告38（Admin/Sales/Service0）、両repo diff --check成功。残り1026問・全15資格教材・最終UI/build・本番配信/CI/Pages未実施。次はAdmin356問目（ID358）から。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | 他15資格の精査を管理者305問まで進行。Agentforceマスキング制約、レポート上限・JoinedChart・CRT・日次出力・StageHistory・インポート自動化の誤りを補正 | 1389/2465確認。原本指定engine46/46・npm test、15資格ID/出典保持・hash/正答整合・Admin437分野一致。16資格2830問再生成後data初回警告39→文長補正後エラー0/警告38（Admin/Sales/Service0）、両repo diff --check成功。残り1076問・全15資格教材・最終UI/build・本番配信/CI/Pages未実施。次はAdmin306問目（ID308）から。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | 他15資格の精査を管理者255問まで進行。現行上限・Flow実行順・FLS/共有・見積/商品・変換済Lead・Agentforce有人転送と名称を補正 | 1339/2465確認。原本指定engine46/46・npm test、15資格ID/出典保持・hash/正答整合・Admin437分野一致。16資格2830問再生成後data初回警告39→文長補正後エラー0/警告38（Admin/Sales/Service0）、両repo diff --check成功。残り1126問・全15資格教材・最終UI/build・本番配信/CI/Pages未実施。次はAdmin256問目（ID258）から。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | 他15資格の精査を管理者205問まで進行。Agentforce現行名称・Setupでの設定作成、実行ユーザー、MFA、予定パス、標準Contract制約と唯一解を補正 | 1289/2465確認。原本指定engine46/46・npm test、15資格ID/出典保持・hash/正答整合・Admin437分野一致。16資格2830問再生成後dataエラー0/警告38（Admin/Sales/Service0）、両repo diff --check成功。残り1176問・全15資格教材・最終UI/build・本番配信/CI/Pages未実施。次はAdmin206問目（ID207）から。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | 管理者155問（ID1〜156、74欠番）まで逐問照合。Admin129のFormula/VF複数正答・148の共通LeadProcess構成へ採点補正、ROI/role誤訳・共有・モバイル配置等を修正 | 1239/2465確認。原本指定engine46/46・npm test、15資格ID/既存出典・確認後hash/採点整合、Admin437問domain map一致。16資格2830問再生成後data初回警告39→Admin154文長補正・再生成でエラー0/警告38（Admin/Sales/Service0）、両repo diff --check成功。残り1226問・教材・最終UI/build・本番配信/CI/Pages未完了。次はAdmin156問目（ID157）から。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | 管理者105問（ID1〜106、74欠番）まで逐問照合。IP信頼/拒否、現行Flow TestMode・保存前CustomError、PSLicense、移管時親Account条件、既定日付、Viewer権限を修正 | 1189/2465確認。原本指定engine46/46・npm test、全15資格ID/既存出典・確認後hash整合、Admin437問domain map一致、16資格2830問再生成後dataエラー0/警告38（Admin/Sales/Service0）、両repo diff --check成功。残り1276問・教材・最終UI/build・本番配信/CI/Pages未完了。次はAdminの106問目から。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | 他15資格の問題精査を管理者55問まで進行。新規自動化をFlowへ、MFA・タブ表示・レイアウト・権限・集計・唯一解を修正。管理者の分野修正と旧学習時間保持を設定 | 1139/2465確認。原本指定engine46/46・npm test成功、15資格のID/出典保持・確認後hash/正答整合、Admin437問domain map一致。16資格2830問再生成後dataエラー0/警告38（Admin/Sales/Service0）。残り1326問・教材・最終UI/build・本番配信/CI/Pagesは未完了。次は管理者56問目から。公開v212維持
+
+2026-12-06 | content/audit（進行中・未公開） | 他15資格2465問のうち追加予定8資格271問・Sharing/Visibility200問・Experience Cloud200問・Service Cloud200問・Sales Cloud全213問を逐問照合 | 1084/2465確認。非公開原本指定engine46/46・npm test成功、15資格の既存ID/出典保持・1084問のhash/正答/選択肢/multi/分野/公式根拠整合、16資格2830問再生成後dataエラー0/警告38（Sales/Service0）。残りAdmin437問・App Builder445問・Developer499問と教材・最終検証・公開は未完了。次はAdminの先頭から。公開版v212を維持
+
+2026-12-05 | content/audit（進行中・未公開） | Agentforce以外の15資格2465問を精査。公式試験条件を更新し、追加予定8資格271問・Sharing/Visibility200問・Experience Cloud200問・Service Cloud200問・Sales Cloud128問を逐問照合 | 999/2465確認。中間: engine46/46・npm test成功、全15資格ID/既存出典保持・確認後hash/正答999件一致、16資格の再コンパイル後dataエラー0/警告38。1466問と教材・最終検証・公開は未完了。詳細はdocs/OTHER_CERTIFICATIONS_REVIEW.md、逐問原本記録は非公開監査台帳。次はSales Cloud129問目から。公開版v212を維持
+
 2026-12-04 22:20 | content/release | Agentforce全365問を現行公式資料で逐問照合、278問修正・41問再分類。JPN154154問・問題ID・用語キーを維持、教材4種と分野別の旧学習時間保持を更新しv212公開 | validate-dataエラー0/警告9（資料三択1＋他資格既存8）、engine46/46・cloud61/61、progression/question-bank、18ページの公開ビルド、1440/390px画面成功。Agentforce限定の365問/3チャンク照合・切替・再照合、公開CI47342505648・Pages47342609166成功、非公開CI47342410478はカタログ反映後の再実行で成功。22:20 JSTの実取得でv212・教材・JPN154と原本404を確認。今回の精査・公開作業は完了。次回は公式試験ガイドや対象機能が更新された際に再照合。本人の本番ログイン・解答保存は未実施
 
 2026-12-04 | content/release | Agentforceに資料の154問をJPN154出典として追加（211→365問、ID212〜365）。出典フィルター・更新案内・件数を追加しv211へ更新。既存211問を完全保持。資料番号・出典・公式仕様補正5件・類似6組の判断は非公開原本側で記録 | private validate-data exit 0（既存8＋新規13警告を確認）、engine45/45・cloud-sync61/61、progression/question-bank成功、公開ビルド18ページ成功。1440/390pxで154問絞り込み・学習・模試60問抽出をローカル模擬配信で確認。本番365問版の全チャンク照合・有効化・再照合済み。CIとPages成功後、20:54 JSTに公開URLのJPN154・365問・v211と原本404を確認。次の利用操作はAgentforceの出題設定でJPN154を選択。全154問の唯一解の完全監査は未実施

@@ -1,0 +1,52 @@
+{
+  "domains": [
+    {
+      "code": "alm",
+      "name": "アプリケーションライフサイクル管理",
+      "weight": 8,
+      "emoji": "📘"
+    },
+    {
+      "code": "planning",
+      "name": "計画",
+      "weight": 13,
+      "emoji": "📘"
+    },
+    {
+      "code": "design",
+      "name": "システム設計",
+      "weight": 15,
+      "emoji": "📘"
+    },
+    {
+      "code": "building",
+      "name": "構築",
+      "weight": 14,
+      "emoji": "📘"
+    },
+    {
+      "code": "deploy",
+      "name": "デプロイ",
+      "weight": 14,
+      "emoji": "📘"
+    },
+    {
+      "code": "testing",
+      "name": "テスト",
+      "weight": 13,
+      "emoji": "📘"
+    },
+    {
+      "code": "release",
+      "name": "リリース",
+      "weight": 13,
+      "emoji": "📘"
+    },
+    {
+      "code": "operate",
+      "name": "運用",
+      "weight": 10,
+      "emoji": "📘"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "domains": [
+    {
+      "code": "fund",
+      "name": "開発者の高度な基礎",
+      "weight": 15,
+      "emoji": "📘"
+    },
+    {
+      "code": "logic",
+      "name": "自動化・ロジック・統合",
+      "weight": 27,
+      "emoji": "📘"
+    },
+    {
+      "code": "ui",
+      "name": "ユーザーインターフェース",
+      "weight": 20,
+      "emoji": "📘"
+    },
+    {
+      "code": "testing",
+      "name": "テスト・デバッグ・デプロイ",
+      "weight": 20,
+      "emoji": "📘"
+    },
+    {
+      "code": "performance",
+      "name": "パフォーマンス",
+      "weight": 18,
+      "emoji": "📘"
+    }
+  ]
+}

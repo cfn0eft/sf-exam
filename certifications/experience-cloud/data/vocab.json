@@ -51,7 +51,7 @@
         "examPoints": [
           "従業員はSales CloudやService Cloudに必要な社内ユーザーライセンスを維持し、サイトメンバーとして追加する（Q131）。",
           "代理店など組織外の関係者には要件に合う外部ユーザーライセンスとExperience Cloudサイトを使う。External IdentityだけでCRM業務を代替しない（Q54）。",
-          "AppExchangeのBolt Solutionは、テーマ付きページ、コンポーネント、業務ロジック、ワークフローをまとめたポータルを提供できる（Q58）。",
+          "AgentExchange（旧AppExchange）のBolt Solutionは、テーマ付きページ、コンポーネント、業務ロジック、ワークフローをまとめたポータルを提供できる（Q58）。",
           "社内Salesforceユーザーも所有・共有・オブジェクト権限・項目権限に従ってCRMレコードを参照する。"
         ],
         "questions": [
@@ -198,7 +198,7 @@
         "examPoints": [
           "**ロールを持たない**＝ロール階層・所有者ベース/条件ベースの**共有ルールの対象外**。レコード共有は**共有セット**で行う",
           "**レポート/ダッシュボードの作成は不可**・リードへのアクセス不可（Q17, Q33）",
-          "数百万規模の匿名に近い顧客を想定（高ボリュームユーザー扱い）"
+          "大量の認証済み顧客向け。ゲスト用の共有・アクセス設定と区別する"
         ],
         "fig": "license-decision"
       },
@@ -970,7 +970,7 @@
       {
         "title": "Insights レポート",
         "enName": "Insights Reports",
-        "definition": "Experience Workspacesでサイトの活動を確認し、対象を選択して管理アクションを実行できるレポート。AppExchangeには事前構成済みInsightsもある。",
+        "definition": "Experience Workspacesでサイトの活動を確認し、対象を選択して管理アクションを実行できるレポート。AgentExchange（旧AppExchange）には事前構成済みInsightsもある。",
         "examPoints": [
           "事前構成済みInsightsにはサイトでのChatter使用が必要。レポートフォルダーの共有と管理者・マネージャーの操作権限も確認する。",
           "標準のDelete Postは選択した投稿を削除する。Visualforceページとカスタム拡張によるアクションでは、選択したメンバーの投稿とコメントをまとめて削除できる（Q12）。",

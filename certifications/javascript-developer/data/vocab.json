@@ -1,0 +1,33 @@
+[
+  {
+    "chapter": "基礎の確認",
+    "terms": [
+      {
+        "title": "JSON変換",
+        "jaName": "JSON変換",
+        "enName": "",
+        "definition": "JSON.stringifyは値をJSON文字列にし、JSON.parseはJSON文字列からJavaScriptの値へ戻す。独自のserialize/deserializeメソッドと混同しない。",
+        "examPoints": [
+          "JSONに表せる値とJavaScriptの全ての値は同一ではない",
+          "保存・読込の両方向を区別する"
+        ],
+        "questions": [
+          1
+        ]
+      },
+      {
+        "title": "アクセシブルなロケーター",
+        "jaName": "アクセシブルなロケーター",
+        "enName": "",
+        "definition": "Playwrightでroleとアクセシブルな名前を使うロケーターは、見た目のCSSクラスだけを指定するロケーターよりUIの意味に沿って要素を特定できる。",
+        "examPoints": [
+          "buttonとlinkの役割を区別する",
+          "ボタンの見える名前とCSSクラスは別の情報"
+        ],
+        "questions": [
+          2
+        ]
+      }
+    ]
+  }
+]

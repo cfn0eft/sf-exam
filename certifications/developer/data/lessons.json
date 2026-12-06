@@ -7,7 +7,7 @@
     "slides": [
       {
         "title": "このレッスンのゴール",
-        "body": "Platform Developer I は、Salesforce 上で **Apex・SOQL・トリガ・LWC** などを使って機能を作る開発者向けの認定資格です。\n\n試験は **60問・105分・合格ライン68%**。出題は公式の4分野から出ます。\n\n### 出題される4分野\n- 🧱 開発者の基礎（23%）… データモデル・Apex・ガバナ制限\n- ⚙️ プロセスの自動化とロジック（30%）… トリガ・SOQL・非同期\n- 🖥️ ユーザーインターフェース（25%）… LWC・Aura・Visualforce\n- 🚀 テスト・デバッグ・リリース（22%）\n\n> このレッスンでは、いちばん土台になる「開発者の基礎」をイチから学びます。"
+        "body": "Platform DeveloperはSalesforceのApex・SOQL・トリガー・LWC等の開発知識を扱う資格です。\n\n採点対象60問＋最大5問の非採点問題、105分、合格68%。\n\n| 分野 | 比率 |\n|---|---|\n| 開発者の基礎 | 27% |\n| プロセスの自動化とロジック | 28% |\n| ユーザーインターフェース | 25% |\n| テスト・デバッグ・リリース | 20% |\n\n> [公式試験ガイド](https://help.salesforce.com/s/articleView?id=005298965&language=en_US&type=1)（2026-12-06確認）。試験ガイド対象リリースと現行API仕様は区別します。"
       },
       {
         "title": "オブジェクトと項目（データの入れ物）",
@@ -15,7 +15,7 @@
       },
       {
         "title": "リレーション：主従関係 vs 参照関係",
-        "body": "オブジェクト同士は **リレーション（関連）** でつなぎます。代表は2種類です。\n\n| 観点 | 主従関係 Master-Detail | 参照関係 Lookup |\n|---|---|---|\n| 親の必須 | 必須 | 任意 |\n| 親を削除すると | 子も削除（カスケード） | 子は残る（既定） |\n| 共有・所有 | 子は親を継承 | 子は独立 |\n| 積み上げ集計 | **使える** | 使えない |\n\n- 強く結びつけたい → 主従関係\n- ゆるくつなぎたい → 参照関係\n\n> ⚠️ 積み上げ集計（Roll-Up Summary）を作るには **主従関係が前提**。ここはよく問われます。",
+        "body": "オブジェクト同士は **リレーション（関連）** でつなぎます。代表は2種類です。\n\n| 観点 | 主従関係 Master-Detail | 参照関係 Lookup |\n|---|---|---|\n| 親の必須 | 必須 | 任意 |\n| 親を削除すると | 子も削除（カスケード） | 子は残る（既定） |\n| 共有・所有 | 子は親を継承 | 子は独立 |\n| 積み上げ集計 | **使える** | 使えない |\n\n- 強く結びつけたい → 主従関係\n- ゆるくつなぎたい → 参照関係\n\n> ⚠️ 積み上げ集計（Roll-Up Summary）を作るには **主従関係が前提**。ここはよく問われます。\n\n参照関係は必須にも設定でき、削除時の挙動も関係により異なります。標準のAccount–Opportunityなどの集計対応と、カスタム参照の制約を区別します。独自Apex/Flowによる参照関係の集計も可能ですが、標準の積み上げ集計項目とは別です。",
         "fig": "relationships",
         "figCap": "主従関係と参照関係"
       },
@@ -26,14 +26,14 @@
       },
       {
         "title": "ガバナ制限と「一括化（バルク化）」",
-        "body": "Salesforce は1つの基盤を多数の組織で共有する **マルチテナント** です。誰かの暴走コードが全体を遅くしないよう、1トランザクションごとに **ガバナ制限** があります。\n\n### 代表的な制限（同期処理）\n- SOQL クエリ：**100回**\n- DML ステートメント：**150回**\n- ヒープ（メモリ）：6MB\n\nだから **ループの中で SOQL や DML を呼ばない**。ループの外で「まとめて1回」処理する（バルク化）のが鉄則です。\n\n> ⚠️ ループ内クエリは、件数が増えると簡単に制限超過で失敗します。",
+        "body": "Salesforce は1つの基盤を多数の組織で共有する **マルチテナント** です。誰かの暴走コードが全体を遅くしないよう、1トランザクションごとに **ガバナ制限** があります。\n\n### 代表的な制限（同期処理）\n- SOQL クエリ：**100回**\n- DML ステートメント：**150回**\n- ヒープ（メモリ）：10MB\n\nだから **ループの中で SOQL や DML を呼ばない**。ループの外で「まとめて1回」処理する（バルク化）のが鉄則です。\n\n> ⚠️ ループ内クエリは、件数が増えると簡単に制限超過で失敗します。",
         "fig": "governor-limits",
         "figCap": "ガバナ制限とループ外の一括処理",
         "code": "// ❌ NG：ループの中でクエリ（件数が増えると制限超過）\nfor (Contact c : contacts) {\n    Account a = [SELECT Name FROM Account WHERE Id = :c.AccountId];\n}\n\n// ✅ OK：ループの外でまとめて取得し、Map で引く\nSet<Id> ids = new Set<Id>();\nfor (Contact c : contacts) ids.add(c.AccountId);\nMap<Id, Account> byId =\n    new Map<Id, Account>([SELECT Name FROM Account WHERE Id IN :ids]);"
       },
       {
         "title": "SOQL でリレーションをたどる",
-        "body": "**SOQL**（Salesforce Object Query Language）はデータを取り出す言語です。リレーションをたどって関連データも取得できます。\n\n- **子 → 親**：ドット表記（最大5階層）。例 `Account.Name`\n- **親 → 子**：サブクエリ（子リレーション名は複数形）\n- カスタムのリレーションは末尾を **`__r`** にする\n- SOQL に **JOIN や UNION はありません**\n\n> 子から親は「ドットでたどる」、親から子は「カッコ内のサブクエリ」と整理します。",
+        "body": "**SOQL**（Salesforce Object Query Language）はデータを取り出す言語です。リレーションをたどって関連データも取得できます。\n\n- **子 → 親**：ドット表記（最大5階層）。例 `Account.Name`\n- **親 → 子**：サブクエリ（子リレーション名は複数形）\n- カスタムのリレーションは末尾を **`__r`** にする\n- SOQL に **JOIN や UNION はありません**\n\n> 子から親は「ドットでたどる」、親から子は「カッコ内のサブクエリ」と整理します。\n\n親→子のネストはAPI58以降の対応するApex/REST/SOAPで最大5レベルです。子リレーション名はスキーマで設定された名前を確認し、機械的な複数形の推測だけで決めません。",
         "fig": "soql-relationships",
         "figCap": "SOQL のリレーション走査",
         "code": "// 子 → 親：Contact から親 Account の名前をたどる\nSELECT Name, Account.Name, Account.Owner.Alias FROM Contact\n\n// 親 → 子：Account から子 Contacts をサブクエリで取得\nSELECT Name, (SELECT LastName FROM Contacts) FROM Account"
@@ -64,13 +64,13 @@
       },
       {
         "title": "多対多は接合（ジャンクション）オブジェクト",
-        "body": "「1人が複数コースを受講し、1コースに複数人」のような **多対多** は、2つの主従関係を持つ **ジャンクションオブジェクト** で表します。\n\n- ジャンクションは **2つの主従関係** を持つ専用オブジェクト\n- 最初に作った主従が **主担当（primary）**＝レコードの所有・共有・削除を支配\n- 2番目が **副担当（secondary）**\n\n> 例：受講登録（Enrollment）が、受講者 と コース をつなぐジャンクション。",
+        "body": "多対多は受講者とコースを結ぶEnrollmentのような中間レコードで表します。\n\n- 標準的なジャンクションは2つの主従を持ち、最初が主側、2番目が副側の親\n- 主側から所有者等を継承する一方、子のアクセスには両親の可視性と関係のSharing Settingが影響\n- 親を削除するとその主従の子も削除されるため、ライフサイクルを確認\n- 独立した所有者や共有・親削除時の保持が必要なら、2つの参照関係でも多対多を設計可能",
         "fig": "relationships",
         "figCap": "主従・参照・多対多の関係"
       },
       {
         "title": "積み上げ集計と数式項目",
-        "body": "どちらも **保存される値を計算で求める** 仕組みですが、対象が違います。\n\n| | 積み上げ集計 Roll-Up | 数式項目 Formula |\n|---|---|---|\n| 何を集計 | 子レコードを **COUNT/SUM/MIN/MAX** | 同一/親レコードの項目を計算 |\n| 必要な関連 | **主従関係**が必須 | 参照でも可（クロスオブジェクト数式） |\n| 保存 | 親に物理的に保存 | 参照時に都度計算（保存しない） |\n\n- クロスオブジェクト数式は **親の項目** を最大10階層まで参照できる（子→親方向）\n- 参照関係でも数式で親の値は見られるが、**集計（合計・件数）は積み上げ＝主従が必要**\n\n> ⚠️ 「合計や件数を親に持ちたい」→ 主従関係＋積み上げ集計、と直結で覚えます。",
+        "body": "| 項目 | 積み上げ集計 | 数式 |\n|---|---|---|\n| 計算対象 | 子のCOUNT/SUM/MIN/MAX | 同一レコードや参照先の親の値 |\n| 値の扱い | 集計した親項目を保存 | 参照時計算、値は保存しない |\n| 関係 | カスタム主従の親、対応する標準の関係 | 主従・参照で親をたどれる |\n\n- クロスオブジェクト数式は子→親方向に最大10関係をたどる。独自のSOQL検索や子の作成はできない\n- 親の積み上げ集計値を子の数式から参照することは可能\n- 標準RUSにAVGはない。参照関係の集計はFlowやApexで通常項目へ書く別設計\n- 親の値を数式で見せるときは、その値の公開範囲も確認",
         "fig": "rollup-summary",
         "figCap": "積み上げ集計のしくみ"
       },
@@ -114,13 +114,13 @@
       },
       {
         "title": "クラス・アクセス修飾子・継承",
-        "body": "Apex のクラス設計でよく問われる修飾子です。\n\n### アクセス修飾子\n- **private**（既定）／**public**（同一名前空間）／**global**（名前空間外・管理パッケージ公開）／**protected**\n\n### 継承\n- **virtual**：継承・オーバーライドを許可する親\n- **abstract**：インスタンス化できない・未実装メソッドを持てる\n- **override**：子で親メソッドを上書き\n- **interface**：実装すべきメソッドの契約だけを定義\n\n> global は「外部や管理パッケージから使わせる」とき。普段は public/private で十分。",
+        "body": "Apex のクラス設計でよく問われる修飾子です。\n\n### アクセス修飾子\n- **private**（既定）／**public**（同一名前空間）／**global**（名前空間外・管理パッケージ公開）／**protected**\n\n### 継承\n- **virtual**：継承・オーバーライドを許可する親\n- **abstract**：インスタンス化できない・未実装メソッドを持てる\n- **override**：子で親メソッドを上書き\n- **interface**：実装すべきメソッドの契約だけを定義\n\n> global は「外部や管理パッケージから使わせる」とき。普段は public/private で十分。\n\n通常のトップレベルクラスにはpublic/globalを明示します。private既定は内部クラスと通常メンバーです。@IsTestのトップレベルはprivateも可能。内部クラスは1段階まで。API65以降のabstract/overrideメソッドにはprotected/public/globalが必要です。",
         "code": "public virtual class Animal {\n    public virtual String sound() { return '...'; }\n}\npublic class Dog extends Animal {\n    public override String sound() { return 'Bow'; }\n}"
       },
       {
         "title": "static とトリガ再帰の制御",
-        "body": "**static** 変数は「クラスに1つ」で、**同一トランザクション内**で値が保たれます（インスタンスごとではない）。\n\n- これを使うと、トリガが連鎖して **同じ処理を二度走らせない**（再帰制御）ことができる\n- トランザクションをまたぐと static はリセットされる\n\n> 「トリガが更新→また発火」で無限ループしそうなとき、static フラグで一度だけ実行。",
-        "code": "public class TriggerGuard {\n    public static Boolean alreadyRun = false;\n}\n// トリガ側\nif (!TriggerGuard.alreadyRun) {\n    TriggerGuard.alreadyRun = true;\n    // 本処理は1回だけ\n}"
+        "body": "staticはクラスに属し、1トランザクション内で共有します。別のBatch executeや非同期へ自動で引き継ぎません。\n\n再帰制御は、変更前後の値を比較して必要な処理だけ行い、冪等にすることを優先します。必要なら操作別・レコードId別のSetも使います。単一のstatic Booleanで全処理を一度だけにすると、後続の200件バッチや正当な再実行を取りこぼします。",
+        "code": "// 更新前後を比較し、対象の変化があった場合だけ処理する例\nfor (Account a : Trigger.new) {\n    Account oldAccount = Trigger.oldMap.get(a.Id);\n    if (a.BillingPostalCode != oldAccount.BillingPostalCode) {\n        // 対象Idを集めて一括照会し、必要な更新のみ行う\n    }\n}"
       },
       {
         "title": "動的 Apex（describe / sObject.get）",
@@ -164,8 +164,8 @@
       },
       {
         "title": "CRUD / FLS をコードで守る",
-        "body": "with sharing でも、**項目やオブジェクトの権限（CRUD/FLS）は自動では守られません**。明示的に確認します。\n\n- describe の `isAccessible / isUpdateable / isCreateable` で判定\n- **`Security.stripInaccessible()`** で、権限の無い項目を自動除去\n- SOQL の `WITH SECURITY_ENFORCED` で参照時に FLS を強制\n\n> 「ユーザーが編集できない項目を Apex が勝手に更新」を防ぐのが狙い。",
-        "code": "// 参照権限の無い項目を自動的に取り除く\nSObjectAccessDecision d = Security.stripInaccessible(\n    AccessType.READABLE,\n    [SELECT Name, AnnualRevenue FROM Account]);\nList<Account> safe = d.getRecords();"
+        "body": "Apexのアクセスは**APIバージョンと実行モード**を区別します。\n\n| 制御 | 意味 |\n|---|---|\n| with sharing | レコード共有を適用。単独ではCRUD/FLSの指定ではない |\n| USER_MODE | データベース操作で共有・CRUD・FLS等を適用し、権限違反は例外 |\n| SYSTEM_MODE | CRUD/FLSを自動適用しない。クラスの共有指定とは別 |\n| stripInaccessible | 権限のない項目を除去したコピーを返す。getRecords()を使う |\n\n- API67.0以降のDB操作の既定はUSER_MODE。API66.0以前はSYSTEM_MODE\n- API67.0以降は共有指定省略のクラスもwith sharingが既定。古い版の省略は呼出し文脈の影響を受ける\n- 旧WITH SECURITY_ENFORCEDはAPI67.0以降では使えず、WITH USER_MODEへ移行\n- 除去して表示を継続する場合は、共有を適用したクラスで明示SYSTEM_MODEの取得後にstripInaccessibleを使うなど、全体を設計\n- ルートオブジェクト権限違反はstripInaccessibleの既定で例外。行共有の代替ではない",
+        "code": "// with sharingクラス内。両者のAccount参照権限を前提に、読めない項目だけ除く\nList<Account> raw = [SELECT Id, Name, AnnualRevenue FROM Account WITH SYSTEM_MODE];\nSObjectAccessDecision decision = Security.stripInaccessible(AccessType.READABLE, raw);\nList<Account> safe = (List<Account>) decision.getRecords();\n// rawではなくsafeを返す。権限違反で停止する設計ならWITH USER_MODEを使う"
       },
       {
         "title": "設定値の置き場と外部データ",
@@ -243,14 +243,14 @@
       },
       {
         "title": "保存時の処理順序（概要）",
-        "body": "おおまかな流れ（一部抜粋）：\n\n1. レコードを読み込み、**システム検証**（必須・型）\n2. **before トリガ**\n3. カスタム **入力規則**・重複ルール\n4. レコードを保存（まだコミットしない）\n5. **after トリガ**\n6. **積み上げ集計**・**ワークフロー項目更新**（再度 before/after が走り得る）\n7. **フロー（保存後）**・**エスカレーション**\n8. コミット → **コミット後**にメール送信・**非同期処理（@future 等）** がキューに入る\n\n> ⚠️ 入力規則は before トリガの **後**。ワークフロー項目更新はトリガを **再発火** させ得る。",
+        "body": "1. 元レコードを読み込み（挿入は初期化）、要求値を読み込む\n2. 該当するシステム検証 → **保存前レコードトリガーフロー**\n3. **beforeトリガー** → カスタム入力規則 → **重複ルール**\n4. DBへ保存（未コミット）→ **afterトリガー**\n5. 割り当て → 自動応答 → 既存Workflow\n6. Workflow項目更新があればbefore/after updateをもう一度（再評価設定とは別）\n7. エスカレーション → 旧Process Builder等 → **保存後フロー** → エンタイトルメント\n8. 積み上げ集計による親・祖父母の保存処理 → 共有評価\n9. コミット → 非同期・メール等のコミット後処理\n\n> 旧Workflow/PBの新規利用を勧める順序ではありません。afterトリガーの時点では未コミットです。",
         "fig": "order-of-execution",
         "figCap": "保存時の処理順序"
       },
       {
         "title": "再帰トリガを止める",
-        "body": "項目更新やワークフローでレコードが再保存されると、**トリガがもう一度発火**して無限ループになることがあります。\n\n- **static 変数のフラグ** で「1トランザクションに1回だけ」実行する\n- Trigger.old と比較して **変化した時だけ** 処理する（無駄打ち防止）\n\n> Lesson 3 の static フラグが、ここで効いてきます。",
-        "code": "public class AccountTriggerHandler {\n    private static Boolean run = false;\n    public static void handle(List<Account> news) {\n        if (run) return;     // 2回目以降は抜ける\n        run = true;\n        // 本処理…\n    }\n}"
+        "body": "staticはクラスに属し、1トランザクション内で共有します。別のBatch executeや非同期へ自動で引き継ぎません。\n\n再帰制御は、変更前後の値を比較して必要な処理だけ行い、冪等にすることを優先します。必要なら操作別・レコードId別のSetも使います。単一のstatic Booleanで全処理を一度だけにすると、後続の200件バッチや正当な再実行を取りこぼします。",
+        "code": "// 更新前後を比較し、対象の変化があった場合だけ処理する例\nfor (Account a : Trigger.new) {\n    Account oldAccount = Trigger.oldMap.get(a.Id);\n    if (a.BillingPostalCode != oldAccount.BillingPostalCode) {\n        // 対象Idを集めて一括照会し、必要な更新のみ行う\n    }\n}"
       },
       {
         "title": "バルク化の型（クエリ→Map→ループ）",
@@ -283,7 +283,7 @@
       },
       {
         "title": "SOQL のリレーション照会と集計",
-        "body": "- **子→親**：ドット（`Account.Name`、最大5階層、カスタムは `__r`）\n- **親→子**：サブクエリ（子リレーション名・複数形）\n- **集計**：`COUNT() / SUM() / GROUP BY / HAVING`（結果は **AggregateResult**）\n- **FOR UPDATE**：取得行をロックして更新競合を防ぐ\n- バインド変数 `:変数` で値を安全に渡す\n\n> ⚠️ SOQL に JOIN/UNION は無い。関連はリレーション名でたどる。",
+        "body": "- **子→親**：ドット（`Account.Name`、最大5階層、カスタムは `__r`）\n- **親→子**：サブクエリ（子リレーション名・複数形）\n- **集計**：`COUNT() / SUM() / GROUP BY / HAVING`（結果は **AggregateResult**）\n- **FOR UPDATE**：取得行をロックして更新競合を防ぐ\n- バインド変数 `:変数` で値を安全に渡す\n\n> ⚠️ SOQL に JOIN/UNION は無い。関連はリレーション名でたどる。\n\nCOUNT()をIntegerで受ける例外を集計のAggregateResultと区別します。FOR UPDATEはORDER BYと併用不可で、calloutによるロック解放もあります。OFFSETは2000までで、10万件のページングにStandardSetController（最大1万件）を使うことはできません。",
         "fig": "soql-relationships",
         "figCap": "SOQL のリレーション走査",
         "code": "// 集計：取引先ごとの商談件数\nfor (AggregateResult ar :\n     [SELECT AccountId, COUNT(Id) cnt FROM Opportunity GROUP BY AccountId]) {\n    System.debug(ar.get('cnt'));\n}"
@@ -295,7 +295,7 @@
       },
       {
         "title": "動的SOQLとインジェクション対策",
-        "body": "実行時に文字列でクエリを組み立てるのが **動的 SOQL**（`Database.query`）。便利ですが、ユーザー入力をそのまま連結すると **SOQLインジェクション** の危険があります。\n\n- 可能なら **バインド変数 `:var`** を使う（最も安全）\n- 文字列連結が避けられないときは **`String.escapeSingleQuotes()`**\n- 取得対象は許可リストで検証する\n\n> ⚠️ 「ユーザー入力をクエリ文字列に直接連結」は典型的な脆弱パターン。",
+        "body": "動的SOQLはDatabase.query/queryWithBinds等でクエリ文字列を実行します。\n\n- 値にはバインドを優先。バインド値自体をescapeSingleQuotesする必要はない\n- queryWithBindsは名前と値のMap、適切なUSER_MODE等を指定できる\n- escapeSingleQuotesは、引用符付き文字列リテラルへ連結する場合の引用符対策\n- オブジェクト/項目名、ORDER BY等のバインドできない構文は許可リストで制限\n- 数値の生連結や識別子までescapeSingleQuotesだけで安全にはならない",
         "code": "String key = userInput;             // 信用できない入力\n// ✅ バインドが第一選択\nList<Account> a = [SELECT Id FROM Account WHERE Name = :key];\n// ✅ 動的にせざるを得ないときはエスケープ\nString q = 'SELECT Id FROM Account WHERE Name = \\'' +\n           String.escapeSingleQuotes(key) + '\\'';\nList<Account> b = Database.query(q);"
       },
       {
@@ -324,7 +324,7 @@
       },
       {
         "title": "DML文 vs Database メソッド",
-        "body": "| | DML文（insert 等） | Database.insert 等 |\n|---|---|---|\n| 一部失敗時 | **全件ロールバック**（例外） | `allOrNone=false` で**成功分は確定** |\n| 結果 | 例外で受ける | **SaveResult[]** で1件ずつ成否を確認 |\n| 用途 | 全件成功が前提 | 部分成功を許容・失敗を記録 |\n\n- 「全部成功か全部失敗か」→ DML文\n- 「通る分は通して、失敗をログしたい」→ `Database.insert(list, false)`\n\n> ⚠️ allOrNone=false は **例外を投げない**ので、SaveResult の確認を忘れない。",
+        "body": "| | DML文（insert 等） | Database.insert 等 |\n|---|---|---|\n| 一部失敗時 | **全件ロールバック**（例外） | `allOrNone=false` で**成功分は確定** |\n| 結果 | 例外で受ける | **SaveResult[]** で1件ずつ成否を確認 |\n| 用途 | 全件成功が前提 | 部分成功を許容・失敗を記録 |\n\n- 「全部成功か全部失敗か」→ DML文\n- 「通る分は通して、失敗をログしたい」→ `Database.insert(list, false)`\n\n> ⚠️ allOrNone=false は **例外を投げない**ので、SaveResult の確認を忘れない。\n\n部分成功は個別コミットではありません。成功したDMLも、後続の未捕捉例外やLimitExceptionでトランザクションが失敗すれば戻ります。SaveResultを入力順に確認し、catchで続行する場合も全体の整合性を設計します。",
         "code": "Database.SaveResult[] rs = Database.insert(accs, false); // 部分成功OK\nfor (Database.SaveResult r : rs) {\n    if (!r.isSuccess()) {\n        for (Database.Error e : r.getErrors())\n            System.debug(e.getMessage());\n    }\n}"
       },
       {
@@ -333,8 +333,8 @@
       },
       {
         "title": "例外処理（try / catch / finally）",
-        "body": "実行時の失敗は **例外** として投げられます。\n\n- 代表例外：**DmlException / NullPointerException / QueryException / ListException / LimitException**\n- **LimitException** など一部は **catch できない**（ガバナ制限超過）\n- `finally` は成功・失敗に関わらず必ず実行\n- **カスタム例外** は `class MyException extends Exception {}` で定義\n\n> ⚠️ 「ガバナ制限超過は catch して継続」はできない。設計で超えないようにする。",
-        "code": "public class MyException extends Exception {}\ntry {\n    insert acc;\n} catch (DmlException e) {\n    System.debug('DML失敗: ' + e.getMessage());\n    throw new MyException('登録に失敗しました', e);\n} finally {\n    // 後始末（必ず実行）\n}"
+        "body": "通常のDmlException/QueryException等は型別にcatchできます。カスタム例外はExceptionまたは拡張可能なカスタム例外を継承し、名前の末尾をExceptionにします。\n\nfinallyは通常の終了と捕捉可能な例外では実行されますが、LimitException等の致命的な中断では実行されません。制限超過をcatch/finallyで回復する設計にはできません。",
+        "code": "public class MyException extends Exception {}\ntry {\n    insert acc;\n} catch (DmlException e) {\n    System.debug('DML失敗: ' + e.getMessage());\n    throw new MyException('登録に失敗しました', e);\n} finally {\n    // 通常の終了・捕捉可能例外での後始末。LimitExceptionでは実行されない\n}"
       },
       {
         "title": "理解度チェック",
@@ -358,17 +358,17 @@
     "slides": [
       {
         "title": "このレッスンで学ぶこと",
-        "body": "重い処理・外部連携・大量データは、**非同期 Apex** で別トランザクションに逃がします。\n\n### 今回のテーマ\n- **@future / Queueable / Batch / Schedulable** の使い分け\n- 非同期での **コールアウト**\n- ジョブの監視（AsyncApexJob）\n\n> 「より高いガバナ制限」「あとで実行」「大量分割」が非同期の価値。"
+        "body": "重い処理・外部連携・大量データは、**非同期 Apex** で別トランザクションに逃がします。\n\n### 今回のテーマ\n- **@future / Queueable / Batch / Schedulable** の使い分け\n- 非同期での **コールアウト**\n- ジョブの監視（AsyncApexJob）\n\n> 「より高いガバナ制限」「あとで実行」「大量分割」が非同期の価値。\n\nScheduled Apexには同期のガバナ制限が適用されます。Queueableでも1トランザクションの登録上限や1実行からの子ジョブ数を守り、非同期なら無制限・即時実行になると仮定しません。"
       },
       {
         "title": "4つの非同期の使い分け",
-        "body": "| 種類 | 向いている用途 | 特徴 |\n|---|---|---|\n| **@future** | 軽い分離・コールアウト | 引数は**プリミティブのみ**・連鎖や監視は不可 |\n| **Queueable** | 順序/連鎖が要る処理 | **sObjectを渡せる**・**ジョブID返却**・チェーン可 |\n| **Batch** | **大量データ**を分割処理 | start/execute/finish・バッチサイズ指定 |\n| **Schedulable** | **定時実行** | スケジュール登録（単体/Batchと併用） |\n\n> 「巨大データ」→Batch、「連鎖・監視したい」→Queueable、「定時」→Schedulable。",
+        "body": "| 種類 | 向いている用途 | 特徴 |\n|---|---|---|\n| **@future** | 軽い分離・コールアウト | 引数は**プリミティブのみ**・直接の連鎖不可・戻り値なし（AsyncApexJobでの監視は可能） |\n| **Queueable** | 順序/連鎖が要る処理 | **sObjectを渡せる**・**ジョブID返却**・チェーン可 |\n| **Batch** | **大量データ**を分割処理 | start/execute/finish・バッチサイズ指定 |\n| **Schedulable** | **定時実行** | スケジュール登録（単体/Batchと併用） |\n\n> 「巨大データ」→Batch、「連鎖・監視したい」→Queueable、「定時」→Schedulable。",
         "fig": "async-apex",
         "figCap": "非同期Apexの使い分け"
       },
       {
         "title": "非同期でのコールアウト",
-        "body": "外部Webサービス呼び出し（**コールアウト**）には制約があります。\n\n- **DMLの後に同期コールアウト不可**（\"uncommitted work pending\"）→ 非同期に逃がす\n- @future は `(callout=true)` を付ける\n- Queueable は `Database.AllowsCallouts` を実装\n\n> ⚠️ トリガから外部APIを叩くなら、@future(callout=true) か Queueable 経由が定石。",
+        "body": "外部Webサービス呼び出し（**コールアウト**）には制約があります。\n\n- **DMLの後に同期コールアウト不可**（\"uncommitted work pending\"）→ 非同期に逃がす\n- @future は `(callout=true)` を付ける\n- Queueable は `Database.AllowsCallouts` を実装\n\n> ⚠️ トリガから外部APIを叩くなら、@future(callout=true) か Queueable 経由が定石。\n\nSavepoint後のDMLをrollbackし、不要なSavepointをDatabase.releaseSavepoint()で解放してcalloutする対応構成もあります。rollbackだけでCPUなどのガバナ消費量が戻るわけではありません。",
         "code": "public class SyncJob implements Queueable, Database.AllowsCallouts {\n    public void execute(QueueableContext ctx) {\n        HttpRequest req = new HttpRequest();\n        req.setEndpoint('callout:MyNamedCred/api');\n        req.setMethod('GET');\n        HttpResponse res = new Http().send(req);\n    }\n}\nSystem.enqueueJob(new SyncJob());"
       },
       {
@@ -408,7 +408,7 @@
       },
       {
         "title": "レコードトリガフローと実行位置",
-        "body": "レコードトリガフローは、保存時の処理順序の中で動きます。\n\n- **保存前（before-save）**：自分の項目を更新（追加DML不要・高速）。Apexのbeforeトリガ相当\n- **保存後（after-save）**：関連レコード作成、メール、外部連携など\n\n> ⚠️ 「同じレコードの項目を入れるだけ」なら保存前フローが効率的。",
+        "body": "レコードトリガフローは、保存時の処理順序の中で動きます。\n\n- **保存前（before-save）**：自分の項目を更新（追加DML不要・高速）。Apexのbeforeトリガ相当\n- **保存後（after-save）**：関連レコード作成、メール、外部連携など\n\n> ⚠️ 「同じレコードの項目を入れるだけ」なら保存前フローが効率的。\n\n保存前フローでもGet Recordsを使えます。Custom Errorで保存や削除を拒否できます。フォルトパスを通っただけで過去のDMLが必ず戻るわけではなく、必要ならCustom Error等を使います。削除時レコードトリガーフローは削除前で動きます。",
         "fig": "record-triggered-flow",
         "figCap": "レコードトリガフローのタイミング"
       },
@@ -419,7 +419,7 @@
       },
       {
         "title": "宣言的 vs コードの判断",
-        "body": "| まず宣言的（フロー） | コード（Apex）が必要 |\n|---|---|\n| 標準的な自動化・項目更新 | 複雑な分岐/ループ・大量データ |\n| 保守を管理者に寄せたい | 外部連携・厳密なトランザクション制御 |\n| 変更頻度が高い | 高度なテスト/再利用が要る |\n\n- 公式の優先順位：**No-code → Low-code（フロー）→ Pro-code（Apex）**\n- 同種の自動化を **重複** させない（フローとトリガの二重実行に注意）\n\n> 「できるだけ宣言的に、足りない所だけコード」が試験の基本姿勢。",
+        "body": "| まず宣言的（フロー） | コード（Apex）が必要 |\n|---|---|\n| 標準的な自動化・項目更新 | 複雑な分岐/ループ・大量データ |\n| 保守を管理者に寄せたい | 外部連携・厳密なトランザクション制御 |\n| 変更頻度が高い | 高度なテスト/再利用が要る |\n\n- 公式の優先順位：**No-code → Low-code（フロー）→ Pro-code（Apex）**\n- 同種の自動化を **重複** させない（フローとトリガの二重実行に注意）\n\n> 「できるだけ宣言的に、足りない所だけコード」が試験の基本姿勢。\n\nFlowのHTTP CalloutやExternal Servicesもあるため、外部REST連携だけを理由にApex必須とはしません。処理量、複雑性、保守、テスト、トランザクション境界を比較します。",
         "fig": "declarative-vs-code",
         "figCap": "宣言的とコードの使い分け"
       },
@@ -488,7 +488,7 @@
       },
       {
         "title": "@wire と命令的 Apex",
-        "body": "Apex メソッドは **@AuraEnabled(cacheable=true)** にすると LWC から呼べます。\n\n| | @wire | 命令的（imperative） |\n|---|---|---|\n| 呼び出し | プロパティ/関数に**自動**で結線 | ボタン等で**任意のタイミング**に呼ぶ |\n| キャッシュ | cacheable で効く | 必要なら自前 |\n| 向き | 取得（読み取り）中心 | 取得・更新どちらも |\n\n> 「画面表示と同時に取得」→@wire、「クリックで取得/更新」→命令的。",
+        "body": "Apexを公開するにはpublic/global staticメソッドに@AuraEnabledを付けます。\n\n| 呼出し | 条件・動作 |\n|---|---|\n| @wire | 読み取り専用のcacheable=trueが必須。リアクティブなデータ提供でキャッシュも利用 |\n| 命令的 | 任意の時点でPromiseとして呼び出す。参照・更新が可能 |\n\n- 更新DMLを行うメソッドにはcacheable=trueを付けない\n- 命令的でも読み取りのcacheable=trueならクライアントキャッシュを利用できる\n- refreshApexにはwired値全体を渡す。LDSはApex等の更新をnotifyRecordUpdateAvailableで通知する",
         "code": "import { LightningElement, wire } from 'lwc';\nimport getAccounts from '@salesforce/apex/AccountCtrl.getAccounts';\nexport default class AccList extends LightningElement {\n    @wire(getAccounts) accounts;   // 自動結線\n}"
       },
       {
@@ -529,7 +529,7 @@
       },
       {
         "title": "Lightning Data Service",
-        "body": "LDS はレコードを **共有キャッシュ** 経由で扱い、**Apex 不要**でCRUDできます。\n\n- `lightning-record-form / record-edit-form / record-view-form`\n- ワイヤアダプタ `getRecord / createRecord / updateRecord / deleteRecord`（**uiRecordApi**）\n- **FLS と共有を自動で考慮**し、更新は他コンポーネントにも自動反映\n\n> ⚠️ 単一レコードの編集に Apex を書くのは過剰。まず LDS を検討。",
+        "body": "LDS はレコードを **共有キャッシュ** 経由で扱い、**Apex 不要**でCRUDできます。\n\n- `lightning-record-form / record-edit-form / record-view-form`\n- ワイヤアダプター `getRecord` と、命令的関数 `createRecord / updateRecord / deleteRecord`（**uiRecordApi**）\n- **FLS と共有を自動で考慮**し、更新は他コンポーネントにも自動反映\n\n> ⚠️ 単一レコードの編集に Apex を書くのは過剰。まず LDS を検討。",
         "code": "<lightning-record-form\n    record-id={recordId}\n    object-api-name=\"Account\"\n    fields={fields}\n    onsuccess={handleSaved}>\n</lightning-record-form>"
       },
       {
@@ -538,8 +538,8 @@
       },
       {
         "title": "UI でのセキュリティ",
-        "body": "- LDS・基盤コンポーネントは **FLS/共有を尊重**する\n- 一方、**Apex（@AuraEnabled）経由**で出すデータは **自分で CRUD/FLS を守る**必要がある（Lesson 4）\n- **Lightning Web Security（LWS）** がコンポーネント間を隔離\n\n> ⚠️ 「LWC だから安全」ではない。Apex 経由のデータは FLS チェックが要る。",
-        "code": "// Apex 側で FLS を尊重して返す\n@AuraEnabled(cacheable=true)\npublic static List<Account> getAccounts() {\n    return [SELECT Name, AnnualRevenue FROM Account WITH SECURITY_ENFORCED];\n}"
+        "body": "Apexのアクセスは**APIバージョンと実行モード**を区別します。\n\n| 制御 | 意味 |\n|---|---|\n| with sharing | レコード共有を適用。単独ではCRUD/FLSの指定ではない |\n| USER_MODE | データベース操作で共有・CRUD・FLS等を適用し、権限違反は例外 |\n| SYSTEM_MODE | CRUD/FLSを自動適用しない。クラスの共有指定とは別 |\n| stripInaccessible | 権限のない項目を除去したコピーを返す。getRecords()を使う |\n\n- API67.0以降のDB操作の既定はUSER_MODE。API66.0以前はSYSTEM_MODE\n- API67.0以降は共有指定省略のクラスもwith sharingが既定。古い版の省略は呼出し文脈の影響を受ける\n- 旧WITH SECURITY_ENFORCEDはAPI67.0以降では使えず、WITH USER_MODEへ移行\n- 除去して表示を継続する場合は、共有を適用したクラスで明示SYSTEM_MODEの取得後にstripInaccessibleを使うなど、全体を設計\n- ルートオブジェクト権限違反はstripInaccessibleの既定で例外。行共有の代替ではない\n\nLDS/UI APIで取得するレコードにはCRUD/FLS/共有が適用されます。見た目の基本コンポーネントすべてが任意のApexデータまで自動で保護するわけではありません。",
+        "code": "// with sharingクラス内。権限違反時は例外として扱う設計\n@AuraEnabled(cacheable=true)\npublic static List<Account> getAccounts() {\n    return [SELECT Id, Name, AnnualRevenue FROM Account WITH USER_MODE];\n}"
       },
       {
         "title": "理解度チェック",
@@ -609,7 +609,7 @@
       },
       {
         "title": "一覧とページネーション",
-        "body": "複数レコードの一覧・ページ送りには **StandardSetController** を使います。\n\n- リストビュー、選択、ページング（`next/previous`、`setPageSize`）を提供\n- 大量データを分割表示できる\n- 命令的に SOQL を組んで渡すことも可能\n\n> 「一覧＋ページ送り」を標準機能で実装するなら StandardSetController。",
+        "body": "複数レコードの一覧・ページ送りには **StandardSetController** を使います。\n\n- リストビュー、選択、ページング（`next/previous`、`setPageSize`）を提供\n- 大量データを分割表示できる\n- 命令的に SOQL を組んで渡すことも可能\n\n> 「一覧＋ページ送り」を標準機能で実装するなら StandardSetController。\n\nStandardSetControllerの最大レコード数は10,000件です。QueryLocatorで超えると例外、Listを渡す場合は先頭10,000件に制限されます。10万件全体をViewStateへ保持せず、キーセットによるページ単位の取得等を設計します。",
         "code": "public ApexPages.StandardSetController con {\n    get {\n        if (con == null) {\n            con = new ApexPages.StandardSetController(\n                [SELECT Name FROM Account LIMIT 1000]);\n            con.setPageSize(20);\n        }\n        return con;\n    }\n    set;\n}"
       },
       {
@@ -658,7 +658,7 @@
       },
       {
         "title": "カバレッジ要件",
-        "body": "本番デプロイには **コードカバレッジ** の条件があります。\n\n- 本番への配置は **組織全体で 75% 以上**\n- 各 **トリガは最低 1% 以上**（実質、意味のあるテストが必要）\n- カバレッジは「行が実行されたか」。**assert が無くても%は上がる**が、品質の担保にはならない\n\n> ⚠️ 「75%」「トリガは最低1%」は数字で問われる。assert 無しはアンチパターン。"
+        "body": "RunLocalTests/RunAllTestsInOrgでは組織全体75%以上と全トリガの非ゼロカバレッジが必要です。RunSpecifiedTestsではデプロイする各クラス・各トリガが個別に75%以上必要です。実行対象のテストはすべて成功させます。トリガを固定の1%と覚えません。\n\nカバレッジは実行した行の割合で、Assertがなくても上がります。入力・出力・保存結果・例外・境界をAssertで確認することが品質の検証です。"
       },
       {
         "title": "理解度チェック",
@@ -686,7 +686,7 @@
       },
       {
         "title": "デバッグログとトレースフラグ",
-        "body": "- **System.debug(LoggingLevel, msg)** でログ出力\n- **トレースフラグ** を設定したユーザー/クラスの実行でログが記録される\n- ログには上限サイズ・保持期間があり、超過分は切れる\n- ログのカテゴリ（DB / Apex Code / Callout / Validation など）ごとに詳細度を設定\n\n> ⚠️ トレースフラグが無い／期限切れだとログが残らない。"
+        "body": "System.debug()は既定DEBUGで、明示LoggingLevelにより必要なログレベルが変わります。ユーザーのUSER_DEBUG等のトレースがログを生成し、クラスのCLASS_TRACINGは詳細度の上書きだけではログを生成しません。\n\n1ログ20MBを超える場合は古い部分等が切り詰められ、直近の内容が残されます。システムログは24時間、監視ログは7日間が通常の保持期間です。必要なカテゴリの詳細度と期限を設定します。"
       },
       {
         "title": "ログレベルの選び方",
@@ -723,7 +723,7 @@
       },
       {
         "title": "サンドボックスの種類",
-        "body": "| 種類 | データ | 用途 | リフレッシュ |\n|---|---|---|---|\n| **Developer** | 本番データなし（設定のみ） | 個人開発 | 1日 |\n| **Developer Pro** | データなし・容量大 | 開発/単体テスト | 1日 |\n| **Partial Copy** | 本番の**一部サンプル** | 統合/QA | 5日 |\n| **Full** | 本番の**完全コピー** | UAT/性能/ステージング | 29日 |\n\n> ⚠️ 本番同等データでの最終確認は **Full**。軽い開発は **Developer**。",
+        "body": "| 種類 | データ | 用途 | リフレッシュ |\n|---|---|---|---|\n| **Developer** | 本番データなし（設定のみ） | 個人開発 | 1日 |\n| **Developer Pro** | データなし・容量大 | 開発/単体テスト | 1日 |\n| **Partial Copy** | 本番の**一部サンプル** | 統合/QA | 5日 |\n| **Full** | 本番の**完全コピー** | UAT/性能/ステージング | 29日 |\n\n> ⚠️ 本番同等データでの最終確認は **Full**。軽い開発は **Developer**。\n\nPartial Copyはテンプレート必須で5GBとサンプル件数の制約があります。Fullのテンプレートは任意で、必要なライセンスがあれば複数保有も可能です。",
         "fig": "sandbox-types",
         "figCap": "サンドボックスの種類"
       },
@@ -735,7 +735,7 @@
       },
       {
         "title": "Metadata API とテストレベル",
-        "body": "- **Metadata API / Ant 移行ツール / SFDX**：ファイルベースでメタデータを運ぶ（CI/CDや大規模に向く）\n- 本番配置時の **テストレベル**：\n  - **RunLocalTests**（自組織のテスト）／**RunAllTestsInOrg**／**RunSpecifiedTests**\n- 本番は実質テスト実行とカバレッジ達成が必須\n\n> 「宣言的に手早く＝変更セット」「自動化/再現性＝Metadata API/DX」。"
+        "body": "| 手段 | 用途 |\n|---|---|\n| 変更セット | 関連組織間のUI操作。削除不可、依存は確認して追加 |\n| Metadata API + Salesforce CLI | retrieve/deploy、CI/CD、削除を含むメタデータ管理 |\n| Salesforce DX | ソースとGitを中心にスクラッチ組織等で再現可能な開発 |\n\n- 現行コマンド例：sf project deploy start / sf project retrieve start / sf org create scratch / sf apex run test\n- Ant移行ツールはSpring24で提供終了。旧資産の理解用で、新規自動化にはCLI等を使う\n- Scratchは既定7日/最大30日。Dev Hubは本番/Developer Edition等で有効化し、SandboxはDev Hubにできない\n- Sandboxの再作成間隔：Developer/Pro 1日、Partial 5日（テンプレート必須）、Full 29日（テンプレート任意）\n- Quick Deployは要件を満たす成功済み検証から10日以内等の条件付き。変更後も無条件で再テスト不要とは限らない\n\nRunLocalTests/RunAllTestsInOrgでは組織全体75%以上と全トリガの非ゼロカバレッジが必要です。RunSpecifiedTestsではデプロイする各クラス・各トリガが個別に75%以上必要です。実行対象のテストはすべて成功させます。トリガを固定の1%と覚えません。"
       },
       {
         "title": "理解度チェック",
@@ -772,7 +772,7 @@
       },
       {
         "title": "パッケージ3種とバックアップ",
-        "body": "| パッケージ | 特徴 | 主な用途 |\n|---|---|---|\n| **未管理** | 編集可・更新管理なし | テンプレート配布 |\n| **管理** | 名前空間・**バージョン管理/保護**・AppExchange | 製品配布（ISV） |\n| **アンロック** | ソース駆動・社内のモジュール管理 | 自社開発の構造化 |\n\n- **データのバックアップ**：データエクスポートサービス（週次/月次）、Data Loader、レポート\n- メタデータは Git、データはエクスポートで守る\n\n> ⚠️ AppExchange 配布・知財保護＝**管理**、社内モジュール化＝**アンロック**。"
+        "body": "| パッケージ | 特徴 | 主な用途 |\n|---|---|---|\n| **未管理** | 編集可・更新管理なし | テンプレート配布 |\n| **管理** | 名前空間・**バージョン管理/保護**・AgentExchange（旧AppExchange） | 製品配布（ISV） |\n| **アンロック** | ソース駆動・社内のモジュール管理 | 自社開発の構造化 |\n\n- **データのバックアップ**：データエクスポートサービス（週次/月次）、Data Loader、レポート\n- メタデータは Git、データはエクスポートで守る\n\n> ⚠️ AgentExchange（旧AppExchange） 配布・知財保護＝**管理**、社内モジュール化＝**アンロック**。"
       },
       {
         "title": "理解度チェック＆修了",

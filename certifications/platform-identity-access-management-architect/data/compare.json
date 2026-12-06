@@ -1,0 +1,6 @@
+[
+  {
+    "title": "学習範囲内の使い分け",
+    "content": "| 役割 | 仕組み |\n|---|---|\n| ログインの認証 | SAML SSO等 |\n| ユーザー状態の同期 | SCIM等のプロビジョニング連携 |\n| 相互TLS | クライアント/サーバー双方の証明書と信頼を管理 |\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298975&language=en_US&type=1) / [資料2](https://help.salesforce.com/s/articleView?id=000385468&language=en_US&type=1) / [資料3](https://help.salesforce.com/s/articleView?id=xcloud.identity_scim_overview.htm&language=en_US&type=5) / [資料4](https://help.salesforce.com/s/articleView?id=xcloud.sso_jit_about.htm&language=en_US&type=5)"
+  }
+]

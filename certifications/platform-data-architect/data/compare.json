@@ -1,0 +1,6 @@
+[
+  {
+    "title": "学習範囲内の使い分け",
+    "content": "| 知りたいこと | 使う情報 |\n|---|---|\n| ユーザーのログインやダウンロード | Event Monitoring |\n| 項目値の変更 | 項目履歴/Field Audit Trail等 |\n| Bulkロードのロック競合 | 親キー・ジョブ分割・同時実行・エラー結果 |\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298972&language=en_US&type=1) / [資料2](https://trailhead.salesforce.com/content/learn/modules/event-log-files-quick-look/access-and-use-your-event-log-files) / [資料3](https://developer.salesforce.com/docs/platform/object-reference/references/eventlogfile-supported-event-types/object-eventlogfile-packageinstall.html) / [資料4](https://www.salesforce.com/partners/become-an-isv-partner/) / [資料5](https://developer.salesforce.com/docs/platform/api-asynch/guide/datafiles-organize-data.html)"
+  }
+]

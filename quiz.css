@@ -1958,3 +1958,6 @@ textarea { min-height: var(--ui-control-min); }
 .ui-state.error .ui-state-symbol { color: var(--danger); }
 .cram-empty,
 .nb-empty { padding: 0; }
+
+/* Long textbook and cram section labels must fit narrow screens. */
+#tb-cmp .filter-bar .chip,#cram-body .filter-bar .chip{max-width:100%;white-space:normal;overflow-wrap:anywhere}

@@ -7,7 +7,7 @@
   {
     "title": "主従関係 vs 参照関係",
     "domain": "fund",
-    "content": "| 観点 | 主従関係（Master-Detail） | 参照関係（Lookup） |\n|---|---|---|\n| 親の削除 | ★ 子もカスケード削除 | クリア or 削除禁止を選択 |\n| 所有者・共有 | ★ 親から継承（子に所有者なし） | 子が独自に保持 |\n| 積み上げ集計 | ★ 親側に作成できる | 不可 |\n| 必須性 | 子に親が必須 | 任意（空可） |\n| 多対多 | 2つの主従で接合オブジェクト | — |\n\n> 参照→主従への変換は、参照が空の子が1件でもあると不可。\n> 積み上げ集計が要る／親削除で子も消したい＝主従、疎結合＝参照。"
+    "content": "| 観点 | カスタム主従 | 参照 |\n|---|---|---|\n| 親削除 | 子も削除 | クリア／削除禁止等を設定 |\n| 所有・共有 | 親に従う | 子が独自に保持 |\n| 集計 | 親に積み上げ集計 | 通常の参照では不可 |\n| 必須性 | 親が必須 | 必須にも設定可能 |\n\n- 多対多は中間オブジェクトで表現。2つの主従が標準的ですが、独立した共有が必要なら2つの参照でも設計可能\n- 2主従の接合では主側が所有者継承等を決定。共有は両親へのアクセスと各関係のSharing Settingも確認\n- 積み上げ集計はカスタム主従と、Account–Opportunity等の対応する標準関係で利用可能\n- 参照→主従は全ての子に親が入り、変換条件を満たす必要。積み上げ集計が残る主従は参照へ戻せない\n- 外部IDはupsert照合に利用。Uniqueとの併用で重複防止\n- 数式項目は参照時に計算。クロスオブジェクト数式で親項目を表示\n- IDは15桁では大文字小文字を区別、18桁はチェックサムを付加"
   },
   {
     "title": "List / Set / Map",
@@ -37,7 +37,7 @@
   {
     "title": "with sharing / without / inherited",
     "domain": "fund",
-    "content": "| 指定 | レコード共有 | 用途 |\n|---|---|---|\n| with sharing | ★ 実行ユーザーの共有を適用 | ユーザー権限を尊重 |\n| without sharing | 共有を無視（システム） | 意図的に全件操作 |\n| inherited sharing | 呼び出し元の共有を継承 | 再利用クラスの安全な既定 |\n\n> with sharing が適用するのは「共有のみ」。FLS・CRUD は別途（WITH SECURITY_ENFORCED 等）。\n> 指定なしのクラスは原則 without 相当の挙動になり得るため、明示が安全。"
+    "content": "Apexのアクセスは**APIバージョンと実行モード**を区別します。\n\n| 制御 | 意味 |\n|---|---|\n| with sharing | レコード共有を適用。単独ではCRUD/FLSの指定ではない |\n| USER_MODE | データベース操作で共有・CRUD・FLS等を適用し、権限違反は例外 |\n| SYSTEM_MODE | CRUD/FLSを自動適用しない。クラスの共有指定とは別 |\n| stripInaccessible | 権限のない項目を除去したコピーを返す。getRecords()を使う |\n\n- API67.0以降のDB操作の既定はUSER_MODE。API66.0以前はSYSTEM_MODE\n- API67.0以降は共有指定省略のクラスもwith sharingが既定。古い版の省略は呼出し文脈の影響を受ける\n- 旧WITH SECURITY_ENFORCEDはAPI67.0以降では使えず、WITH USER_MODEへ移行\n- 除去して表示を継続する場合は、共有を適用したクラスで明示SYSTEM_MODEの取得後にstripInaccessibleを使うなど、全体を設計\n- ルートオブジェクト権限違反はstripInaccessibleの既定で例外。行共有の代替ではない"
   },
   {
     "title": "Sandbox の種類",
@@ -47,16 +47,16 @@
   {
     "title": "LWC / Aura / Visualforce",
     "domain": "ui",
-    "content": "| 観点 | LWC | Aura | Visualforce |\n|---|---|---|---|\n| 位置づけ | ★ 推奨・Web標準・軽量 | 旧フレームワーク | 旧来のページ技術 |\n| 通信 | CustomEvent / LMS | コンポーネント/アプリイベント | ポストバック/Remoting |\n| データ | LDS(uiRecordApi)/@wire | force:recordData | 標準/カスタムコントローラ |\n| 得意 | 新規UI全般 | 既存資産 | ★ PDF帳票・メール・公開ページ |\n\n> Aura 内に LWC は配置可、LWC 内に Aura は不可（移行は外側から）。\n> PDF 出力（renderAs=pdf）は Visualforce の領分。"
+    "content": "| 観点 | LWC | Aura | Visualforce |\n|---|---|---|---|\n| 位置づけ | ★ 推奨・Web標準・軽量 | 旧フレームワーク | 旧来のページ技術 |\n| 通信 | CustomEvent / LMS | コンポーネント/アプリイベント | ポストバック/Remoting |\n| データ | LDS(uiRecordApi)/@wire | force:recordData | 標準/カスタムコントローラ |\n| 得意 | 新規UI全般 | 既存資産 | ★ PDF帳票・メール・公開ページ |\n\n> Aura 内に LWC は配置可、LWC 内に Aura は不可（移行は包含階層の末端から）。\n> PDF 出力（renderAs=pdf）は Visualforce の領分。"
   },
   {
     "title": "パッケージ 3種",
     "domain": "deploy",
-    "content": "| 種別 | 名前空間 | コード | アップグレード | 用途 |\n|---|---|---|---|---|\n| 管理 | ★ あり（必須） | 保護（編集不可） | ★ 可 | AppExchange/IP保護 |\n| アンロック | 任意 | 参照・編集可 | ★ 可 | ★ 社内のソース駆動 |\n| 未管理 | なし | 編集可 | ★ 不可 | テンプレート配布 |\n\n> 社内でモジュール化・バージョン管理＝アンロック、配布・IP保護＝管理、配布後に編集前提＝未管理。"
+    "content": "| 種別 | 特徴 |\n|---|---|\n| 管理 | 名前空間・バージョン更新・Apex等の知財保護。変更可否はメタデータと属性ごとに異なる |\n| アンロック | ソース駆動・依存管理・バージョン更新。購読側でも編集できる構成 |\n| 未管理 | 編集可能な配布元。パッケージとしての版更新は不可。Gitによる管理は可能 |\n\n> 管理パッケージの全メタデータが変更不能なわけではありません。VisualforceマークアップとApexのソース保護も区別します。現在のマーケットプレイス名はAgentExchange（旧AppExchange）。"
   },
   {
     "title": "リリース手段の使い分け",
     "domain": "deploy",
-    "content": "| 手段 | 操作 | 範囲 | 自動化 |\n|---|---|---|---|\n| 変更セット | ★ UI・宣言的 | 関連組織間のみ | 不向き |\n| Metadata API | package.xml＋CLI/Ant | 認証できる任意組織 | ★ CI/CD向き |\n| Salesforce DX | ソース駆動・CLI | スクラッチ/任意組織 | ★ バージョン管理 |\n\n> 手軽＝変更セット、スクリプト/CI-CD＝Metadata API・DX。\n> 本番のテストレベル: RunSpecifiedTests（個別75%必要）/ RunLocalTests / RunAllTestsInOrg。"
+    "content": "| 手段 | 範囲・用途 |\n|---|---|\n| 変更セット | 関連組織間。UI操作、依存を追加し検証して配置 |\n| Metadata API + sf CLI | 権限を持つ組織への取得・配置・CI/CD |\n| Salesforce DX | ソース駆動開発、Git、スクラッチ組織等 |\n\nAnt移行ツールはSpring24で提供終了。新規にはsf CLI等を使います。Metadata APIのdeployもテストを実行できます。\n\nRunLocalTests/RunAllTestsInOrgでは組織全体75%以上と全トリガの非ゼロカバレッジが必要です。RunSpecifiedTestsではデプロイする各クラス・各トリガが個別に75%以上必要です。実行対象のテストはすべて成功させます。トリガを固定の1%と覚えません。"
   }
 ]

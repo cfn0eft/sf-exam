@@ -1,0 +1,40 @@
+{
+  "domains": [
+    {
+      "code": "landscape",
+      "name": "現行システムの評価",
+      "weight": 8,
+      "emoji": "📘"
+    },
+    {
+      "code": "needs",
+      "name": "ビジネスニーズの評価",
+      "weight": 11,
+      "emoji": "📘"
+    },
+    {
+      "code": "requirements",
+      "name": "統合要件への変換",
+      "weight": 22,
+      "emoji": "📘"
+    },
+    {
+      "code": "design",
+      "name": "統合ソリューションの設計",
+      "weight": 28,
+      "emoji": "📘"
+    },
+    {
+      "code": "build",
+      "name": "ソリューションの構築",
+      "weight": 23,
+      "emoji": "📘"
+    },
+    {
+      "code": "maintain",
+      "name": "統合の維持",
+      "weight": 8,
+      "emoji": "📘"
+    }
+  ]
+}

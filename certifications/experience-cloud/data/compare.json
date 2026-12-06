@@ -42,7 +42,7 @@
   {
     "title": "テンプレート（用途別の第一候補）",
     "domain": "theme",
-    "content": "要件のキーワードからテンプレートを引く。\n\n| 要件のキーワード | テンプレート | 基盤 |\n|---|---|---|\n| ケース・Q&A・ナレッジ・トピック（コミュニティ） | **Customer Service** ★ | Aura |\n| 認証済み顧客が自分のアカウント管理 | Customer Account Portal | Aura |\n| パートナー営業・リード配信（**Lead Inbox**）・取引登録 | **Partner Central** ★ | Aura |\n| 一般公開の**ナレッジベース/FAQ**（ゲスト向け） | **Help Center** ★ | Aura |\n| 白紙から自由・高速・SEO 重視 | **Build Your Own (LWR)** ★ | LWR |\n\n> ★ 「一般公開のナレッジ」＝Help Center／「パートナーにリード配信」＝Partner Central（Lead Inbox）。\n> ⚠️ Partner Central の標準コンポーネントは **Lead Inbox**。「Lead Distribution / Lead Selector」は実在しない。\n\n---\n\nAccount ManagementはCustomer Account PortalとCustomer Serviceの標準ページに含まれる。標準の同梱範囲、独自開発での拡張、PRM固有の要件を分けて選定する。"
+    "content": "要件のキーワードからテンプレートを引く。\n\n| 要件のキーワード | テンプレート | 基盤 |\n|---|---|---|\n| ケース・Q&A・ナレッジ・トピック（コミュニティ） | **Customer Service** ★ | Aura |\n| 認証済み顧客が自分のアカウント管理 | Customer Account Portal | Aura |\n| パートナー営業・リード配信（**Lead Inbox**）・取引登録 | **Partner Central** ★ | Aura |\n| 一般公開の**ナレッジベース/FAQ**（ゲスト向け） | **Help Center** ★ | Aura |\n| 白紙から自由・高速・SEO 重視 | **Build Your Own (LWR)** ★ | LWR |\n\n> ★ 「一般公開のナレッジ」＝Help Center／「パートナーにリード配信」＝Partner Central（Lead Inbox）。\n> ⚠️ Partner Central の標準コンポーネントは **Lead Inbox**。類似の名称だけでLead Inboxの役割や設定を判断しない。\n\n---\n\nAccount ManagementはCustomer Account PortalとCustomer Serviceの標準ページに含まれる。標準の同梱範囲、独自開発での拡張、PRM固有の要件を分けて選定する。"
   },
   {
     "title": "ブランドセット vs テーマ vs CSS",

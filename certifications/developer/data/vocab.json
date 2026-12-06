@@ -6,12 +6,12 @@
         "title": "オブジェクトのリレーション",
         "jaName": "リレーション",
         "enName": "Relationships",
-        "definition": "オブジェクト間を結ぶ仕組み。主従関係（親削除で子もカスケード削除・所有者と共有を親から継承・積み上げ集計が可能）と参照関係（疎結合・削除時はクリアか削除禁止を選択）が基本。多対多は2つの主従を持つ接合（ジャンクション）オブジェクトで表す。",
+        "definition": "主従・参照等でオブジェクトを関連付けます。カスタム主従は親必須・親削除時に子も削除・共有を継承し、積み上げ集計を利用できます。参照は必須にも設定でき、子が所有者や共有を持ちます。多対多は中間オブジェクトの2つの主従が標準的ですが、2つの参照でも設計可能です。",
         "examPoints": [
-          "積み上げ集計項目は主従関係の親側にのみ作成できる（参照関係では不可）",
+          "積み上げ集計はカスタム主従と、Account–Opportunity等の対応する標準関係で利用可能",
           "主従の子に所有者・共有はなく、親から継承する",
           "参照→主従への変換は、参照項目が空の子レコードが1件でもあると不可",
-          "多対多＝接合オブジェクト＋2つの主従関係"
+          "多対多は2つの主従を持つ中間オブジェクトが標準的。独立した共有等が必要なら2つの参照でも設計可能"
         ],
         "questions": [
           1,
@@ -79,10 +79,10 @@
         "title": "ガバナ制限",
         "jaName": "ガバナ制限",
         "enName": "Governor Limits",
-        "definition": "マルチテナント環境で共有リソースを守るためのトランザクション単位の上限。同期で SOQL 100回・DML 150ステートメント・取得行50,000・DML処理10,000行・CPU 10秒・ヒープ6MB（非同期は一部緩和）。LimitException は捕捉不可。",
+        "definition": "マルチテナント環境で共有リソースを守るためのトランザクション単位の上限。同期で SOQL 100回・DML 150ステートメント・取得行50,000・DML処理10,000行・CPU 10秒・ヒープ10MB（非同期は一部緩和）。LimitException は捕捉不可。",
         "examPoints": [
-          "同期: SOQL 100 / DML 150 / 取得 50,000行 / CPU 10,000ms / ヒープ 6MB",
-          "非同期: CPU 60,000ms・ヒープ 12MB・SOQL 200 など緩和",
+          "同期: SOQL 100 / DML 150 / 取得 50,000行 / CPU 10,000ms / ヒープ 10MB",
+          "非同期: CPU 60,000ms・ヒープ 25MB・SOQL 200 など緩和",
           "ループ内 SOQL/DML が超過の典型原因 → バルク化で回避",
           "LimitException は try-catch で捕捉できない"
         ],
@@ -137,12 +137,12 @@
         "title": "クラスとアクセス修飾子・継承",
         "jaName": "クラス構造",
         "enName": "Classes & Modifiers",
-        "definition": "Apex のクラス構成要素。修飾子を省略すると private。継承は親に virtual/abstract、子に override が必要。プロパティは get/set で公開範囲を個別制御できる。定数は static final。",
+        "definition": "Apexのクラス・メンバー・継承のアクセスを定義する。通常のトップレベルクラスはpublic/globalが必要。内部クラスと通常のメンバーの既定はprivate。内部クラスは1段階まで。上書きには親virtual/abstractと子overrideを使う。",
         "examPoints": [
-          "修飾子省略時は private（global は別名前空間に公開）",
+          "privateが既定なのは内部クラスと通常メンバー。通常トップレベルはpublic/globalを明示",
           "オーバーライドには親 virtual/abstract＋子 override が必須",
           "{ get; private set; } で「外部参照・内部のみ設定」",
-          "定数は static final、@api setter で副作用を実装"
+          "static finalはクラス定数。@apiはApexではなくLWCのJavaScriptデコレーター"
         ],
         "questions": [
           68,
@@ -166,7 +166,7 @@
         "definition": "クラスに1つだけ存在し、寿命は1トランザクション。トランザクション終了で破棄される。この性質を使い「処理済みフラグ」や「処理済み ID の Set」を保持してトリガの再帰実行を防ぐのが定番。",
         "examPoints": [
           "static の寿命は1トランザクション（永続化には custom metadata 等）",
-          "再帰制御は static Boolean / Set<Id> で実行済みを記録",
+          "再帰は新旧値比較と冪等な処理を優先。必要なら操作別/Id別Set。単一Booleanは後続バッチを取りこぼす",
           "Batch の各 execute は別トランザクションなので static は引き継がれない"
         ],
         "questions": [
@@ -239,7 +239,7 @@
         "title": "共有とセキュリティ（OWD / 権限セット / FLS / with sharing）",
         "jaName": "共有とセキュリティ",
         "enName": "Sharing & Security",
-        "definition": "レコードアクセスは OWD（最も制限的なベースライン）→共有ルール/ロール階層で開放。オブジェクト権限はプロファイル/権限セット、項目はFLSで制御。Apex は with sharing で共有を適用、FLS は WITH SECURITY_ENFORCED 等で別途強制。",
+        "definition": "Apexのアクセスは**APIバージョンと実行モード**を区別します。\n\n| 制御 | 意味 |\n|---|---|\n| with sharing | レコード共有を適用。単独ではCRUD/FLSの指定ではない |\n| USER_MODE | データベース操作で共有・CRUD・FLS等を適用し、権限違反は例外 |\n| SYSTEM_MODE | CRUD/FLSを自動適用しない。クラスの共有指定とは別 |\n| stripInaccessible | 権限のない項目を除去したコピーを返す。getRecords()を使う |\n\n- API67.0以降のDB操作の既定はUSER_MODE。API66.0以前はSYSTEM_MODE\n- API67.0以降は共有指定省略のクラスもwith sharingが既定。古い版の省略は呼出し文脈の影響を受ける\n- 旧WITH SECURITY_ENFORCEDはAPI67.0以降では使えず、WITH USER_MODEへ移行\n- 除去して表示を継続する場合は、共有を適用したクラスで明示SYSTEM_MODEの取得後にstripInaccessibleを使うなど、全体を設計\n- ルートオブジェクト権限違反はstripInaccessibleの既定で例外。行共有の代替ではない",
         "examPoints": [
           "OWD はレコードレベルのベースライン、権限セットで権限を追加付与",
           "FLS は UI・レポート・API すべてに適用される",
@@ -269,7 +269,7 @@
         "title": "カスタムメタデータ型・カスタム設定・カスタム権限",
         "jaName": "設定の保持",
         "enName": "Custom Metadata / Settings / Permissions",
-        "definition": "カスタムメタデータ型はレコードごとメタデータとして移行でき、getAll/getInstance で SOQL 制限を消費せず取得。カスタム設定（階層型はユーザー/プロファイル別）も SOQL なしで参照。カスタム権限は機能のオン/オフ判定に使う。",
+        "definition": "カスタムメタデータは定義とレコードをメタデータとして移行できる。getAll/getInstanceはSOQLを発行しないが長いテキストは255文字まで。全文が必要なSOQLやFlowからの参照では取得・制限の扱いが異なる。階層カスタム設定はユーザー/プロファイル別の値、カスタム権限は機能の許可判定に使う。",
         "examPoints": [
           "カスタムメタデータ=定義と値を変更セットで一緒に移行できる",
           "階層カスタム設定=ユーザー/プロファイルで値を上書き（SOQL不要）",
@@ -343,10 +343,10 @@
         "title": "多対多と接合（ジャンクション）オブジェクト",
         "jaName": "多対多",
         "enName": "Many-to-Many / Junction Object",
-        "definition": "多対多の関連は、2つの主従関係を持つ接合（ジャンクション、連結）オブジェクトで表現する。1つ目の主従が主オブジェクト、2つ目が詳細側になり、両親のレコードを横断して関連を保持する。受講者⇔コース、機械⇔部品のような関係に使う。",
+        "definition": "多対多は2つの親参照を持つ中間オブジェクトで表す。標準的なジャンクションは2つの主従を持ち、最初が主側、2番目が副側。2番目も親であり「詳細側」ではない。独立した所有者・削除・共有が必要なら2つの参照関係でも設計できる。",
         "examPoints": [
-          "多対多＝接合オブジェクト＋2つの主従関係",
-          "1つ目の主従が主（所有者・共有・キュー）を決める",
+          "標準的な中間オブジェクトは2つの主従。多対多の実現を主従だけに限定しない",
+          "主側は所有者の継承等に影響。2つの主従の共有は両親へのアクセスと関係のSharing Settingも確認",
           "両親どちらの削除でも接合レコードは削除される",
           "接合の両親側にそれぞれ積み上げ集計を作成できる"
         ],
@@ -390,7 +390,7 @@
         "enName": "Roll-Up Summary Field",
         "definition": "主従関係の親側に作成し、子レコードの件数・合計・最小・最大を自動集計する読み取り専用項目。参照関係では作成できない。複数通貨組織では、通貨項目の積み上げは親レコードの通貨に換算して集計される。",
         "examPoints": [
-          "積み上げ集計は主従関係の親側にのみ作成（参照関係は不可）",
+          "積み上げ集計はカスタム主従の親と、対応する標準関係で利用可能。通常の参照は対象外",
           "COUNT / SUM / MIN / MAX を子レコードから集計",
           "子の変更で親側が再計算され、処理順序の後半で走る",
           "複数通貨では親の通貨に換算して合算される"
@@ -450,7 +450,7 @@
         "title": "複数選択リスト項目",
         "jaName": "複数選択リスト",
         "enName": "Multi-Select Picklist",
-        "definition": "複数の値を同時に選べる選択リスト。選択した値は Apex では1つの String にセミコロン区切りで格納される。String.split(';') で配列化し、contains/includes で判定する。SOQL では INCLUDES / EXCLUDES 演算子で絞り込む。",
+        "definition": "複数選択リストの保存値はApexではセミコロン区切りのString。split(';')してList/Setで完全な値を比較する。部分文字列のString.containsは別の値にも一致する場合がある。数式のINCLUDESは第2引数が文字列リテラル、SOQLはINCLUDES/EXCLUDES演算子を使う。",
         "examPoints": [
           "Apex 上ではセミコロン区切りの1つの文字列として扱う",
           "分割は String.split、判定は contains/includes",
@@ -511,7 +511,7 @@
           "DescribeSObjectResult でオブジェクトの CRUD 可否を取得",
           "isAccessible/isUpdateable 等でユーザー権限をコードで確認",
           "getGlobalDescribe→getDescribe().fields.getMap() で項目を動的取得",
-          "WITH SECURITY_ENFORCED や stripInaccessible と役割を区別"
+          "WITH USER_MODE や stripInaccessible と役割を区別"
         ],
         "questions": [
           154,
@@ -592,7 +592,7 @@
         "title": "SOQL",
         "jaName": "SOQL",
         "enName": "SOQL",
-        "definition": "レコード取得のクエリ言語。子→親はドット（Account.Name）、親→子はサブクエリ（(SELECT ... FROM Contacts)）。集計は GROUP BY＋集計関数→AggregateResult。日付リテラル(LAST_N_DAYS)、バインド(IN :set)、LIMIT/OFFSET、FOR UPDATE をサポート。",
+        "definition": "レコード取得のクエリ言語。子→親はドット（Account.Name）、親→子はサブクエリ（(SELECT ... FROM Contacts)）。集計は GROUP BY＋集計関数→AggregateResult。日付リテラル(LAST_N_DAYS)、バインド(IN :set)、LIMIT/OFFSET、FOR UPDATE をサポート。\n\n親→子のネストはAPI58以降の対応するApex/REST/SOAPで最大5レベル。OFFSETは最大2000。大量ページングはキーセット等を検討。FOR UPDATEではORDER BYを併用できず、calloutでロックが解放される。",
         "examPoints": [
           "子→親=ドット(最大5階層)、親→子=サブクエリ(1階層・複数形リレーション名)",
           "集計関数＋GROUP BY、結果は ar.get('expr0')/別名",
@@ -625,7 +625,7 @@
         "examPoints": [
           "複数オブジェクトのキーワード検索＝SOSL",
           "RETURNING で取得項目・絞り込みを指定できる",
-          "動的 SOQL の注入対策＝バインド or escapeSingleQuotes"
+          "値はバインドを優先。escapeSingleQuotesは引用符内の文字列連結に限る対策で、識別子や数値・ORDER BYには許可リスト等を使う"
         ],
         "questions": [
           23,
@@ -673,7 +673,7 @@
         "title": "保存時の処理順序（Order of Execution）",
         "jaName": "順序実行",
         "enName": "Order of Execution",
-        "definition": "保存時の実行順序。システム検証→before トリガ→カスタム入力規則→保存(未コミット)→after トリガ→割り当て/自動応答→ワークフロー→（ワークフロー項目更新でトリガ再実行）→積み上げ集計の再計算→コミット。",
+        "definition": "1. 元レコードを読み込み（挿入は初期化）、要求値を読み込む\n2. 該当するシステム検証 → **保存前レコードトリガーフロー**\n3. **beforeトリガー** → カスタム入力規則 → **重複ルール**\n4. DBへ保存（未コミット）→ **afterトリガー**\n5. 割り当て → 自動応答 → 既存Workflow\n6. Workflow項目更新があればbefore/after updateをもう一度（再評価設定とは別）\n7. エスカレーション → 旧Process Builder等 → **保存後フロー** → エンタイトルメント\n8. 積み上げ集計による親・祖父母の保存処理 → 共有評価\n9. コミット → 非同期・メール等のコミット後処理\n\n> 旧Workflow/PBの新規利用を勧める順序ではありません。afterトリガーの時点では未コミットです。",
         "examPoints": [
           "before トリガの後にカスタム入力規則が評価される",
           "ワークフローは保存・after トリガの後に実行",
@@ -691,11 +691,11 @@
         "title": "MIXED_DML と例外処理",
         "jaName": "MIXED_DML/例外",
         "enName": "Mixed DML & Exceptions",
-        "definition": "設定オブジェクト(User/Group等)と非設定オブジェクトを同一トランザクションで DML すると MIXED_DML_OPERATION。一方を @future や System.runAs で分離する。例外は型ごとに捕捉、finally は必ず実行、カスタム例外は Exception を継承。",
+        "definition": "Mixed DMLは対象の設定系と通常データのDMLを組み合わせると発生する。非同期で別トランザクションへ分け、テストではrunAsによる許可された構成も使える。通常の例外は型別に捕捉できるがLimitExceptionではcatch/finallyとも動かない。カスタム例外はExceptionまたは拡張可能なカスタム例外を継承し、名前をExceptionで終える。",
         "examPoints": [
           "MIXED_DML 回避＝設定/非設定の一方を非同期に分離",
           "例外捕捉しても成功済み DML は戻らない（Savepoint で対応）",
-          "finally は例外有無に関わらず実行、カスタム例外は末尾 Exception"
+          "通常の終了・捕捉可能例外ではfinallyを実行。LimitException等の致命的な中断は例外"
         ],
         "questions": [
           30,
@@ -867,7 +867,7 @@
         "title": "AsyncApexJob とジョブ監視",
         "jaName": "AsyncApexJob",
         "enName": "AsyncApexJob",
-        "definition": "非同期ジョブ（@future 以外の Batch/Queueable/Schedulable）の状態を保持する標準オブジェクト。enqueueJob/executeBatch が返すジョブ ID で AsyncApexJob を SOQL すれば、Status・JobItemsProcessed・NumberOfErrors などを後から確認できる。Apex ジョブモニタにも表示される。",
+        "definition": "Future、Batch、Queueable等の実行を監視する標準オブジェクト。QueueableのenqueueJobとBatchのexecuteBatchはAsyncApexJobのIdを返す。FutureはIdを返さないがジョブの記録は監視可能。System.scheduleが返すIdはCronTriggerのIdなので混同しない。",
         "examPoints": [
           "ジョブ ID で AsyncApexJob を SOQL し進捗/結果を確認",
           "Status（Queued/Processing/Completed/Failed 等）を追跡",
@@ -1033,9 +1033,9 @@
         "title": "@wire と命令的 Apex 呼び出し",
         "jaName": "@wire/imperative",
         "enName": "@wire & Imperative Apex",
-        "definition": "@wire は cacheable=true の Apex/ワイヤアダプタからリアクティブに読み取り（$recordId で再評価）。DML やユーザー操作時の処理は命令的呼び出し（import して Promise）。DML 後は refreshApex でワイヤ結果を最新化。",
+        "definition": "Apexを@wireで呼ぶにはpublic/global staticと@AuraEnabled(cacheable=true)が必要。一般のワイヤアダプター自体にこのApexアノテーションを付けるわけではない。命令的呼び出しは参照/更新で使え、参照のcacheable=trueは命令的にもキャッシュを利用する。Apex wire結果はrefreshApexへ元のwired値を渡し、Apex等による外部更新をLDSへ伝えるときはnotifyRecordUpdateAvailableを使う。",
         "examPoints": [
-          "@wire は読み取り専用・cacheable=true 必須・$ 参照で再実行",
+          "Apex wireはcacheable=true必須。undefinedの引数は呼び出さず、nullは呼び出す。キャッシュ利用で必ずサーバー再照会とは限らない",
           "DML/操作時は命令的呼び出し（catch でエラー処理）",
           "DML 後の再取得は refreshApex（プロビジョン値を保持）"
         ],
@@ -1062,7 +1062,7 @@
         "title": "LWC のイベントと通信",
         "jaName": "LWCイベント",
         "enName": "LWC Events",
-        "definition": "子→親は CustomEvent を dispatchEvent し、親は on<event> で受ける。シャドウ境界を越えるには bubbles/composed を true に。階層外の通信は Lightning Message Service、画面遷移は NavigationMixin、通知は ShowToastEvent。",
+        "definition": "親→子は@apiのプロパティ/メソッド、子→親はCustomEvent。既定のbubbles/composedはfalseで、親が子ホストに直接登録したリスナーで処理できる。階層外や必要な兄弟間はLMS、親管理で足りるならイベント＋公開プロパティを使う。通知はlightning/toastが推奨。NavigationMixinやShowToastEventは実行環境の対応を確認する。",
         "examPoints": [
           "子→親＝CustomEvent（detail にデータ）",
           "境界越え＝bubbles & composed（多用は非推奨）",
@@ -1298,7 +1298,7 @@
         "title": "Lightning コンポーネントバンドル",
         "jaName": "Lightningコンポーネント",
         "enName": "Lightning Component Bundle",
-        "definition": "LWC のバンドルは HTML テンプレート・JavaScript・*.js-meta.xml（設定）を中心に、CSS・SVG アイコン・追加 JS などのリソースで構成される。Lightning Experience・モバイル・Experience Cloud（コミュニティ）・アプリビルダー・クイックアクション・標準ボタンの上書きなど多くの面で利用できる。",
+        "definition": "LWCはJavaScriptとjs-meta.xmlを中心に、UIがある場合はHTML、必要に応じCSS等で構成する。App BuilderにはisExposedとlightning__RecordPage等を指定。標準アクションの上書きはLWC単体では直接対応せず、lightning:actionOverrideを実装するAuraラッパーなどを使う。Quick ActionやExperience Cloud・モバイルの対応範囲は実行先ごとに確認する。",
         "examPoints": [
           "バンドル必須＝HTML・JS・js-meta.xml（CSS/SVG は任意）",
           "利用面＝Lightning Experience／モバイル／Experience Cloud 等",
@@ -1339,10 +1339,10 @@
         "title": "コードカバレッジ",
         "jaName": "カバレッジ",
         "enName": "Code Coverage",
-        "definition": "本番リリースの要件は「組織全体75%以上」かつ「全トリガに1行以上」かつ「全テスト成功」。カバレッジは実行可能行に対して計算され、テストクラス自体・コメント・空行は分母に含まれない。",
+        "definition": "RunLocalTests/RunAllTestsInOrgでは組織全体75%以上と全トリガの非ゼロカバレッジが必要です。RunSpecifiedTestsではデプロイする各クラス・各トリガが個別に75%以上必要です。実行対象のテストはすべて成功させます。トリガを固定の1%と覚えません。 テストクラス・コメント・空行等は実行可能行のカバレッジ対象と区別する。",
         "examPoints": [
-          "本番要件＝全体75%＋全トリガ1行以上＋テスト全成功",
-          "75%はクラス単位ではなく全体（RunSpecifiedTests は個別75%）",
+          "通常の本番検証は組織75%とトリガ非ゼロ。実行対象テストの全成功も必要",
+          "RunSpecifiedTestsはデプロイする各クラス・各トリガが個別75%以上",
           "テストコード・コメント・空行はカバレッジ対象外",
           "管理パッケージの Apex はインストール時にカバレッジ要件なし"
         ],
@@ -1391,10 +1391,10 @@
         "title": "テスト実行の制御（startTest / runAs）",
         "jaName": "テスト制御",
         "enName": "Test Execution",
-        "definition": "Test.startTest〜stopTest は新しいガバナ制限で対象コードを実行し、stopTest で非同期処理を同期的に完了させる（1メソッド1回）。System.runAs は指定ユーザーの共有を適用（FLS/CRUD は強制しない・テスト専用）。",
+        "definition": "startTest/stopTestで対象処理用のガバナ制限枠を分け、待機する非同期処理の結果を検証する。連鎖ジョブすべての実行を意味しない。runAsはテスト専用のユーザー切替で、API67.0以降はCRUD/FLSも適用。API66.0以前の共有だけの適用と区別する。",
         "examPoints": [
           "startTest/stopTest＝制限の区切り＋非同期の確定（1回のみ）",
-          "runAs＝ユーザーの共有を適用（FLS/CRUD は対象外）",
+          "runAsはユーザー文脈を変更。API67.0以降は共有とCRUD/FLS、古い版では共有の適用が中心",
           "MIXED_DML はテストでも runAs で分離できる"
         ],
         "questions": [
@@ -1442,7 +1442,7 @@
         "title": "変更セット",
         "jaName": "変更セット",
         "enName": "Change Sets",
-        "definition": "関連組織間の宣言的リリース手段。追加/更新のみで削除不可、アップロード後は変更不可（クローンで作り直し）、依存コンポーネントは自動補完されず手動で含める。本番では検証→クイックデプロイで再テストなしに素早く反映できる。",
+        "definition": "関連組織間の宣言的リリース手段。追加/更新のみで削除不可、アップロード後は変更不可（クローンで作り直し）、依存コンポーネントは自動補完されず手動で含める。本番のQuick Deployは、直近10日以内の有効な検証成功、必要なテスト成功とカバレッジ等の条件を満たす場合に再テストを省略できる。",
         "examPoints": [
           "追加/更新のみ（削除は不可）、アップロード後は編集不可",
           "依存コンポーネントは漏れなく手動で含める",
@@ -1510,9 +1510,9 @@
         "title": "パッケージ（管理 / 未管理 / アンロック）",
         "jaName": "パッケージ",
         "enName": "Packages",
-        "definition": "管理パッケージ＝名前空間あり・コード保護・アップグレード可（AppExchange/IP保護）。未管理＝アップグレード不可・コード編集可（テンプレート配布）。アンロック＝社内向けのソース駆動・バージョン管理/依存/アップグレード対応・名前空間任意。",
+        "definition": "管理パッケージ＝名前空間あり・コード保護・アップグレード可（AgentExchange（旧AppExchange）/IP保護）。未管理＝アップグレード不可・コード編集可（テンプレート配布）。アンロック＝社内向けのソース駆動・バージョン管理/依存/アップグレード対応・名前空間任意。",
         "examPoints": [
-          "AppExchange/IP保護＝管理パッケージ（名前空間・保護）",
+          "AgentExchange（旧AppExchange）/IP保護＝管理パッケージ（名前空間・保護）",
           "社内のモジュール化＝アンロック済みパッケージ",
           "テンプレート配布＝未管理（アップグレード不可）",
           "管理パッケージのコードは購読組織で編集不可"
@@ -1528,11 +1528,11 @@
         "title": "リリース手段（変更セット / Metadata API / DX）",
         "jaName": "リリース手段",
         "enName": "Deployment Methods",
-        "definition": "変更セット＝UI 操作・関連組織間に限定。Metadata API（CLI/Ant＋package.xml）＝スクリプト化・CI/CD 向け。Salesforce DX＝ソース駆動・バージョン管理。テストレベル（RunLocalTests/RunSpecifiedTests 等）で実行範囲を制御。",
+        "definition": "変更セットは関連組織間のUIによるメタデータ配置。Metadata APIとSalesforce CLIは取得・配置・テストを自動化できる。Salesforce DXはソース駆動の開発方式。Ant移行ツールはSpring24で提供終了。",
         "examPoints": [
           "UI で手軽＝変更セット（関連組織間のみ）",
           "自動化/CI-CD＝Metadata API・DX（package.xml）",
-          "テストレベルで実行範囲を指定（RunSpecifiedTests は個別75%）"
+          "RunLocalTests/RunAllTestsInOrgでは組織全体75%以上と全トリガの非ゼロカバレッジが必要です。RunSpecifiedTestsではデプロイする各クラス・各トリガが個別に75%以上必要です。実行対象のテストはすべて成功させます。トリガを固定の1%と覚えません。"
         ],
         "questions": [
           95,
@@ -1655,10 +1655,10 @@
         "title": "デプロイ手段とテストレベル",
         "jaName": "デプロイ",
         "enName": "Deployment & Test Levels",
-        "definition": "本番リリースは「組織全体カバレッジ75%以上＋全テスト成功」が必須。変更セットは UI で関連組織間に、Metadata API（CLI/Ant＋package.xml）はスクリプト/CI-CD に向く。テストレベル（NoTestRun/RunSpecifiedTests/RunLocalTests/RunAllTestsInOrg）で実行範囲を制御する。ページレイアウトやコードなど大半のメタデータがデプロイ対象。",
+        "definition": "RunLocalTests/RunAllTestsInOrgでは組織全体75%以上と全トリガの非ゼロカバレッジが必要です。RunSpecifiedTestsではデプロイする各クラス・各トリガが個別に75%以上必要です。実行対象のテストはすべて成功させます。トリガを固定の1%と覚えません。 変更セットまたはMetadata API/Salesforce CLI等で対象メタデータを配置する。宣言的な変更すべてにApexテストの実行が必須という意味ではない。",
         "examPoints": [
-          "本番デプロイ要件＝全体75%＋全テスト成功",
-          "RunSpecifiedTests は対象クラスが個別に75%必要",
+          "本番テストとカバレッジの要件は選択するテストレベルで区別",
+          "RunSpecifiedTestsはデプロイ対象の各クラス・各トリガで個別75%以上",
           "Metadata API はページレイアウト等の多くのメタデータを移行",
           "検証（Validate）＋クイックデプロイで本番反映を高速化"
         ],
@@ -1677,11 +1677,11 @@
       },
       {
         "title": "Salesforce CLI・Ant 移行ツール（CI/CD・ソース駆動）",
-        "jaName": "Salesforce CLI",
+        "jaName": "Salesforce CLIと旧Ant移行ツール",
         "enName": "Salesforce CLI & Ant",
-        "definition": "Salesforce CLI（sf/sfdx）はメタデータの取得・デプロイ、スクラッチ組織管理、テスト実行をコマンドで行い、CI/CD パイプラインからスクリプト実行できる。Ant 移行ツールは Metadata API を使う Java/Ant ベースの旧来 CLI。どちらも自動デプロイのスクリプト化に使える（開発者コンソールは不可）。",
+        "definition": "Salesforce CLIのsfコマンドで認証・取得・配置・スクラッチ組織・テストを自動化する。Ant移行ツールはMetadata APIを使う旧ツールでSpring24で提供終了し、新規CI/CDには推奨しない。用語の旧名称は履歴と既存スクリプト理解のため保持する。",
         "examPoints": [
-          "自動デプロイのスクリプト化＝Salesforce CLI／Ant 移行ツール",
+          "現行CI/CDはsf CLIやMetadata API等。Antは提供終了した旧方式",
           "CI/CD では CLI でデプロイ＋テストを自動実行",
           "ソース駆動開発では Git が信頼できる唯一の情報源",
           "開発者コンソールはデプロイ自動化には使えない"

@@ -70,7 +70,7 @@ window.SFQ_FIGURES = {
 +'<text class="ink" x="44" y="234" font-size="12.5">・ 子は独自の所有者・共有を持つ</text>'
 +'<text class="ink" x="44" y="258" font-size="12.5">・ 積み上げ集計は使えない</text>'
 +'<text class="sub" x="44" y="296" font-size="11.5">例：取引先 ←参照— ケース</text>'
-+'<text class="sub" x="44" y="320" font-size="11.5">関連先が無くてもレコードを作れる</text>'
++'<text class="sub" x="44" y="320" font-size="11.5">任意の参照なら親なしで作成可能</text>'
 +'<rect class="card" x="354" y="56" width="324" height="300" rx="12"/>'
 +'<text class="t-teal" x="376" y="86" font-size="15">主従関係（Master-Detail）</text>'
 +'<rect class="b-teal" x="392" y="104" width="110" height="46" rx="9"/><text class="ink" x="447" y="132" font-size="13" text-anchor="middle">主（Master）</text>'
@@ -80,7 +80,7 @@ window.SFQ_FIGURES = {
 +'<text class="ink" x="376" y="210" font-size="12.5">・ 親を削除すると子も削除（連動）</text>'
 +'<text class="ink" x="376" y="234" font-size="12.5">・ 子の所有者・共有は親に従う</text>'
 +'<text class="ink" x="376" y="258" font-size="12.5">・ 積み上げ集計（ROLLUP）が使える</text>'
-+'<text class="sub" x="376" y="296" font-size="11.5">例：商談 —主従→ 商談商品</text>'
++'<text class="sub" x="376" y="296" font-size="11.5">例：請求書__c —主従→ 明細__c</text>'
 +'<text class="sub" x="376" y="320" font-size="11.5">作成時に親が必須・あとで参照へ変更可（条件付）</text>'
 +'</svg>',
 
@@ -252,12 +252,12 @@ window.SFQ_FIGURES = {
 +'<rect class="b-teal" x="358" y="76" width="318" height="228" rx="12"/>'
 +'<text class="t-teal" x="378" y="106" font-size="15">データローダ</text>'
 +'<text class="ink" x="378" y="134" font-size="12.5">・ インストール型アプリ（API 経由）</text>'
-+'<text class="ink" x="378" y="158" font-size="12.5">・ 最大 5,000,000 件</text>'
-+'<text class="ink" x="378" y="182" font-size="12.5">・ ほぼすべてのオブジェクトに対応</text>'
++'<text class="ink" x="378" y="158" font-size="12.5">・ Bulk: 500万／Bulk 2.0: 1億5,000万件</text>'
++'<text class="ink" x="378" y="182" font-size="12.5">・ API対応オブジェクトに対応</text>'
 +'<text class="ink" x="378" y="202" font-size="12.5">・ 成功/エラーのログファイルを出力</text>'
-+'<text class="ink" x="378" y="226" font-size="12.5">・ コマンドラインで定期実行も可</text>'
++'<text class="ink" x="378" y="226" font-size="12.5">・ Windows CLIで定期実行も可</text>'
 +'<text class="sub" x="378" y="254" font-size="11.5">挿入・更新・削除・エクスポート</text>'
-+'<text class="sub" x="378" y="284" font-size="11.5">大量・全オブジェクト・自動化はこちら</text>'
++'<text class="sub" x="378" y="284" font-size="11.5">大量・API対応・自動化はこちら</text>'
 +'</svg>',
 
 'sf-admin/case-automation':
@@ -283,7 +283,7 @@ window.SFQ_FIGURES = {
 +'<text class="ink" x="198" y="246" font-size="12">期限までに対応されないケースを上位者・別キューへ自動で引き上げ</text>'
 +'<text class="sub" x="198" y="266" font-size="11">放置防止（時間ベースで発動）</text>'
 +'<line class="ln" x1="298" y1="160" x2="298" y2="192" stroke-width="2.2" marker-end="url(#ca-ar)"/>'
-+'<text class="sub" x="350" y="316" font-size="12" text-anchor="middle">①②は作成時に評価、③は対応期限の超過を監視して動く</text>'
++'<text class="sub" x="350" y="316" font-size="12" text-anchor="middle">割り当ては起動条件を確認。エスカレーションも有効なルールは1つ</text>'
 +'</svg>',
 
 'sf-admin/approval-process':
@@ -329,11 +329,11 @@ window.SFQ_FIGURES = {
 +'<defs><marker id="af-ar" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" class="ar"/></marker></defs>'
 +'<rect class="fig" x="1" y="1" width="698" height="408" rx="14"/>'
 +'<text class="ttl" x="24" y="36" font-size="19">Agentforce のしくみ</text>'
-+'<text class="sub" x="24" y="58" font-size="13">トピック＝守備範囲／アクション＝できる操作。信頼レイヤーが安全性を担保し、ループで推論しながら目的を達成</text>'
++'<text class="sub" x="24" y="58" font-size="13">サブエージェントとアクションを設計。権限・実行文脈・出力を確認する</text>'
 +'<rect class="b-blue" x="24" y="80" width="206" height="84" rx="11"/>'
-+'<text class="t-blue" x="36" y="106" font-size="14">トピック</text>'
++'<text class="t-blue" x="36" y="106" font-size="14">サブエージェント</text>'
 +'<text class="ink" x="36" y="128" font-size="11.5">対応分野・指示</text>'
-+'<text class="sub" x="36" y="148" font-size="11">発話例で意図を識別</text>'
++'<text class="sub" x="36" y="148" font-size="11">対応範囲・指示を定義</text>'
 +'<rect class="b-teal" x="247" y="80" width="206" height="84" rx="11"/>'
 +'<text class="t-teal" x="259" y="106" font-size="14">アクション</text>'
 +'<text class="ink" x="259" y="128" font-size="11.5">できる操作</text>'
@@ -341,10 +341,10 @@ window.SFQ_FIGURES = {
 +'<rect class="b-indigo" x="470" y="80" width="206" height="84" rx="11"/>'
 +'<text class="t-indigo" x="482" y="106" font-size="14">グラウンディング</text>'
 +'<text class="ink" x="482" y="128" font-size="11.5">信頼できる組織データを参照</text>'
-+'<text class="sub" x="482" y="148" font-size="11">実行ユーザーの権限・FLS を尊重</text>'
++'<text class="sub" x="482" y="148" font-size="11">実行文脈ごとの権限を確認</text>'
 +'<rect class="b-amber" x="24" y="180" width="652" height="56" rx="11"/>'
 +'<text class="t-amber" x="40" y="206" font-size="14">Einstein Trust Layer（信頼レイヤー）</text>'
-+'<text class="ink" x="40" y="226" font-size="12">プロンプトインジェクション検査 ・ 機密データのマスキング ・ 監査ログで安全性を確保</text>'
++'<text class="ink" x="40" y="226" font-size="12">検査・監査を活用。LLM向け項目／パターンマスキングは無効</text>'
 +'<text class="ink" x="24" y="270" font-size="14" font-weight="700">推論ループ（多段階・状況に応じて適応）</text>'
 +'<rect class="b-slate" x="24" y="282" width="150" height="72" rx="11"/>'
 +'<text class="ink" x="99" y="312" font-size="12.5" font-weight="700" text-anchor="middle">①要求を理解</text>'
@@ -388,8 +388,8 @@ window.SFQ_FIGURES = {
 +'<text class="t-purple" x="268" y="182" font-size="13">CPU 時間 10秒</text>'
 +'<text class="sub" x="268" y="204" font-size="11">非同期は 60秒</text>'
 +'<rect class="b-purple" x="480" y="158" width="196" height="64" rx="10"/>'
-+'<text class="t-purple" x="496" y="182" font-size="13">ヒープ 6MB</text>'
-+'<text class="sub" x="496" y="204" font-size="11">非同期は 12MB</text>'
++'<text class="t-purple" x="496" y="182" font-size="13">ヒープ 10MB</text>'
++'<text class="sub" x="496" y="204" font-size="11">非同期は 25MB</text>'
 +'<rect class="b-amber" x="24" y="242" width="652" height="60" rx="10"/>'
 +'<text class="t-amber" x="44" y="268" font-size="13">超過を防ぐ定石</text>'
 +'<text class="ink" x="44" y="290" font-size="12">ループの中で「取得」「更新」をしない — コレクション変数に溜めて、ループの外で一括処理する</text>'
@@ -407,7 +407,7 @@ window.SFQ_FIGURES = {
 +'<text class="ink" x="40" y="176" font-size="12">・ ゆるい関連</text>'
 +'<text class="ink" x="40" y="198" font-size="12">・ 任意でも可</text>'
 +'<text class="ink" x="40" y="220" font-size="12">・ 独立した所有者</text>'
-+'<text class="ink" x="40" y="242" font-size="12">・ 親削除で子は残る</text>'
++'<text class="ink" x="40" y="242" font-size="12">・ 親削除時の動作を設定</text>'
 +'<text class="sub" x="40" y="296" font-size="11">例：ケース →参照→ 取引先</text>'
 +'<rect class="card" x="244" y="54" width="210" height="302" rx="12"/>'
 +'<text class="t-teal" x="262" y="82" font-size="14">主従（Master-Detail）</text>'
@@ -418,7 +418,7 @@ window.SFQ_FIGURES = {
 +'<text class="ink" x="262" y="198" font-size="12">・ 親削除で子も削除</text>'
 +'<text class="ink" x="262" y="220" font-size="12">・ 共有/所有は親に従う</text>'
 +'<text class="ink" x="262" y="242" font-size="12">・ 積み上げ集計が可能</text>'
-+'<text class="sub" x="262" y="296" font-size="11">例：商談 →主従→ 商談商品</text>'
++'<text class="sub" x="262" y="296" font-size="11">例：明細__c →主従→ 請求書__c</text>'
 +'<rect class="card" x="466" y="54" width="212" height="302" rx="12"/>'
 +'<text class="t-purple" x="484" y="82" font-size="14">多対多（Junction）</text>'
 +'<rect class="b-blue" x="484" y="100" width="60" height="38" rx="8"/><text class="ink" x="514" y="124" font-size="12" text-anchor="middle">A</text>'
@@ -508,7 +508,7 @@ window.SFQ_FIGURES = {
 +'<line class="ln-teal" x1="150" y1="232" x2="320" y2="160" stroke-width="2" marker-end="url(#ru-ar)" opacity="0.8"/>'
 +'<line class="ln-teal" x1="350" y1="232" x2="350" y2="160" stroke-width="2" marker-end="url(#ru-ar)" opacity="0.8"/>'
 +'<line class="ln-teal" x1="550" y1="232" x2="380" y2="160" stroke-width="2" marker-end="url(#ru-ar)" opacity="0.8"/>'
-+'<text class="t-amber" x="24" y="316" font-size="12">必須：主従関係（参照関係では不可）</text>'
++'<text class="t-amber" x="24" y="316" font-size="12">カスタム主従・対応する標準関係で利用可</text>'
 +'<text class="sub" x="676" y="316" font-size="12" text-anchor="end">集計の種類：COUNT / SUM / MIN / MAX</text>'
 +'</svg>',
 
@@ -755,7 +755,7 @@ window.SFQ_FIGURES = {
 +'<text class="sub" x="372" y="281" font-size="11">System.schedule＋CRON 式</text>'
 +'<text class="sub" x="372" y="300" font-size="11">Batch を起動するのも定番</text>'
 +'<text class="sub" x="372" y="319" font-size="11">スケジュール済みは最大100件</text>'
-+'<text class="sub" x="24" y="350" font-size="11">※ 非同期は CPU 60秒・ヒープ 12MB・SOQL 200 と一部緩和される</text>'
++'<text class="sub" x="24" y="350" font-size="11">※ 非同期は CPU 60秒・ヒープ 25MB（Winter ’27）・SOQL 200 と一部緩和される</text>'
 +'</svg>',
 
 'developer/trigger-context':
@@ -790,14 +790,14 @@ window.SFQ_FIGURES = {
 +'<rect class="b-slate" x="24" y="82" width="150" height="64" rx="10"/><text class="ink" x="99" y="110" font-size="12" text-anchor="middle">@testSetup /</text><text class="ink" x="99" y="128" font-size="12" text-anchor="middle">テストデータ作成</text>'
 +'<rect class="b-blue" x="196" y="82" width="150" height="64" rx="10"/><text class="t-blue" x="271" y="108" font-size="12.5" text-anchor="middle">Test.startTest()</text><text class="sub" x="271" y="128" font-size="10.5" text-anchor="middle">制限カウンタをリセット</text>'
 +'<rect class="b-teal" x="368" y="82" width="150" height="64" rx="10"/><text class="t-teal" x="443" y="108" font-size="12.5" text-anchor="middle">対象コード実行</text><text class="sub" x="443" y="128" font-size="10.5" text-anchor="middle">新しい制限枠で動く</text>'
-+'<rect class="b-purple" x="540" y="82" width="136" height="64" rx="10"/><text class="t-purple" x="608" y="108" font-size="12.5" text-anchor="middle">Test.stopTest()</text><text class="sub" x="608" y="128" font-size="10.5" text-anchor="middle">非同期を同期的に確定</text>'
++'<rect class="b-purple" x="540" y="82" width="136" height="64" rx="10"/><text class="t-purple" x="608" y="108" font-size="12.5" text-anchor="middle">Test.stopTest()</text><text class="sub" x="608" y="128" font-size="10.5" text-anchor="middle">対象の非同期を実行（連鎖は除く）</text>'
 +'<line class="ln" x1="174" y1="114" x2="194" y2="114" stroke-width="2.2" marker-end="url(#te-ar)"/>'
 +'<line class="ln" x1="346" y1="114" x2="366" y2="114" stroke-width="2.2" marker-end="url(#te-ar)"/>'
 +'<line class="ln" x1="518" y1="114" x2="538" y2="114" stroke-width="2.2" marker-end="url(#te-ar)"/>'
 +'<rect class="b-amber" x="24" y="166" width="320" height="116" rx="10"/>'
 +'<text class="t-amber" x="40" y="190" font-size="13">System.runAs(user)</text>'
 +'<text class="ink" x="40" y="213" font-size="12">指定ユーザーの共有（レコード）を適用</text>'
-+'<text class="sub" x="40" y="234" font-size="11">FLS / CRUD は強制しない（共有のみ）</text>'
++'<text class="sub" x="40" y="234" font-size="11">API67以降はCRUD/FLSも適用</text>'
 +'<text class="sub" x="40" y="253" font-size="11">MIXED_DML の回避にも使える</text>'
 +'<text class="sub" x="40" y="272" font-size="11">テスト専用（本番ロジックでは不可）</text>'
 +'<rect class="box" x="356" y="166" width="320" height="116" rx="10"/>'
@@ -834,7 +834,7 @@ window.SFQ_FIGURES = {
 '<svg viewBox="0 0 700 320" role="img" aria-label="Apex のセキュリティ3層">'
 +'<rect class="fig" x="1" y="1" width="698" height="318" rx="14"/>'
 +'<text class="ttl" x="24" y="36" font-size="19">Apex のセキュリティ3層</text>'
-+'<text class="sub" x="24" y="58" font-size="13">with sharing が守るのは「共有」だけ。CRUD・FLS は別途チェックが必要</text>'
++'<text class="sub" x="24" y="58" font-size="13">共有・CRUD・FLSを区別。API67以降のDB操作はUSER_MODEが既定</text>'
 +'<rect class="b-blue" x="24" y="80" width="652" height="64" rx="11"/>'
 +'<text class="t-blue" x="44" y="106" font-size="14">① レコード（共有）</text>'
 +'<text class="ink" x="44" y="130" font-size="12">OWD → 共有ルール／ロール階層／手動共有　｜　Apex: with sharing / without / inherited</text>'
@@ -843,7 +843,7 @@ window.SFQ_FIGURES = {
 +'<text class="ink" x="44" y="206" font-size="12">プロファイル／権限セット　｜　isCreateable / isUpdateable / isDeletable で確認</text>'
 +'<rect class="b-purple" x="24" y="232" width="652" height="64" rx="11"/>'
 +'<text class="t-purple" x="44" y="258" font-size="14">③ 項目（FLS）</text>'
-+'<text class="ink" x="44" y="282" font-size="12">WITH SECURITY_ENFORCED ／ Security.stripInaccessible ／ isAccessible・isUpdateable</text>'
++'<text class="ink" x="44" y="282" font-size="12">USER_MODE ／ stripInaccessibleのコピー ／ 明示モードを確認</text>'
 +'</svg>',
 
 'developer/soql-relationships':
@@ -856,9 +856,9 @@ window.SFQ_FIGURES = {
 +'<text class="ink" x="44" y="132" font-size="12.5">SELECT Name, Account.Name, Account.Owner.Alias FROM Contact</text>'
 +'<text class="sub" x="44" y="156" font-size="11">参照／主従の親項目をたどる。__c 項目は __r でリレーション名にする</text>'
 +'<rect class="b-teal" x="24" y="184" width="652" height="92" rx="11"/>'
-+'<text class="t-teal" x="44" y="210" font-size="14">親 → 子（サブクエリ・1階層）</text>'
++'<text class="t-teal" x="44" y="210" font-size="14">親 → 子（現行APIの対応呼出しは5階層）</text>'
 +'<text class="ink" x="44" y="236" font-size="12.5">SELECT Name, (SELECT LastName FROM Contacts) FROM Account</text>'
-+'<text class="sub" x="44" y="260" font-size="11">子リレーション名は複数形（カスタムは Children__r）。SOQL に JOIN/UNION はない</text>'
++'<text class="sub" x="44" y="260" font-size="11">子リレーション名を確認。深い階層の対応はAPI版・呼出し方法による</text>'
 +'</svg>'
 
 };
@@ -1274,10 +1274,10 @@ window.SFQ_FIGURES['sales-cloud/predictive-vs-generative'] =
 +'<rect class="b-purple" x="376" y="184" width="280" height="34" rx="8"/>'
 +'<text class="ink" x="516" y="206" font-size="12" text-anchor="middle">通話／レコードの要約</text>'
 +'<rect class="b-purple" x="376" y="226" width="280" height="34" rx="8"/>'
-+'<text class="ink" x="516" y="248" font-size="12" text-anchor="middle">Einstein Copilot（アシスタント）</text>'
++'<text class="ink" x="516" y="248" font-size="12" text-anchor="middle">Agentforce（旧Einstein Copilot）</text>'
 +'<text class="sub" x="376" y="288" font-size="11">・グラウンディングで自社データを根拠に</text>'
 +'<text class="sub" x="376" y="308" font-size="11">・Einstein Trust Layer で安全・プライバシー保護</text>'
-+'<text class="sub" x="376" y="326" font-size="11">・実行ユーザーの権限を越えてデータは使わない</text>'
++'<text class="sub" x="376" y="326" font-size="11">・アクションの実行文脈・権限を個別に確認</text>'
 +'</svg>';
 
 
@@ -1349,7 +1349,7 @@ window.SFQ_FIGURES['service-cloud/case-channels'] =
 +'<text class="sub" x="588" y="238" font-size="11" text-anchor="middle">→ キュー</text>'
 +'<text class="sub" x="588" y="256" font-size="11" text-anchor="middle">→ Omni-Channel</text>'
 +'<line class="ln" x1="460" y1="218" x2="498" y2="218" stroke-width="2.5" marker-end="url(#sc-ch-ar)"/>'
-+'<text class="sub" x="350" y="362" font-size="11.5" text-anchor="middle">Web-to-ケースは添付不可。画像を受け取るならメール-to-ケースを選ぶ（頻出）</text>'
++'<text class="sub" x="350" y="362" font-size="11.5" text-anchor="middle">標準Web-to-ケースは添付不可。メールやカスタムアップロードを検討</text>'
 +'</svg>';
 
 window.SFQ_FIGURES['service-cloud/omni-routing'] =
@@ -1473,7 +1473,7 @@ window.SFQ_FIGURES['service-cloud/case-rules-order'] =
 +'<text class="ink" x="198" y="242" font-size="12">期限までに対応されないケースを上位者・別キューへ自動で引き上げ</text>'
 +'<text class="sub" x="198" y="262" font-size="11">放置防止（時間ベースで発動・ケース専用）</text>'
 +'<line class="ln" x1="298" y1="158" x2="298" y2="190" stroke-width="2.2" marker-end="url(#sc-cr-ar)"/>'
-+'<text class="sub" x="350" y="304" font-size="12" text-anchor="middle">①②は作成時に評価、③は対応期限の超過を監視して動く</text>'
++'<text class="sub" x="350" y="304" font-size="12" text-anchor="middle">割り当ては起動条件を確認。エスカレーションも有効なルールは1つ</text>'
 +'<text class="sub" x="350" y="330" font-size="11.5" text-anchor="middle">⚠️ 割り当て／自動応答ルールはオブジェクトにつき「アクティブは1つだけ」（中に複数エントリ）</text>'
 +'</svg>';
 
@@ -1754,10 +1754,10 @@ window.SFQ_FIGURES['sharing-visibility/implicit-sharing'] =
 +'<line class="ln" x1="330" y1="138" x2="150" y2="214" stroke-width="2" marker-end="url(#sv-im-ar)"/>'
 +'<line class="ln" x1="350" y1="138" x2="350" y2="214" stroke-width="2" marker-end="url(#sv-im-ar)"/>'
 +'<line class="ln" x1="370" y1="138" x2="552" y2="214" stroke-width="2" marker-end="url(#sv-im-ar)"/>'
-+'<text class="t-green" x="350" y="172" font-size="11.5" text-anchor="middle">親が見える→子も参照（下向きの暗黙共有）</text>'
++'<text class="t-green" x="350" y="172" font-size="11.5" text-anchor="middle">親の所有者は子へアクセス可（ロールの設定による）</text>'
 +'<line class="ln" x1="276" y1="220" x2="296" y2="142" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#sv-im-ar)"/>'
 +'<text class="t-amber" x="350" y="306" font-size="12.5" text-anchor="middle">逆向き：子（商談等）の所有者・アクセス保持者は親取引先を「参照」できる。</text>'
-+'<text class="sub" x="350" y="330" font-size="11.5" text-anchor="middle">暗黙的な共有で付与されるのは原則「参照」まで（編集は別途共有が必要）。</text>'
++'<text class="sub" x="350" y="330" font-size="11.5" text-anchor="middle">子のアクセスは一律でない。CaseのView Allだけでは親参照は生じない。</text>'
 +'</svg>';
 
 window.SFQ_FIGURES['sharing-visibility/expand-vs-restrict'] =
@@ -1789,7 +1789,7 @@ window.SFQ_FIGURES['sharing-visibility/permission-stack'] =
 +'<defs><marker id="sv-pm-ar" markerWidth="9" markerHeight="9" refX="6" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" class="ar"/></marker></defs>'
 +'<rect class="fig" x="1" y="1" width="698" height="368" rx="14"/>'
 +'<text class="ttl" x="24" y="36" font-size="19">権限は足し算、ミュートだけが引き算</text>'
-+'<text class="sub" x="24" y="58" font-size="13">プロファイル＋権限セットは和（OR）。打ち消すにはミュート権限セット</text>'
++'<text class="sub" x="24" y="58" font-size="13">プロファイル＋権限セットは和。ミュートは当該グループ内だけに作用</text>'
 +'<rect class="b-slate" x="40" y="84" width="180" height="56" rx="10"/>'
 +'<text class="ink" x="130" y="110" font-size="13" font-weight="700" text-anchor="middle">プロファイル</text>'
 +'<text class="sub" x="130" y="128" font-size="11" text-anchor="middle">ベースライン（1つ）</text>'
@@ -1811,7 +1811,7 @@ window.SFQ_FIGURES['sharing-visibility/permission-stack'] =
 +'<text class="sub" x="612" y="200" font-size="10.5" text-anchor="middle">グループ内の</text>'
 +'<text class="sub" x="612" y="216" font-size="10.5" text-anchor="middle">特定権限を打消</text>'
 +'<text class="sub" x="350" y="312" font-size="12.5" text-anchor="middle">罠：別の権限セットで「無効」にしても他の付与は打ち消せない（和のため）。</text>'
-+'<text class="sub" x="350" y="336" font-size="12.5" text-anchor="middle">権限を引きたいときは、権限セットグループ内のミュート権限セットを使う。</text>'
++'<text class="sub" x="350" y="336" font-size="12.5" text-anchor="middle">他グループ・直接付与・プロファイルの権限はミュートで取り消せない。</text>'
 +'</svg>';
 
 window.SFQ_FIGURES['sharing-visibility/apex-sharing'] =
@@ -1834,11 +1834,11 @@ window.SFQ_FIGURES['sharing-visibility/apex-sharing'] =
 +'<text class="sub" x="588" y="146" font-size="11" text-anchor="middle">レコードにアクセス可</text>'
 +'<rect class="card" x="40" y="186" width="636" height="142" rx="12"/>'
 +'<text class="ink" x="60" y="214" font-size="13" font-weight="700">共有レコードの主な項目</text>'
-+'<text class="ink" x="60" y="242" font-size="12">・ ParentId：共有するレコード</text>'
++'<text class="ink" x="60" y="242" font-size="12">・ ParentId（カスタム）等：共有するレコード</text>'
 +'<text class="ink" x="60" y="266" font-size="12">・ UserOrGroupId：共有先（ユーザー／公開グループ）</text>'
 +'<text class="ink" x="60" y="290" font-size="12">・ AccessLevel：Read / Edit（All は手動設定不可）</text>'
 +'<text class="ink" x="360" y="242" font-size="12">・ RowCause：共有理由（手動／ルール／Apex 共有理由）</text>'
 +'<text class="t-amber" x="360" y="270" font-size="11.5">専用の Apex 共有理由を使うと、所有者変更後も</text>'
-+'<text class="t-amber" x="360" y="288" font-size="11.5">共有が自動削除されず維持される（OWD は非公開が前提）。</text>'
++'<text class="t-amber" x="360" y="288" font-size="11.5">Manual共有は所有者変更時に削除され得る。</text>'
 +'</svg>';
 

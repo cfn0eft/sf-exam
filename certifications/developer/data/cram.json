@@ -1,19 +1,19 @@
 [
   {
     "title": "🎯 試験の概要と公式4分野",
-    "content": "Platform Developer I：60問・105分・合格ライン68%。宣言的（クリックで構築）を最優先し、限界を超えるときだけ Apex/LWC へ、が基本思想。\n\n| 分野 | ウェイト | キー領域 |\n|---|---|---|\n| 開発者の基礎 | 23% | データモデル、リレーション、Apex 言語（型/コレクション/クラス）、ガバナ制限、セキュリティ |\n| プロセスの自動化とロジック | 30% | トリガ、SOQL/SOSL、DML、非同期、順序実行、フロー、例外 |\n| ユーザーインターフェース | 25% | LWC、Aura、Visualforce、LDS、SLDS |\n| テスト・デバッグ・リリース | 22% | テスト/カバレッジ、モック、変更セット、DX、デバッグ |\n\n> 「まず宣言的、無理ならコード」の判断を問う問題が全分野で出る。"
+    "content": "Platform Developer：採点対象60問＋最大5問の非採点問題、105分、合格68%。公式試験ガイドの対象リリースと、現在の製品APIの仕様差を区別します。\n\n| 分野 | 比率 |\n|---|---|\n| 開発者の基礎 | 27% |\n| プロセスの自動化とロジック | 28% |\n| ユーザーインターフェース | 25% |\n| テスト・デバッグ・リリース | 20% |\n\n> [公式試験ガイド](https://help.salesforce.com/s/articleView?id=005298965&language=en_US&type=1)（2026-12-06確認）。新規自動化はまず宣言的な実装を検討し、要件と処理量に応じApex/LWCを選びます。"
   },
   {
     "title": "🧩 データモデルとリレーション",
-    "content": "| 観点 | 主従関係 | 参照関係 |\n|---|---|---|\n| 親削除 | 子もカスケード削除 | クリア／削除禁止を選択 |\n| 所有者・共有 | 親から継承（子になし） | 子が独自に保持 |\n| 積み上げ集計 | ★ 親側に作成可 | 不可 |\n| 必須性 | 子に親が必須 | 任意（空可） |\n\n- **多対多**＝接合（ジャンクション）オブジェクト＋2つの主従。1つ目の主従が所有者/共有を決める\n- **積み上げ集計**は主従の親側のみ（COUNT/SUM/MIN/MAX）。複数通貨は親通貨に換算\n- **外部ID**＝外部キー保持＋upsert の照合キー。ユニーク併用で重複防止\n- **数式項目**は参照時計算で保存されない／**クロスオブジェクト数式**で親項目を表示\n- **スキーマビルダー**＝オブジェクト/項目/リレーションの作成と俯瞰（項目削除・レイアウト編集は不可）\n- **レコードID**は15桁(大小区別)／18桁(区別なし・チェックサム付き)で同一レコード\n\n> 参照→主従への変換は、参照が空の子が1件でもあると不可。"
+    "content": "| 観点 | カスタム主従 | 参照 |\n|---|---|---|\n| 親削除 | 子も削除 | クリア／削除禁止等を設定 |\n| 所有・共有 | 親に従う | 子が独自に保持 |\n| 集計 | 親に積み上げ集計 | 通常の参照では不可 |\n| 必須性 | 親が必須 | 必須にも設定可能 |\n\n- 多対多は中間オブジェクトで表現。2つの主従が標準的ですが、独立した共有が必要なら2つの参照でも設計可能\n- 2主従の接合では主側が所有者継承等を決定。共有は両親へのアクセスと各関係のSharing Settingも確認\n- 積み上げ集計はカスタム主従と、Account–Opportunity等の対応する標準関係で利用可能\n- 参照→主従は全ての子に親が入り、変換条件を満たす必要。積み上げ集計が残る主従は参照へ戻せない\n- 外部IDはupsert照合に利用。Uniqueとの併用で重複防止\n- 数式項目は参照時に計算。クロスオブジェクト数式で親項目を表示\n- IDは15桁では大文字小文字を区別、18桁はチェックサムを付加"
   },
   {
     "title": "⚡ ガバナ制限チートシート（同期）",
-    "content": "| 項目 | 同期 | 非同期 |\n|---|---|---|\n| SOQL クエリ発行 | 100 | 200 |\n| SOQL 取得行数 | 50,000 | 50,000 |\n| DML ステートメント | 150 | 150 |\n| DML 処理レコード | 10,000 | 10,000 |\n| CPU 時間 | 10,000ms | 60,000ms |\n| ヒープサイズ | 6MB | 12MB |\n| コールアウト | 100/トランザクション | 同左 |\n\n> ループ内 SOQL/DML が超過の最大要因。コレクションに集めてループ外で一括処理（バルク化）。\n> LimitException は try-catch で捕捉できない。"
+    "content": "| 項目 | 同期 | 非同期 |\n|---|---|---|\n| SOQLクエリ発行 | 100 | 200 |\n| SOQL取得行数 | 50,000 | 50,000 |\n| DMLステートメント | 150 | 150 |\n| DML処理レコード | 10,000 | 10,000 |\n| CPU | 10,000ms | 60,000ms |\n| Apexヒープ（Winter27） | 10MB | 25MB |\n| HTTP要求/応答の最大サイズ | 6MB | 12MB |\n| コールアウト数 | 100 | 100 |\n\n- メールサービスのApexヒープは50MB。HTTP要求/応答サイズや組織のApexコード容量と区別\n- Scheduled Apexは非同期でも同期のガバナ制限が適用される\n- BatchのQueryLocatorはstartで最大5,000万件。各executeは別のトランザクション\n- LimitExceptionはcatchできず、finallyも実行されない\n\n> [Apexガバナ制限](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-gov-limits.html)。古い試験資料の6/12MBと現行製品のヒープを区別します。"
   },
   {
     "title": "🔁 保存時の処理順序（Order of Execution）",
-    "content": "1. システム検証（必須項目・最大長など）\n2. **before トリガ**\n3. システム検証（再）＋**カスタム入力規則**\n4. レコードをDBへ保存（未コミット）\n5. **after トリガ**\n6. 割り当てルール・自動応答ルール・ワークフロールール\n7. ワークフロー項目更新 → **before/after update トリガが再度1回実行**\n8. エスカレーション、**積み上げ集計の再計算**（親側の処理が再発生し得る）\n9. 重複ルール、コミット、コミット後ロジック（メール送信など）\n\n> よく問われる: 入力規則は before トリガの「後」、ワークフローは after トリガの「後」。"
+    "content": "1. 元レコードを読み込み（挿入は初期化）、要求値を読み込む\n2. 該当するシステム検証 → **保存前レコードトリガーフロー**\n3. **beforeトリガー** → カスタム入力規則 → **重複ルール**\n4. DBへ保存（未コミット）→ **afterトリガー**\n5. 割り当て → 自動応答 → 既存Workflow\n6. Workflow項目更新があればbefore/after updateをもう一度（再評価設定とは別）\n7. エスカレーション → 旧Process Builder等 → **保存後フロー** → エンタイトルメント\n8. 積み上げ集計による親・祖父母の保存処理 → 共有評価\n9. コミット → 非同期・メール等のコミット後処理\n\n> 旧Workflow/PBの新規利用を勧める順序ではありません。afterトリガーの時点では未コミットです。"
   },
   {
     "title": "⏳ 非同期 Apex の使い分け",
@@ -21,27 +21,27 @@
   },
   {
     "title": "🧪 テストの必須知識",
-    "content": "- 本番リリース要件: **全体カバレッジ75%以上＋全トリガ1行以上＋テスト全成功**\n- テストは既定で組織データから分離（SeeAllData=true で明示・非推奨）\n- 共通データは **@testSetup** で1回作成、CSV は **Test.loadData**\n- **Test.startTest/stopTest**: 新しい制限で実行＋非同期を同期的に確定（1メソッド1回）\n- **System.runAs**: ユーザーの共有を適用（FLS/CRUDは強制しない）・MIXED_DML 回避にも\n- コールアウトは **HttpCalloutMock**、依存は **Stub API** でモック\n- 検証は **Assert.areEqual(expected, actual)**、正常系/負/バルク(200件)を網羅\n\n> カバレッジは「行が実行されたか」。assert がないと品質検証にならない。"
+    "content": "RunLocalTests/RunAllTestsInOrgでは組織全体75%以上と全トリガの非ゼロカバレッジが必要です。RunSpecifiedTestsではデプロイする各クラス・各トリガが個別に75%以上必要です。実行対象のテストはすべて成功させます。トリガを固定の1%と覚えません。\n\n- @TestSetupはクラスのテスト前に1回実行。各テストは元のデータ状態を独立利用。SeeAllData=trueでは使えない\n- startTest/stopTestは対象処理用の制限枠を分け、待機する非同期の結果を検証。連鎖した全ジョブが自動で実行されるという意味ではない\n- runAsはテスト専用のユーザー切替。API67.0以降はCRUD/FLSも適用。古い版の「共有だけ」と区別\n- HttpCalloutMock/Test.setMockで外部応答を代替し、正常・異常・境界・200件の動作をAssertで検証\n- テスト成功は実組織での業務処理や実コールアウト成功の証明とは区別"
   },
   {
     "title": "🚀 リリースとツール",
-    "content": "| 手段 | 特徴 | 向き |\n|---|---|---|\n| 変更セット | UI操作・追加のみ・関連組織間 | 手軽な宣言的リリース |\n| Metadata API | package.xml・CLI/Ant | スクリプト・CI/CD |\n| Salesforce DX | ソース駆動・スクラッチ組織 | バージョン管理・自動化 |\n\n- 変更セット: 削除不可・アップロード後変更不可・依存は手動・検証＋クイックデプロイ\n- Sandbox: Dev(メタ/1日) / Partial(サンプル/5日) / Full(完全/29日)\n- スクラッチ組織: Dev Hub から作成・既定7日/最大30日・push/pull で同期\n- パッケージ: 管理(名前空間・保護) / アンロック(社内ソース駆動) / 未管理(編集可・更新不可)"
+    "content": "| 手段 | 用途 |\n|---|---|\n| 変更セット | 関連組織間のUI操作。削除不可、依存は確認して追加 |\n| Metadata API + Salesforce CLI | retrieve/deploy、CI/CD、削除を含むメタデータ管理 |\n| Salesforce DX | ソースとGitを中心にスクラッチ組織等で再現可能な開発 |\n\n- 現行コマンド例：sf project deploy start / sf project retrieve start / sf org create scratch / sf apex run test\n- Ant移行ツールはSpring24で提供終了。旧資産の理解用で、新規自動化にはCLI等を使う\n- Scratchは既定7日/最大30日。Dev Hubは本番/Developer Edition等で有効化し、SandboxはDev Hubにできない\n- Sandboxの再作成間隔：Developer/Pro 1日、Partial 5日（テンプレート必須）、Full 29日（テンプレート任意）\n- Quick Deployは要件を満たす成功済み検証から10日以内等の条件付き。変更後も無条件で再テスト不要とは限らない"
   },
   {
     "title": "🔎 SOQL / SOSL 早見",
-    "content": "- **子→親**: `SELECT Account.Name FROM Contact`（ドット・最大5階層）\n- **親→子**: `SELECT Name, (SELECT LastName FROM Contacts) FROM Account`（サブクエリ・複数形リレーション名）\n- **集計**: `SELECT AccountId, SUM(Amount) FROM Opportunity GROUP BY AccountId` → AggregateResult、`ar.get('expr0')`\n- **バインド**: `WHERE Id IN :idSet`\n- **日付**: `WHERE CreatedDate = LAST_N_DAYS:7`\n- **ロック**: `... FOR UPDATE`\n- **FLS強制**: `... WITH SECURITY_ENFORCED`\n- **SOSL**: `FIND 'term' IN ALL FIELDS RETURNING Account(Name), Contact(LastName)` ＝複数オブジェクト横断検索\n\n> SOQL に JOIN や UNION は無い。動的SOQLは escapeSingleQuotes/バインドで注入対策。"
+    "content": "- **子→親**: `SELECT Account.Name FROM Contact`（ドット・最大5階層）\n- **親→子**: `SELECT Name, (SELECT LastName FROM Contacts) FROM Account`（サブクエリ・複数形リレーション名）\n- **集計**: `SELECT AccountId, SUM(Amount) FROM Opportunity GROUP BY AccountId` → AggregateResult、`ar.get('expr0')`\n- **バインド**: `WHERE Id IN :idSet`\n- **日付**: `WHERE CreatedDate = LAST_N_DAYS:7`\n- **ロック**: `... FOR UPDATE`\n- **FLS強制**: `... WITH USER_MODE`\n- **SOSL**: `FIND 'term' IN ALL FIELDS RETURNING Account(Name), Contact(LastName)` ＝複数オブジェクト横断検索\n\n> SOQL に JOIN や UNION は無い。動的SOQLは escapeSingleQuotes/バインドで注入対策。"
   },
   {
     "title": "🧱 Apex 言語の落とし穴",
-    "content": "- すべての変数は **null 初期化**（Boolean も false ではなく null）\n- 整数同士の除算は **切り捨て**（`5/2` は 2）\n- アクセス修飾子の既定は **private**\n- オーバーライドは親 `virtual`/`abstract` ＋子 `override`\n- 定数は **static final**、再帰トリガ抑止は **static 変数（Set<Id>）**\n- 型確認は **instanceof**、null 安全参照は **?.**\n- Map のキー存在は **containsKey**（get の null 判定は不正確）\n\n> Boolean の null 判定での NullPointerException は頻出のひっかけ。"
+    "content": "- Booleanを含むプリミティブは既定null。整数同士の除算は整数結果\n- **通常のトップレベルクラスにはpublic/globalが必要**。内部クラス・通常メンバーの既定はprivate\n- 内部クラスは1段階まで。インターフェースのメソッドはそのpublic/globalに従う\n- 継承はextends、インターフェース実装はimplements。親virtual/abstractメソッドの上書きはoverride\n- API65以降のabstract/overrideメソッドにはprotected/public/globalが必要\n- staticはクラス名経由で参照し、寿命は1トランザクション。インスタンス名経由のstatic参照は不可\n- 再帰は新旧値比較・冪等な処理を優先。単一static Booleanで全バッチを止めない\n- Map.containsKeyは値がnullの場合もキー存在を判定できる"
   },
   {
     "title": "🖥️ UI フレームワークの選び方",
-    "content": "| やりたいこと | 推奨 |\n|---|---|\n| 新規のカスタム UI | LWC（軽量・標準Web標準・高速） |\n| 既存 Aura の拡張・一部機能 | Aura（Aura内にLWCは配置可、逆は不可） |\n| PDF帳票・メールテンプレート・公開ページ | Visualforce |\n| コードなしのレコード表示/編集 | LDS（record-form / uiRecordApi） |\n| Lightning と一貫した見た目 | SLDS（基盤コンポーネント） |\n\n- 親→子=@api、子→親=CustomEvent、階層外=Lightning Message Service\n- データ取得=@wire（読み取り）/命令的（DML）、再取得=refreshApex\n- 画面遷移=NavigationMixin、通知=ShowToastEvent"
+    "content": "| やりたいこと | 推奨 |\n|---|---|\n| 新規のカスタム UI | LWC（軽量・標準Web標準・高速） |\n| 既存 Aura の拡張・一部機能 | Aura（Aura内にLWCは配置可、逆は不可） |\n| PDF帳票・メールテンプレート・公開ページ | Visualforce |\n| コードなしのレコード表示/編集 | LDS（record-form / uiRecordApi） |\n| Lightning と一貫した見た目 | SLDS（基盤コンポーネント） |\n\n- 親→子=@api、子→親=CustomEvent、階層外=Lightning Message Service\n- Apexの@wireはcacheable=true。命令的呼出しは取得にも更新にも利用可能。Apex wireの再取得はrefreshApex、LDSの変更通知はnotifyRecordUpdateAvailable等を使い分け\n- 画面遷移=NavigationMixin、通知はlightning/toastを優先。ShowToastEventはLWR等の非対応環境に注意"
   },
   {
     "title": "🔐 セキュリティの3層",
-    "content": "| 層 | 制御 | Apex での扱い |\n|---|---|---|\n| レコード | OWD→共有ルール/ロール階層/手動共有 | with sharing（共有のみ適用） |\n| オブジェクト | プロファイル/権限セットの CRUD | isCreateable/isDeletable 等で確認 |\n| 項目 | FLS（参照/編集） | WITH SECURITY_ENFORCED / stripInaccessible / isAccessible |\n\n- 権限の追加付与は **権限セット**（プロファイルは変えない）\n- 機能のON/OFFは **カスタム権限**（FeatureManagement.checkPermission）\n- Apex 管理共有は **__Share レコードの insert**\n\n> with sharing が守るのは「共有」だけ。FLS・CRUD は別途チェックが必要、が定番のひっかけ。"
+    "content": "Apexのアクセスは**APIバージョンと実行モード**を区別します。\n\n| 制御 | 意味 |\n|---|---|\n| with sharing | レコード共有を適用。単独ではCRUD/FLSの指定ではない |\n| USER_MODE | データベース操作で共有・CRUD・FLS等を適用し、権限違反は例外 |\n| SYSTEM_MODE | CRUD/FLSを自動適用しない。クラスの共有指定とは別 |\n| stripInaccessible | 権限のない項目を除去したコピーを返す。getRecords()を使う |\n\n- API67.0以降のDB操作の既定はUSER_MODE。API66.0以前はSYSTEM_MODE\n- API67.0以降は共有指定省略のクラスもwith sharingが既定。古い版の省略は呼出し文脈の影響を受ける\n- 旧WITH SECURITY_ENFORCEDはAPI67.0以降では使えず、WITH USER_MODEへ移行\n- 除去して表示を継続する場合は、共有を適用したクラスで明示SYSTEM_MODEの取得後にstripInaccessibleを使うなど、全体を設計\n- ルートオブジェクト権限違反はstripInaccessibleの既定で例外。行共有の代替ではない"
   },
   {
     "title": "🐞 デバッグログとログレベル",

@@ -1,0 +1,6 @@
+[
+  {
+    "title": "学習範囲内の使い分け",
+    "content": "| 要件 | 判断 |\n|---|---|\n| テストデータの実値を置き換える | マスキング。暗号化・共有・コピー環境の違いを確認 |\n| 少数ユーザーへ全件参照を許可 | 対象権限セット等。FLSと過剰権限を確認 |\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298969&language=en_US&type=1) / [資料2](https://help.salesforce.com/s/articleView?id=platform.data_mask_and_seed.htm&language=en_US&type=5) / [資料3](https://trailhead.salesforce.com/content/learn/modules/salesforce-data-mask/get-to-know-salesforce-data-mask) / [資料4](https://help.salesforce.com/s/articleView?id=platform.users_profiles_view_all_mod_all.htm&language=en_US&type=5)"
+  }
+]

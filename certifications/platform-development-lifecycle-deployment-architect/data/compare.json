@@ -1,0 +1,6 @@
+[
+  {
+    "title": "学習範囲内の使い分け",
+    "content": "| 対象 | 復旧・管理 |\n|---|---|\n| ソース/メタデータ | Gitの基準と配置手順・依存・再検証 |\n| 業務データ | バックアップ範囲・関連・復元手順 |\n| 重大障害 | 影響評価、承認されたHotfix、通常ブランチへの取込 |\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298968&language=en_US&type=1) / [資料2](https://trailhead.salesforce.com/content/learn/modules/b2c-build-processes-and-tests-for-technical-architects/b2c-get-started-with-build-tools) / [資料3](https://architect.salesforce.com/docs/architect/well-architected/guide/operational-excellence-devops-patterns.html) / [資料4](https://help.salesforce.com/s/articleView?id=platform.backup_recover_o_get_started.htm&language=en_US&type=5) / [資料5](https://www.salesforce.com/partners/become-an-isv-partner/)"
+  }
+]

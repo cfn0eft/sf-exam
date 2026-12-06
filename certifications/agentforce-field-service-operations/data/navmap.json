@@ -1,0 +1,6 @@
+[
+  {
+    "title": "公式資料と設定の入口",
+    "content": "| 入口 | 確認内容 |\n|---|---|\n| 共有の構成 | Field Service Settingsのユーザーテリトリー共有 |\n| クルーの管理 | クルー管理ツール |\n| スキル判定 | 対象スケジューリングポリシーのMatch Skills等 |\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298947&language=en_US&type=1) / [資料2](https://help.salesforce.com/s/articleView?id=service.fs_sharing.htm&language=en_US&type=5) / [資料3](https://help.salesforce.com/s/articleView?id=002470705&language=en_US&type=1) / [資料4](https://help.salesforce.com/s/articleView?id=sf.pfs_manage_crews.htm&language=en_US&type=5) / [資料5](https://help.salesforce.com/s/articleView?id=service.pfs_service_crews_considerations.htm&language=en_US&type=5)"
+  }
+]

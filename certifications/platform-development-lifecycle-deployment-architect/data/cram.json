@@ -1,0 +1,10 @@
+[
+  {
+    "title": "試験の概要と学習範囲",
+    "content": "公式ガイドでは採点対象60問、非採点問題は最大5問、105分、合格65%。対象リリースはSpring 23です。\n\n現在の収録は33問です。出題範囲すべての網羅や本番1回分の在庫がそろっていることは意味しません。\n\n| 分野 | 比率 |\n|---|---|\n| アプリケーションライフサイクル管理 | 8% |\n| 計画 | 13% |\n| システム設計 | 15% |\n| 構築 | 14% |\n| デプロイ | 14% |\n| テスト | 13% |\n| リリース | 13% |\n| 運用 | 10% |\n\n[公式試験ガイド](https://help.salesforce.com/s/articleView?id=005298968&language=en_US&type=1)\n\n追加予定の資格です。ここにある学習補助は一部の論点を確認するもので、公式範囲の全教材が完成したことを示しません。"
+  },
+  {
+    "title": "収録範囲の確認ポイント",
+    "content": "### ホットフィックス\n\n重大な本番障害は影響を評価し、対応する本番コードからホットフィックスブランチを作成する。必要な承認・レビュー・テストを経て配備し、通常の開発ブランチにも修正を戻す。\n\n- 重大性とデータへの影響を調査する\n- 緊急であることはテスト・承認を省く理由ではない\n\n### バックアップと復旧\n\nバックアップ取得と、誤った配備やデータ変更から実際に復旧できることは別。データ・メタデータの対象と復旧目標を決め、復元手順を検証する。\n\n- Gitからのソース復帰と業務データ復元を分ける\n- Salesforce Backup & Recoverや対応製品も、対象範囲と復旧目標で評価する\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298968&language=en_US&type=1) / [資料2](https://trailhead.salesforce.com/content/learn/modules/b2c-build-processes-and-tests-for-technical-architects/b2c-get-started-with-build-tools) / [資料3](https://architect.salesforce.com/docs/architect/well-architected/guide/operational-excellence-devops-patterns.html) / [資料4](https://help.salesforce.com/s/articleView?id=platform.backup_recover_o_get_started.htm&language=en_US&type=5) / [資料5](https://www.salesforce.com/partners/become-an-isv-partner/)"
+  }
+]

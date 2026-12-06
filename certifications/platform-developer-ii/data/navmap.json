@@ -1,0 +1,6 @@
+[
+  {
+    "title": "公式資料と設定の入口",
+    "content": "| 入口 | 確認内容 |\n|---|---|\n| テスト | [設定] > [Apexテスト実行] / sf apex run test |\n| デプロイ | [設定] > [リリース状況] / sf project deploy start |\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298967&language=en_US&type=1) / [資料2](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-load-data.html) / [資料3](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-testing-best-practices.html) / [資料4](https://developer.salesforce.com/docs/platform/api-metadata/guide/meta-intro.html)"
+  }
+]

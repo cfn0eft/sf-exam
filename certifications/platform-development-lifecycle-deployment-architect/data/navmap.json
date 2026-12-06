@@ -1,0 +1,6 @@
+[
+  {
+    "title": "公式資料と設定の入口",
+    "content": "| 入口 | 確認内容 |\n|---|---|\n| 配置の状況 | [設定] > [リリース状況] |\n| コードの基準 | Gitのタグ/コミットとCI結果 |\n| 復旧手順 | 契約済みBackup & Recover等の対象・実復元テスト |\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298968&language=en_US&type=1) / [資料2](https://trailhead.salesforce.com/content/learn/modules/b2c-build-processes-and-tests-for-technical-architects/b2c-get-started-with-build-tools) / [資料3](https://architect.salesforce.com/docs/architect/well-architected/guide/operational-excellence-devops-patterns.html) / [資料4](https://help.salesforce.com/s/articleView?id=platform.backup_recover_o_get_started.htm&language=en_US&type=5) / [資料5](https://www.salesforce.com/partners/become-an-isv-partner/)"
+  }
+]

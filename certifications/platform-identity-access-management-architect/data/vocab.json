@@ -1,0 +1,33 @@
+[
+  {
+    "chapter": "認証とライフサイクル",
+    "terms": [
+      {
+        "title": "mTLSの証明書",
+        "jaName": "mTLSの証明書",
+        "enName": "",
+        "definition": "Salesforceが外部HTTPSへ提示するクライアント証明書と、接続先サーバーの証明書は役割が異なる。自己署名クライアント証明書を使う場合は接続先で登録・信頼・更新を管理する。",
+        "examPoints": [
+          "サーバーのCA信頼とクライアント証明書の信頼を分ける",
+          "SAML署名証明書の用途とも区別する"
+        ],
+        "questions": [
+          1
+        ]
+      },
+      {
+        "title": "SAMLとSCIM",
+        "jaName": "SAMLとSCIM",
+        "enName": "",
+        "definition": "SAML SSOはログイン時の認証、SCIMはユーザーの作成・更新・無効化などライフサイクル同期に使う。中央IAM側から変更を送る連携と失敗時の管理が必要。",
+        "examPoints": [
+          "JITだけでは次回ログイン前の無効化を同期しない",
+          "Identity ConnectのAD連携を任意のクラウドIAMへの自動対応と考えない"
+        ],
+        "questions": [
+          2
+        ]
+      }
+    ]
+  }
+]

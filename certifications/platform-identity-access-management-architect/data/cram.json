@@ -1,0 +1,10 @@
+[
+  {
+    "title": "試験の概要と学習範囲",
+    "content": "公式ガイドでは採点対象60問、非採点問題は最大5問、120分、合格65%。対象リリースはSummer 23です。\n\n現在の収録は26問です。出題範囲すべての網羅や本番1回分の在庫がそろっていることは意味しません。\n\n| 分野 | 比率 |\n|---|---|\n| ID管理の概念 | 17% |\n| 外部IDの受け入れ | 21% |\n| SalesforceをIDプロバイダーとして利用 | 17% |\n| アクセス管理のベストプラクティス | 15% |\n| Salesforce Identity | 12% |\n| パートナー・顧客サイト | 18% |\n\n[公式試験ガイド](https://help.salesforce.com/s/articleView?id=005298975&language=en_US&type=1)\n\n追加予定の資格です。ここにある学習補助は一部の論点を確認するもので、公式範囲の全教材が完成したことを示しません。"
+  },
+  {
+    "title": "収録範囲の確認ポイント",
+    "content": "### mTLSの証明書\n\nSalesforceが外部HTTPSへ提示するクライアント証明書と、接続先サーバーの証明書は役割が異なる。自己署名クライアント証明書を使う場合は接続先で登録・信頼・更新を管理する。\n\n- サーバーのCA信頼とクライアント証明書の信頼を分ける\n- SAML署名証明書の用途とも区別する\n\n### SAMLとSCIM\n\nSAML SSOはログイン時の認証、SCIMはユーザーの作成・更新・無効化などライフサイクル同期に使う。中央IAM側から変更を送る連携と失敗時の管理が必要。\n\n- JITだけでは次回ログイン前の無効化を同期しない\n- Identity ConnectのAD連携を任意のクラウドIAMへの自動対応と考えない\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298975&language=en_US&type=1) / [資料2](https://help.salesforce.com/s/articleView?id=000385468&language=en_US&type=1) / [資料3](https://help.salesforce.com/s/articleView?id=xcloud.identity_scim_overview.htm&language=en_US&type=5) / [資料4](https://help.salesforce.com/s/articleView?id=xcloud.sso_jit_about.htm&language=en_US&type=5)"
+  }
+]

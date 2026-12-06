@@ -1,0 +1,6 @@
+[
+  {
+    "title": "学習範囲内の使い分け",
+    "content": "| 目的 | 方法 |\n|---|---|\n| JSON文字列を作る | JSON.stringify(value) |\n| JSON文字列を読む | JSON.parse(text) |\n| 意味のあるUI操作対象を探す | PlaywrightのgetByRole等。対象のrole/nameを確認 |\n\n> 公式資料: [資料1](https://help.salesforce.com/s/articleView?id=005298945&language=en_US&type=1) / [資料2](https://tc39.es/ecma262/multipage/structured-data.html#sec-json-object) / [資料3](https://playwright.dev/docs/locators#locate-by-role)"
+  }
+]
