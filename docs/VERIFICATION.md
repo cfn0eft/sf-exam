@@ -1,5 +1,14 @@
 # 検証記録
 
+## 2026-12-06 他15資格・v213の公開実確認
+
+2026-12-06 18:05 JST、他15資格2465問と関連教材の精査・v213公開を完了。選択15資格の問題は原本hashを照合して本番へ一括切替し、再取得でも全manifest/chunk一致。アプリの公開CI [47631123128](https://github.com/cfn0eft/sf-exam/actions/runs/47631123128)、非公開原本CI 47631161871、[Pages 47631207604](https://github.com/cfn0eft/sf-exam/actions/runs/47631207604)が成功。公開CIのFirestore模擬権限検査は162件成功。実HTTPでv213のHTML・JS・CSS・教材等116ファイルがローカルビルドと一致し、生問題・question-catalog・内部ツールは404を確認。コンテンツcommitはdb338ec4e980b5d89ed1eada9db9575fb5891ed9、原本commitはf2b6c277280660406c76d7e1c009cac905b98837。[アプリ](https://cfn0eft.github.io/sf-exam/)で反映済み。
+
+- engine46/46・cloud61/61・question-bank・progression・公開ビルド/18ページ設定埋込検査を通過。
+- UIはローカル模擬認証/問題配信を使い、1440px/390pxの全15資格30通りで本文表示、横はみ出し、履歴・用語進捗・旧分類時間の保持を確認。
+- 旧履歴、認証、Firebaseルール、資格の利用順は変更していない。本人のSalesforce実組織実行は未実施。
+- データ検証の警告20件: Agentforceの既存JPN154三択、App Builderの1問、Administrator IIの2問、既存用語title重複で4集計警告、追加予定8資格の在庫不足/反復で16警告。追加予定は本番範囲を満たす問題集として提供開始していない。
+
 ## 2026-12-06 他15資格・v213の最終ローカル検証
 
 2026-12-06 v213ローカル最終検証: 15資格2465問の逐問照合・全75教材ファイル・非Agentforce図解73点の現行差分確認を完了。全問hash/採点/出典/ID/分野map、試験条件、storageKey・用語title・授業ID、既存アクセス制御の保持を確認。engine46/46、cloud61/61、question-bank、progression、build-site、test-built-siteがexit0。データ検証はエラー0/警告20（既存の短い選択肢と用語title重複4、追加予定8資格の在庫不足/反復16）。PC1440px/スマホ390pxで全15資格30通りの教材表示・進捗/ブックマーク/用語進捗・旧時間/新prefix保存と再読込を確認。初回UIで図解2点と長い比較見出しの横はみ出しを修正、折畳み本文のテストを修正し再実行成功。UIは認証・問題配信の模擬を使ったloopback検証で、本人のSalesforce組織実行は未実施。配信切替・CI・Pagesの実確認は未完了。
