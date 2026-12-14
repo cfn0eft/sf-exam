@@ -4,6 +4,8 @@
 
 ## ログ
 
+2026-12-14 20:14 JST | release完了 | 本人の「公開して」と非公開原本push/本番配信の明示許可に基づきPDI追加をv215で公開。Developer522問・PDIタグ132問、新規23問。アプリcommit 0b3562c54e5dc27c92f3a75f970ff793642d1973、原本commit bf8ad586cad90a5473cada22628ba38bc63f4a4c | [CI49272959260](https://github.com/cfn0eft/sf-exam/actions/runs/49272959260)・[Pages49273131373](https://github.com/cfn0eft/sf-exam/actions/runs/49273131373)・非公開原本検証49273189021成功。実Firestore4チャンク再結合が原本522問と一致、タグ132問、他15資格manifest保持。認証なし実HTTP24/24一致、生問題/内部メタデータ/ツールは404。履歴・認証・ルールは未変更。次はDeveloperの出題設定からPDI学習ブックを選ぶ。
+
 2026-12-14 | release準備 | 本人の「公開して」に基づき、PDI学習ブックのDeveloper522問・タグ132問をv215として公開。問題原本はPrivateを維持し、配信更新はDeveloperだけを対象とする | ローカル候補の既存検証を再照合し、公開前回帰確認・配信照合・CI/Pages/実HTTPの確認を実施中。未完了を成功扱いにしない。
 
 2026-12-14 | content（ローカル候補v215・未公開） | 本人許可でDeveloperへ「PDI学習ブック」タグを追加。資料197問→16保留・採点対象181問を重複整理し132問（既存109＋新規23）。全体499→522問。既存ID・採点・出典・履歴キーを保持 | 原本指定validateエラー0/既存警告20（本文差分0）、engine47/47・cloud61/61・問題配信/タイムアウト5/5・タグ/進行・build/18ページ成功。PC1440/スマホ390でタグ保存・再読込・和集合・追加23問の解答表示成功。配信fixture使用、実Firebase/Salesforce未実行。commit/push/公開未実施。詳細docs/PDI_WORKBOOK.md。次は公開指示がある場合の配信・公開工程。
