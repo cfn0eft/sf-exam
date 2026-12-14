@@ -4,6 +4,8 @@
 
 ## ログ
 
+2026-12-14 19:02 JST | release完了 | 本人の公開指示で問題取得タイムアウト修正をv214としてmainへ反映。本体commit 8f5f78f93795f0e10bf17a7c7312fa7a42f155ee。通信1回30秒/全体120秒、終了後の後続取得抑止、更新案内とアセット版数統一を公開 | [CI 49260333506](https://github.com/cfn0eft/sf-exam/actions/runs/49260333506)・[Pages 49260515167](https://github.com/cfn0eft/sf-exam/actions/runs/49260515167)成功。engine46/46・cloud61/61・追加タイムアウト5/5・Firestore模擬権限162件成功、データエラー0/既存警告17。19:02 JSTに認証なしの実HTTPでHTML19＋JS3の22ファイルが検証済みビルドと一致し、Adminのv214参照も確認。生問題JSON・question-catalog・内部テストは404。Firebase設定/ルール・問題原本・履歴は未変更。本人の実Firestore問題取得は未確認。次は利用者が画面を再読み込みして問題取得を再試行する。
+
 2026-12-14 | release準備 | 本人の「反映して」に基づきタイムアウト修正をv214として公開準備。更新案内とREADMEを追記しbump-versionで全シェル/sw.jsを213→214へ統一 | npm test（既存配信＋追加5/5）、engine46/46、cloud61/61、progression、validate-data（エラー0/既存警告17）、build-site/test-built-site（18ページ）が全exit0。公開CI・Pages反映・実HTTP照合は未確認。Firebase設定/ルール・問題原本・学習履歴は未変更。
 
 2026-12-14 | fix（ローカル適用済み・未公開） | 本人の許可で問題取得タイムアウト修正を適用。順次取得の全体30秒制限を通信1回30秒/全体120秒に変更し、タイムアウト・ログアウト後の後続取得を抑止。question-bank.jsと既存配信テストを変更し、tools/test-question-bank-timeouts.jsを追加 | npm test成功（既存配信検証＋模擬通信/仮想時計の追加5/5）、engine46/46・cloud61/61、validate-dataはエラー0/既存警告17（用語title重複1＋追加予定8資格の在庫不足/反復16、新規警告0）、build-site/test-built-site成功（18ページ）。全コマンドexit0。元ファイルhash照合とgit diff --check成功。実Firestore取得の改善確認は未実施。版数v213維持、commit/push/Pages公開/Firebase変更は未実施。既存の未追跡work等は保持。次は公開指示がある場合に公開工程と実通信での改善確認を行う。
