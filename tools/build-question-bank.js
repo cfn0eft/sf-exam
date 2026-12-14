@@ -21,7 +21,7 @@ function main() {
   for (const slug of fs.readdirSync(path.join(root,'certifications'))) {
     const rows = readBank(slug); bundle[slug] = compile(rows);
     catalog[slug] = { count: rows.length, sha256:bundle[slug].manifest.sha256,
-      items:rows.map(q=>({id:q.id,domain:q.domain,...(q.source?{source:q.source}:{})})) };
+      items:rows.map(q=>({id:q.id,domain:q.domain,...(q.source?{source:q.source}:{}),...(q.tags?{tags:q.tags}:{})})) };
   }
   fs.mkdirSync(path.join(privateRoot,'releases'),{recursive:true});
   fs.writeFileSync(path.join(privateRoot,'releases','bank.json'),JSON.stringify(bundle));

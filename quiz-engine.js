@@ -323,11 +323,12 @@ let sHint=0,loopMode=false,loopStreak={},loopTotal=0;
 let eQ=[],eCur=0,eAns={},eTimer=null,eSecs=0,eWrongOnly=false,eFlag={},eQTime={};
 let eN=EXAM_N,eTimed=true,eBudget=EXAM_MIN*60;
 let fBm=false,fShuf=true,fMulti=false,fKw='',fWrong=false;
-const SRC_KEYS=['tyson','gen','jpnshiken','JPN154','JPN74'];
-const SRC_LABEL={tyson:'タイソン',gen:'生成',jpnshiken:'jpnshiken',JPN154:'JPN154',JPN74:'JPN74'};
+const SRC_KEYS=['tyson','gen','jpnshiken','JPN154','PDI','JPN74'];
+const SRC_LABEL={tyson:'タイソン',gen:'生成',jpnshiken:'jpnshiken',JPN154:'JPN154',PDI:'PDI学習ブック',JPN74:'JPN74'};
 let srcSel=(function(){try{const v=localStorage.getItem('sfq_src');if(!v||v==='all')return new Set();return new Set(v.split(',').filter(s=>SRC_KEYS.includes(s)));}catch(e){return new Set();}})();
 function saveSrcSel(){try{localStorage.setItem('sfq_src',srcSel.size?Array.from(srcSel).join(','):'all');}catch(e){}}
-function inScope(q){return srcSel.size===0||(q&&srcSel.has(q.source));}
+function hasSource(q,s){return !!q&&(q.source===s||(Array.isArray(q.tags)&&q.tags.includes(s)));}
+function inScope(q){return srcSel.size===0||Array.from(srcSel).some(s=>hasSource(q,s));}
 function scopedQ(){return allQ.filter(inScope);}
 let vQueue=[],vCur=0,vFilter='all',vFlipped=false;
 let qkQueue=[],qkCur=0,qkMode='all',qkRevealed=false;
@@ -429,7 +430,7 @@ async function loadCertData(){
   LESSDATA=(await gj('lessons.json'))||[];
   if(qGeneration!==window.SFQ_BANK.generation()){QDATA=[];throw new Error('利用状態が変わりました。再読み込みしてください。');}
   allQ=[...QDATA];filtQ=[...allQ];
-  if(srcSel.size)srcSel=new Set(Array.from(srcSel).filter(s=>allQ.some(q=>q&&q.source===s)));
+  if(srcSel.size)srcSel=new Set(Array.from(srcSel).filter(s=>allQ.some(q=>hasSource(q,s))));
 }
 function applyCertText(){
   if(CFG.certName)certName=CFG.certName;
@@ -680,7 +681,7 @@ function syncSrcChips(){
   });
   const setBadge=(id,n)=>{const el=document.getElementById(id);if(el)el.textContent=n?' '+n:'';};
   setBadge('src-all-count',allQ.length);
-  SRC_KEYS.forEach(s=>setBadge('src-'+s+'-count',allQ.filter(q=>q.source===s).length));
+  SRC_KEYS.forEach(s=>setBadge('src-'+s+'-count',allQ.filter(q=>hasSource(q,s)).length));
 }
 function syncCShufChip(){const c=document.getElementById('chip-cshuf');if(c){c.classList.toggle('on',cshufOn());c.setAttribute('aria-pressed',cshufOn()?'true':'false');}}
 function toggleCShuf(){localStorage.setItem('sfq_cshuf',cshufOn()?'0':'1');syncCShufChip();toast(cshufOn()?'🔀 選択肢順をシャッフル':'選択肢順を固定');}
@@ -2704,7 +2705,7 @@ function renderMypage(){
     +'<div class="sec-label">表示・データ</div>'
     +'<div class="card">'
     +'<div class="mp-opt"><span class="mp-ic">🔠</span><span class="mp-main">文字サイズ<div class="mp-osub">問題・選択肢・解説などの本文</div></span><span class="mp-seg">'+seg(fs==='small','小',"applyFontSize('small');renderMypage()")+seg(fs==='normal','標準',"applyFontSize('normal');renderMypage()")+seg(fs==='large','大',"applyFontSize('large');renderMypage()")+'</span></div>'
-    +((function(){const avail=SRC_KEYS.filter(s=>allQ.some(q=>q&&q.source===s));if(avail.length<2)return '';return '<div class="mp-opt"><span class="mp-ic">📚</span><span class="mp-main">既定の出典<div class="mp-osub">学習・試験で出す問題（複数選べます）</div></span><span class="mp-seg">'+seg(srcSel.size===0,"すべて","setSrcFilter('all');renderMypage()")+avail.map(s=>seg(srcSel.has(s),SRC_LABEL[s],"setSrcFilter('"+s+"');renderMypage()")).join('')+'</span></div>';})())
+    +((function(){const avail=SRC_KEYS.filter(s=>allQ.some(q=>hasSource(q,s)));if(avail.length<2)return '';return '<div class="mp-opt"><span class="mp-ic">📚</span><span class="mp-main">既定の出典<div class="mp-osub">学習・試験で出す問題（複数選べます）</div></span><span class="mp-seg">'+seg(srcSel.size===0,"すべて","setSrcFilter('all');renderMypage()")+avail.map(s=>seg(srcSel.has(s),SRC_LABEL[s],"setSrcFilter('"+s+"');renderMypage()")).join('')+'</span></div>';})())
     +'<div class="mp-opt"><span class="mp-ic">⌨️</span><span class="mp-main">キーボード操作<div class="mp-osub">PCショートカット一覧（<b>?</b> キーでも開く）</div></span><span class="mp-seg"><button onclick="toggleShortcutHelp(true)">表示</button></span></div>'
     +'<div class="mp-opt"><span class="mp-ic">💾</span><span class="mp-main">バックアップ<div class="mp-osub">進捗をファイルに保存／復元（端末移行・消失対策）</div></span><span class="mp-seg"><button onclick="exportProgress()">書出</button><button onclick="document.getElementById(\'mp-import\').click()">読込</button></span></div>'
     +'<input type="file" id="mp-import" accept="application/json,.json" style="display:none" onchange="importProgress(this)">'

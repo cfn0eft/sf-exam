@@ -10,14 +10,14 @@
 ![Authentication](https://img.shields.io/badge/問題配信-認証必須-5A0FC8)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth_+_Firestore-FFCA28?logo=firebase&logoColor=black)
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-deployed-222?logo=github)
-![Questions](https://img.shields.io/badge/総問題数-2633-1f6feb)
+![Questions](https://img.shields.io/badge/総問題数-2656-1f6feb)
 ![Static Site](https://img.shields.io/badge/site-static-success)
 
 </div>
 
 ---
 
-## 2026-12-14 JPN74追加（v215）
+## 2026-12-14 JPN74追加（v216）
 
 Sharing and Visibilityに提供資料74問を新しい出典タグ「JPN74」で追加し、200→274問へ更新。JPN74だけを選んだ学習・模試に対応。資料番号を保持し、共有セットのライセンス対応、監査の最小権限、ApexのAPI版数等を公式資料で補正。原本と修正記録は非公開sf-exam-dataで管理。既存ID・学習進捗キーは維持。公開工程・実配信の検証結果はPROGRESS.mdとdocs/VERIFICATION.mdを参照。
 
@@ -55,6 +55,8 @@ Sharing and Visibilityに提供資料74問を新しい出典タグ「JPN74」で
 
 ## 📚 収録資格
 
+2026-12-14更新（v215）: Developerを499→522問へ追加。「PDI学習ブック」タグは重複を除く132問（既存109問＋追加23問）。資料197問のうち16問は正答未確定のため保留。既存ID・採点・履歴キーを保持。
+
 2026-12-14更新（v214）: 問題数の多い資格で、読み込みが進んでいる途中にタイムアウトすることがある問題を改善しました。問題数・問題ID・学習履歴の保存方法は変更していません。
 
 2026-12-06更新（v213）: Agentforce Specialist以外の15資格・2,465問を公式資料と逐問照合し、採点・解説・試験条件・教材・図解を更新しました。Adminは合格68%、Salesは日本語ガイドの73%、Developerは分野比率27/28/25/20です。全16資格の原本は計2,830問で、公開対象の8資格は2,559問、追加予定8資格は271問です。追加予定のアクセス制御は維持し、少数の学習補助を本番範囲の網羅として扱いません。問題ID・出典・履歴キーと旧分類の時間を保持します。[今回の精査・検証記録](docs/OTHER_CERTIFICATIONS_REVIEW.md)。
@@ -66,7 +68,7 @@ Sharing and Visibilityに提供資料74問を新しい出典タグ「JPN74」で
 |---|---|---:|---:|---:|---:|---:|
 | **Salesforce 認定 Platform アドミニストレーター** | Plat-Admn-201 | **437 問** | 8 分野（Agentforce 含む） | 94 語 | 14 本 | 68% |
 | **Salesforce 認定 Platform アプリケーションビルダー** | Plat-Admn-202 | **445 問** | 5 分野 | 83 語 | 10 本 | 73% |
-| **Salesforce 認定 Platform デベロッパー** | Plat-Dev-201 | **499 問** | 4 分野 | 75 語 | 19 本 | 68% |
+| **Salesforce 認定 Platform デベロッパー** | Plat-Dev-201 | **522 問** | 4 分野 | 75 語 | 19 本 | 68% |
 | **Salesforce 認定 Agentforce Specialist** | AI-201 | **365 問** | 6 分野 | 26 語 | — | 72% |
 | **Salesforce 認定 Agentforce Sales コンサルタント**<br><sub>旧 Sales Cloud コンサルタント</sub> | Sales-Con-201 | **213 問** | 5 分野 | 67 語 | — | 73% |
 | **Salesforce 認定 Agentforce Service コンサルタント**<br><sub>旧 Service Cloud コンサルタント</sub> | Service-Con-201 | **200 問** | 8 分野 | 75 語 | — | 78% |

@@ -1,5 +1,13 @@
 # 検証記録
 
+## 2026-12-14 v216・先行PDI公開との統合後検証
+
+- 最初の公開側/非公開側pushはnon-fast-forwardで拒否。並行して公開されたPDIのmain（アプリ0b3562c・原本bf8ad58）を通常mergeし、PDIタグ/522問/132件と今回JPN74を保持。ソース配布物はv216へ統一した。
+- 統合後の原本指定validateはエラー0/警告21、engine48/48、PDIタグ、cloud61/61、progression、npm test（配信と模擬タイムアウト5/5）、build-site/test-built-site（18ページ）が成功。最終ビルドでEdge1440/390pxのJPN74選択・74件学習・60件模試・採点6問・再読込保持・全件復帰が成功、横はみ出し/例外0。
+- Sharingの既存200問は取り込み前とJSON一致。他15資格は統合した最新mainとJSON一致し、Developer522問を保持。Git blobのLFとWindows checkoutのCRLFによるバイト比較の初回不一致はJSON比較へ直して内容保持を確認。記録は非公開audits/jpn74-merged-integrity-2026-12-14.json。
+- 本番問題配信はSharingだけを274問/3チャンクへ全件照合後に切替済み。--verifyでも公開中の全チャンク/原本hash一致。復旧用manifestは非公開releases/history/2026-12-14T11-14-51-918Z.json。アカウント・学習履歴・Firestoreルールへの書き込みなし。
+- GitHub CI・Pages・公開HTTPの一致確認はこの記録時点で未完了。以下v215候補は先行PDI公開との統合前の経過記録。
+
 ## 2026-12-14 JPN74追加・v215公開前検証
 
 - Sharing and VisibilityへJPN74資料74問（ID201〜274）を追加し計274問。既存200問の内容と他15資格原本のバイトhashを保持。新タグの単独・複数出典選択、保存・復帰、PC/スマホ学習・60問模試・単答/複数答の採点表示を確認。

@@ -1,0 +1,17 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const text=fs.readFileSync('quiz-engine.js','utf8');
+const start=text.indexOf('function hasSource('),end=text.indexOf('let vQueue=',start);
+assert(start>=0&&end>start);
+const rows=[{id:1,source:'tyson',tags:['PDI']},{id:2,source:'PDI',tags:['PDI']},{id:3,source:'gen'},{id:4,source:'JPN154'},{id:5,source:'gen',tags:'PDI'}];
+const ctx=vm.createContext({srcSel:new Set(['PDI']),allQ:rows});vm.runInContext(text.slice(start,end),ctx);
+assert.deepEqual(Array.from(vm.runInContext('scopedQ().map(q=>q.id)',ctx)),[1,2]);
+ctx.srcSel=new Set(['PDI','tyson']);assert.deepEqual(Array.from(vm.runInContext('scopedQ().map(q=>q.id)',ctx)),[1,2]);
+ctx.srcSel=new Set(['tyson']);assert.deepEqual(Array.from(vm.runInContext('scopedQ().map(q=>q.id)',ctx)),[1]);
+ctx.srcSel=new Set();assert.equal(vm.runInContext('scopedQ().length',ctx),5);
+const catalog=JSON.parse(fs.readFileSync('question-catalog.json'));const dev=catalog.developer.items;
+assert.equal(dev.filter(q=>q.source==='PDI').length,23);
+assert.equal(dev.filter(q=>q.source==='PDI'||q.tags?.includes('PDI')).length,132);
+assert(fs.readFileSync('certifications/developer/index.html','utf8').includes('chip-src-PDI'));
+assert(text.includes("PDI:'PDI学習ブック'"));
+console.log('PDI tags: overlap, union, legacy filters, invalid metadata, catalog and UI linkage passed');

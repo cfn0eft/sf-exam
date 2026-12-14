@@ -4,7 +4,13 @@
 
 ## ログ
 
+2026-12-14 | release準備（v216・統合後） | 先行してmainへ公開されたPDIのv215を取り込み、JPN74の74問・全274問をv216へ統合。PDI522問/タグ132問を保持。Sharingの本番配信は274問/3チャンクを照合して原子的切替し、再取得でも原本一致 | 最終原本validateエラー0/警告21、engine48/48・PDIタグ・cloud61/61・progression・npm test（配信＋模擬タイムアウト5/5）・build/18ページ・1440/390pxのJPN74保存/解答/模試検証が成功。最初の両repo pushは並行更新のためnon-fast-forwardで拒否され、強制pushせず統合。先行Developer以外の原本も最新mainとJSON一致。CI/Pagesと公開HTTP確認は未完了。
+
 2026-12-14 | release準備（v215） | Sharing and VisibilityへJPN74資料74問（ID201〜274）を追加し計274問。既存200問の内容と他15資格原本のバイトhashを保持。新タグの単独・複数出典選択、保存・復帰、PC/スマホ学習・60問模試・単答/複数答の採点表示を確認。 | 原本指定validateエラー0/警告21（既存20＋資料の三択74問の集計1）。engine47/47・cloud61/61・progression・npm test（配信＋タイムアウト5/5）・build/18ページ成功。1440px/390pxのloopback Edge確認成功。初回UI検証の再読込初期化誤りは検証側を修正して再実行成功。本番配信・GitHub CI/Pages・実HTTPは未確認。未公開PDI作業は元フォルダーに保持し公開対象から除外。詳細docs/JPN74.md。
+
+2026-12-14 | release準備 | 本人の「公開して」に基づき、PDI学習ブックのDeveloper522問・タグ132問をv215として公開。問題原本はPrivateを維持し、配信更新はDeveloperだけを対象とする | ローカル候補の既存検証を再照合し、公開前回帰確認・配信照合・CI/Pages/実HTTPの確認を実施中。未完了を成功扱いにしない。
+
+2026-12-14 | content（ローカル候補v215・未公開） | 本人許可でDeveloperへ「PDI学習ブック」タグを追加。資料197問→16保留・採点対象181問を重複整理し132問（既存109＋新規23）。全体499→522問。既存ID・採点・出典・履歴キーを保持 | 原本指定validateエラー0/既存警告20（本文差分0）、engine47/47・cloud61/61・問題配信/タイムアウト5/5・タグ/進行・build/18ページ成功。PC1440/スマホ390でタグ保存・再読込・和集合・追加23問の解答表示成功。配信fixture使用、実Firebase/Salesforce未実行。commit/push/公開未実施。詳細docs/PDI_WORKBOOK.md。次は公開指示がある場合の配信・公開工程。
 
 2026-12-14 19:02 JST | release完了 | 本人の公開指示で問題取得タイムアウト修正をv214としてmainへ反映。本体commit 8f5f78f93795f0e10bf17a7c7312fa7a42f155ee。通信1回30秒/全体120秒、終了後の後続取得抑止、更新案内とアセット版数統一を公開 | [CI 49260333506](https://github.com/cfn0eft/sf-exam/actions/runs/49260333506)・[Pages 49260515167](https://github.com/cfn0eft/sf-exam/actions/runs/49260515167)成功。engine46/46・cloud61/61・追加タイムアウト5/5・Firestore模擬権限162件成功、データエラー0/既存警告17。19:02 JSTに認証なしの実HTTPでHTML19＋JS3の22ファイルが検証済みビルドと一致し、Adminのv214参照も確認。生問題JSON・question-catalog・内部テストは404。Firebase設定/ルール・問題原本・履歴は未変更。本人の実Firestore問題取得は未確認。次は利用者が画面を再読み込みして問題取得を再試行する。
 
