@@ -4,6 +4,8 @@
 
 ## ログ
 
+2026-12-14 | release準備（v215） | Sharing and VisibilityへJPN74資料74問（ID201〜274）を追加し計274問。既存200問の内容と他15資格原本のバイトhashを保持。新タグの単独・複数出典選択、保存・復帰、PC/スマホ学習・60問模試・単答/複数答の採点表示を確認。 | 原本指定validateエラー0/警告21（既存20＋資料の三択74問の集計1）。engine47/47・cloud61/61・progression・npm test（配信＋タイムアウト5/5）・build/18ページ成功。1440px/390pxのloopback Edge確認成功。初回UI検証の再読込初期化誤りは検証側を修正して再実行成功。本番配信・GitHub CI/Pages・実HTTPは未確認。未公開PDI作業は元フォルダーに保持し公開対象から除外。詳細docs/JPN74.md。
+
 2026-12-14 19:02 JST | release完了 | 本人の公開指示で問題取得タイムアウト修正をv214としてmainへ反映。本体commit 8f5f78f93795f0e10bf17a7c7312fa7a42f155ee。通信1回30秒/全体120秒、終了後の後続取得抑止、更新案内とアセット版数統一を公開 | [CI 49260333506](https://github.com/cfn0eft/sf-exam/actions/runs/49260333506)・[Pages 49260515167](https://github.com/cfn0eft/sf-exam/actions/runs/49260515167)成功。engine46/46・cloud61/61・追加タイムアウト5/5・Firestore模擬権限162件成功、データエラー0/既存警告17。19:02 JSTに認証なしの実HTTPでHTML19＋JS3の22ファイルが検証済みビルドと一致し、Adminのv214参照も確認。生問題JSON・question-catalog・内部テストは404。Firebase設定/ルール・問題原本・履歴は未変更。本人の実Firestore問題取得は未確認。次は利用者が画面を再読み込みして問題取得を再試行する。
 
 2026-12-14 | release準備 | 本人の「反映して」に基づきタイムアウト修正をv214として公開準備。更新案内とREADMEを追記しbump-versionで全シェル/sw.jsを213→214へ統一 | npm test（既存配信＋追加5/5）、engine46/46、cloud61/61、progression、validate-data（エラー0/既存警告17）、build-site/test-built-site（18ページ）が全exit0。公開CI・Pages反映・実HTTP照合は未確認。Firebase設定/ルール・問題原本・学習履歴は未変更。

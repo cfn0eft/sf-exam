@@ -1,5 +1,6 @@
 window.SFQ_CHANGELOG = [
-  {id:'2026-12-14-question-loading', date:'2026-12-14', title:'問題読み込み中のタイムアウトを改善しました', items:[
+  {id:'2026-12-14-jpn74', date:'2026-12-14', title:'Sharing and VisibilityにJPN74を追加しました', items:[
+    '📕 Sharing and Visibilityに74問を追加し、計274問になりました。出題設定の「JPN74」で今回の74問だけを選んで学習・模試に使えます',
     '📖 アドミニストレーターなどで、問題の読み込みが進んでいる途中にタイムアウトすることがある問題を改善しました'
   ]},
   {id:'2026-12-06-other-certifications-review', date:'2026-12-06', title:'ほかの15資格の問題と教材を更新しました', items:[
