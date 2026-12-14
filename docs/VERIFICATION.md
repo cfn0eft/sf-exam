@@ -2,6 +2,8 @@
 
 ## 2026-12-14 v216公開・本番配信の最終照合
 
+完了記録commit0180e6dのCI49275060934と非公開完了記録CI49275082999は成功。一方、記録のみのPages再配置49275223617は、初回はアップロード済みartifactが取得APIから0件として返り失敗し、同じ実行の再試行では同名artifactが2件として返り失敗した。稼働中のv216は元のPages49274587366で公開済みで、その後の実HTTP23件一致/4件404も維持している。GitHubの配布artifact解決の失敗をアプリや問題配信の失敗と混同しない。同名artifactを保持する実行への追加再試行は行わず、この検証記録を含む新しい実行から再配置する。
+
 - Sharing and Visibility 200→274問、JPN74の74問と独立タグ選択を公開。3チャンクの本番データを全件照合後に原子的切替し、--verifyでも原本hash一致を再確認。既存200問・他資格原本・先行PDI522問/タグ132問を保持。認証設定/Firestoreルール/利用者/学習履歴への変更なし。
 - アプリcommit f487ca4ff6e9634f3271ebe1bfa399e20495aa64。[公開CI](https://github.com/cfn0eft/sf-exam/actions/runs/49274452071)、非公開原本CI49274471111、[Pages](https://github.com/cfn0eft/sf-exam/actions/runs/49274587366)が成功。CIのFirestore模擬権限検証も成功。
 - 2026/12/14 20:23 JSTに公開URLからHTML19＋主要JS4の23ファイルを匿名GETし、検証済みビルドのGit LF形式と全件バイト一致。JPN74のボタン、LP274問、PDIとJPN74双方のタグ登録、v216参照を確認。原本JSON・question-catalog・内部テスト・監査資料は4URLとも404。
