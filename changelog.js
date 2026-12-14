@@ -1,4 +1,7 @@
 window.SFQ_CHANGELOG = [
+  {id:'2026-12-14-question-loading', date:'2026-12-14', title:'問題読み込み中のタイムアウトを改善しました', items:[
+    '📖 アドミニストレーターなどで、問題の読み込みが進んでいる途中にタイムアウトすることがある問題を改善しました'
+  ]},
   {id:'2026-12-06-other-certifications-review', date:'2026-12-06', title:'ほかの15資格の問題と教材を更新しました', items:[
     '📖 Agentforce Specialist以外の2,465問を公式資料で確認し、正答・解説・適用条件・分野を見直しました',
     '🧭 管理者の合格68%、Salesの日本語版73%、Developerの分野比率などを現行試験ガイドに合わせました',

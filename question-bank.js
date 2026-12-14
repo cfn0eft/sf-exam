@@ -52,9 +52,21 @@
     if (!/^[a-z][a-z-]+$/.test(slug)) throw new Error('資格が不正です。');
     var token = generation;
     if (cache.has(slug)) return cache.get(slug);
+    var active = true;
+    function checkAccess() {
+      if (!active) throw new Error('問題の取得がタイムアウトしました。通信を確認して再試行してください。');
+      if (token !== generation) throw new Error('利用状態が変わりました。再度ログインしてください。');
+    }
+    async function read(ref) {
+      checkAccess();
+      // Each request has a deadline; a bank can take several successful requests.
+      var snapshot = await timeout(ref.get({ source: 'server' }), 30000);
+      checkAccess();
+      return snapshot;
+    }
     var task = timeout((async function () {
       var ref = db.collection('questionBanks').doc(slug);
-      var snapshot = await ref.get({ source: 'server' });
+      var snapshot = await read(ref);
       if (!snapshot.exists) throw new Error('問題データの準備中です。');
       var m = snapshot.data();
       if (m.schema !== 1 || !Array.isArray(m.chunks) || !m.chunks.length || m.chunks.length > 100 || !/^[a-zA-Z0-9_-]+$/.test(m.activeVersion)) throw new Error('問題データの構成が不正です。');
@@ -63,8 +75,7 @@
       // Sequential reads bound memory and avoid bursts of dependent rule reads.
       for (var part of m.chunks) {
         if (!/^part-\d+$/.test(part.id)) throw new Error('問題データの分割情報が不正です。');
-        var doc = await ref.collection('versions').doc(m.activeVersion).collection('chunks').doc(part.id).get({ source: 'server' });
-        if (token !== generation) throw new Error('利用状態が変わりました。再度ログインしてください。');
+        var doc = await read(ref.collection('versions').doc(m.activeVersion).collection('chunks').doc(part.id));
         var data = doc.exists ? doc.data() : {};
         if (typeof data.json !== 'string' || await digest(data.json) !== part.sha256) throw new Error('問題データの照合に失敗しました。');
         var rows = JSON.parse(data.json);
@@ -72,12 +83,14 @@
         bank.push.apply(bank, rows);
       }
       var bankHash = await digest(JSON.stringify(bank));
-      if (token !== generation || bank.length !== m.count || bankHash !== m.sha256) throw new Error('問題データの照合に失敗しました。');
+      checkAccess();
+      if (bank.length !== m.count || bankHash !== m.sha256) throw new Error('問題データの照合に失敗しました。');
       if (new Set(bank.map(function (q) { return q.id; })).size !== bank.length || bank.some(function (q) { return !q.question || !Array.isArray(q.choices) || !Array.isArray(q.answers); })) throw new Error('問題の形式が不正です。');
       return bank;
-    })(), 30000);
+    })(), 120000); // Also bound the total wait for a large or slow bank.
     cache.set(slug, task);
     try { return await task; } catch (e) { if (cache.get(slug) === task) cache.delete(slug); throw e; }
+    finally { active = false; }
   }
   function failInitialization(message) {
     if (initialized) return;

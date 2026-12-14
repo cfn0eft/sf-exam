@@ -34,4 +34,5 @@ function setup(initialize=true){
  t=setup();t.login();let release;const gate=new Promise(r=>release=r);t.wait(gate);const pending=t.bank.load('sf-admin');await tick();t.revoke();release();await assert.rejects(pending);
  t=setup();t.login();t.onHash(n=>{if(n===bundle.chunks.length+1)t.revoke();});await assert.rejects(t.bank.load('sf-admin'));
  console.log('Question delivery: split/reassembly, auth, cache isolation, denial, corruption and revocation passed');
+ await require('./test-question-bank-timeouts')();
 })().catch(e=>{console.error(e);process.exitCode=1;});
