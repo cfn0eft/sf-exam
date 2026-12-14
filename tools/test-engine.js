@@ -697,5 +697,28 @@ t('JPN154: 出典の単独・複数選択と保存、全件への復帰', () => 
   }
 });
 
+t('PDI: 既存出典を保持するタグの件数・和集合・保存・再選択', () => {
+  const backup=run('({allQ,QDATA,srcSel})');
+  const saved=run("localStorage.getItem('sfq_src')");
+  try {
+    sandbox.__pdiCatalog=JSON.parse(fs.readFileSync(path.join(__dirname,'../question-catalog.json'),'utf8')).developer.items;
+    run("allQ=__pdiCatalog.map(q=>({...q,question:'test',choices:['A','B','C','D'],answers:['A'],keywords:[],diff:2}));QDATA=allQ;srcSel=new Set();setSrcFilter('PDI');");
+    eq(run('scopedQ().length'),132);
+    eq(run("document.getElementById('src-PDI-count').textContent"),' 132');
+    eq(run("document.getElementById('chip-src-PDI').getAttribute('aria-pressed')"),'true');
+    eq(run("localStorage.getItem('sfq_src')"),'PDI');
+    ok(run("scopedQ().some(q=>q.source!=='PDI')"));
+    run("setSrcFilter('tyson')");
+    eq(run('new Set(scopedQ().map(q=>q.id)).size'),run('scopedQ().length'));
+    eq(run('scopedQ().length'),run("allQ.filter(q=>hasSource(q,'PDI')||hasSource(q,'tyson')).length"));
+    run("setSrcFilter('PDI')");
+    ok(run("scopedQ().every(q=>q.source==='tyson')"));
+    run("setSrcFilter('all')");eq(run('scopedQ().length'),522);
+  } finally {
+    sandbox.__pdiBackup=backup;sandbox.__pdiSaved=saved;
+    run("allQ=__pdiBackup.allQ;QDATA=__pdiBackup.QDATA;srcSel=__pdiBackup.srcSel;if(__pdiSaved==null)localStorage.removeItem('sfq_src');else localStorage.setItem('sfq_src',__pdiSaved);");
+  }
+});
+
 console.log('\n' + (fail ? '❌ 失敗 ' + fail + '件 / 成功 ' + pass + '件' : '✅ 全 ' + pass + '件成功'));
 process.exit(fail ? 1 : 0);

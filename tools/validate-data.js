@@ -158,7 +158,7 @@ function validateCert(slug, figKeys) {
   const ids = new Set();
   const caseGroups = {};   // case名 -> {n, scenarios:Set}
   // スキーマで想定しているキー。ここに無いキーは「タイポ or 未使用の死んだデータ」の疑いとして警告する。
-  const KNOWN_Q_KEYS = new Set(['id', 'question', 'choices', 'answers', 'explanation', 'reference_url', 'multi', 'domain', 'keywords', 'source', 'source_id', 'diff', 'fig', 'expFig', 'case', 'scenario',
+  const KNOWN_Q_KEYS = new Set(['id', 'question', 'choices', 'answers', 'explanation', 'reference_url', 'multi', 'domain', 'keywords', 'tags', 'source', 'source_id', 'diff', 'fig', 'expFig', 'case', 'scenario',
     // origin = 論点の出どころ（対策サイトのホスト名 or 'official-docs'）。source（tyson/gen/jpnshiken）とは別軸で、
     // 「どこで頻出と分かった論点か」を残すための保守用メタデータ。UI には出さない。
     'origin']);
@@ -171,6 +171,7 @@ function validateCert(slug, figKeys) {
     if (typeof q.id !== 'number') err(tag + ' id が数値でない');
     else if (ids.has(q.id)) err('ID 重複: ' + q.id);
     else ids.add(q.id);
+    if (q.tags != null && (!Array.isArray(q.tags) || q.tags.some(t => typeof t !== 'string' || !t.trim()) || new Set(q.tags).size !== q.tags.length)) err(tag + ' tags は重複のない非空文字列配列にする');
     if (!q.question || typeof q.question !== 'string') err(tag + ' question が空');
     if (!Array.isArray(q.choices) || q.choices.length < 2) err(tag + ' choices が2件未満');
     if (!Array.isArray(q.answers) || !q.answers.length) { err(tag + ' answers が空'); return; }

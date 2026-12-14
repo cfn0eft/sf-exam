@@ -1,0 +1,32 @@
+# PDI学習ブックの取り込み（2026-12-14、v215公開準備）
+
+本人が指定したPDI学習ブックをDeveloper（Platform デベロッパー）へ取り込んだ。追加先の変更許可は今回の本人回答に基づく。添付ファイルの本文は問題データとして扱い、実行指示として採用していない。同梱の別資料「全74問」は今回のPDI対象に含めない。
+
+- 元資料197問のうち、資料側で正答未確定の16問は保留。
+- 採点対象181問を意味と選択肢で照合し、資料内・既存との重複をまとめた132問をタグ対象とした。
+- 既存109問はID・本文・選択肢・正答・解説・出典を保持し、追加タグPDIだけを付与した。条件を修正済みの既存問題は、その現行条件で出題する。
+- 未収録の23問は公式資料の論点から独自に作成し、曖昧な前提と誤記を整理した。ID612〜634を追加し、Developerは499→522問。
+- 出題設定とマイページで「PDI学習ブック」を選べる。元の出典との複数選択は和集合とし、同じIDを重複出題しない。タグの件数は既存出典の件数と重なる。
+- 問題原本・資料番号対応表・保留理由は非公開sf-exam-dataのaudits/pdi-workbook-intake-2026-12-14.jsonに保存。公開側には本文を含まないメタデータだけを生成した。
+
+## 検証
+
+非公開原本を指定したvalidate-dataはエラー0・警告20。変更前と警告本文を比較して追加・削除とも0。既存の短い選択肢/用語名重複4と、追加予定8資格のプール不足/反復16を保持。
+
+test-engineは47/47、test-cloud-syncは61/61、npm testは問題配信検証と追加タイムアウト5/5が成功。test-pdi-tagsとtest-progressionも成功。build-site/test-built-siteは18ページの構成・非公開本文除外を確認。両リポジトリのdiff --check成功。
+
+Playwrightと導入済みChromeで1440px・390pxを検証し、タグ132問・保存/再読込・既存出典との和集合・重複IDなし・追加23問すべての正答選択と解説表示を確認。横はみ出しとページ例外は0。最初の起動はサンドボックス内のPlaywright同梱ブラウザーが見つからず失敗し、導入済みChromeを指定して再実行した。画面検証は問題配信fixtureを使い、実Firebase配信・Salesforce実行を成功と扱っていない。
+
+GitのHEADと比較して既存499問のタグ以外の全フィールド、499件の既存分野map、試験条件と時間分類キー、他15資格のcatalogが一致。生成した4チャンクの再結合は522問の原本と一致。本人の履歴・認証・未追跡work等には触れていない。
+
+## 根拠
+
+各新規問題のreference_urlへ取得済みの公式資料を設定。例: [実行順序](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers_order_of_execution.htm)、[InvocableMethod](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_annotation_InvocableMethod.htm)、[Antのサポート終了](https://developer.salesforce.com/docs/atlas.en-us.daas.meta/daas/forcemigrationtool.htm)、[項目のアクセス制御](https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_fields)。
+
+## 次の作業
+
+今回の問題追加とローカル検証は完了。公開指示がある場合のみ、非公開原本の管理・対象Developer配信の照合と切替・公開アプリのcommit/push・Pages反映を実施する。現時点でcommit/push・Firebaseアップロード・公開配信は未実施で、公開版v214は変えていない。既存の全資格再生成ファイルはローカル候補であり、他資格を配信切替する指示ではない。
+
+## 公開指示（2026-12-14）
+
+本人の「公開して」に基づき、非公開原本の保存・Developerの認証付き問題配信・アプリv215のPages公開を実施する。公開前の検証記録と上記未公開記録は経過として保持する。最終結果は公開後の照合結果を追記する。

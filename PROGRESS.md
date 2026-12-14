@@ -4,6 +4,10 @@
 
 ## ログ
 
+2026-12-14 | release準備 | 本人の「公開して」に基づき、PDI学習ブックのDeveloper522問・タグ132問をv215として公開。問題原本はPrivateを維持し、配信更新はDeveloperだけを対象とする | ローカル候補の既存検証を再照合し、公開前回帰確認・配信照合・CI/Pages/実HTTPの確認を実施中。未完了を成功扱いにしない。
+
+2026-12-14 | content（ローカル候補v215・未公開） | 本人許可でDeveloperへ「PDI学習ブック」タグを追加。資料197問→16保留・採点対象181問を重複整理し132問（既存109＋新規23）。全体499→522問。既存ID・採点・出典・履歴キーを保持 | 原本指定validateエラー0/既存警告20（本文差分0）、engine47/47・cloud61/61・問題配信/タイムアウト5/5・タグ/進行・build/18ページ成功。PC1440/スマホ390でタグ保存・再読込・和集合・追加23問の解答表示成功。配信fixture使用、実Firebase/Salesforce未実行。commit/push/公開未実施。詳細docs/PDI_WORKBOOK.md。次は公開指示がある場合の配信・公開工程。
+
 2026-12-14 19:02 JST | release完了 | 本人の公開指示で問題取得タイムアウト修正をv214としてmainへ反映。本体commit 8f5f78f93795f0e10bf17a7c7312fa7a42f155ee。通信1回30秒/全体120秒、終了後の後続取得抑止、更新案内とアセット版数統一を公開 | [CI 49260333506](https://github.com/cfn0eft/sf-exam/actions/runs/49260333506)・[Pages 49260515167](https://github.com/cfn0eft/sf-exam/actions/runs/49260515167)成功。engine46/46・cloud61/61・追加タイムアウト5/5・Firestore模擬権限162件成功、データエラー0/既存警告17。19:02 JSTに認証なしの実HTTPでHTML19＋JS3の22ファイルが検証済みビルドと一致し、Adminのv214参照も確認。生問題JSON・question-catalog・内部テストは404。Firebase設定/ルール・問題原本・履歴は未変更。本人の実Firestore問題取得は未確認。次は利用者が画面を再読み込みして問題取得を再試行する。
 
 2026-12-14 | release準備 | 本人の「反映して」に基づきタイムアウト修正をv214として公開準備。更新案内とREADMEを追記しbump-versionで全シェル/sw.jsを213→214へ統一 | npm test（既存配信＋追加5/5）、engine46/46、cloud61/61、progression、validate-data（エラー0/既存警告17）、build-site/test-built-site（18ページ）が全exit0。公開CI・Pages反映・実HTTP照合は未確認。Firebase設定/ルール・問題原本・学習履歴は未変更。
