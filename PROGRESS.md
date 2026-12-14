@@ -4,6 +4,8 @@
 
 ## ログ
 
+2026-12-14 20:23 JST | release完了 | 本人の公開指示に基づきSharing and VisibilityへJPN74の74問を追加しv216を公開。全274問/3チャンクを本番配信と原本で照合。先行PDIの522問/タグ132問を保持 | [CI49274452071](https://github.com/cfn0eft/sf-exam/actions/runs/49274452071)・非公開原本CI49274471111・[Pages49274587366](https://github.com/cfn0eft/sf-exam/actions/runs/49274587366)が成功。実HTTP23ファイルがLinuxと同じGit LF形式の検証済みビルドにバイト一致し、原本/カタログ/内部テスト/監査資料の4URLは404。公開コミットf487ca4ff6e9634f3271ebe1bfa399e20495aa64、非公開原本be3bdd246b443d28e58e659b0611fb377ca6f81d。本人の認証・学習履歴は未操作、実アカウントでの解答保存は未確認。次は画面再読み込み→出題設定のJPN74を選択。今回の公開作業の残りなし。
+
 2026-12-14 | release準備（v216・統合後） | 先行してmainへ公開されたPDIのv215を取り込み、JPN74の74問・全274問をv216へ統合。PDI522問/タグ132問を保持。Sharingの本番配信は274問/3チャンクを照合して原子的切替し、再取得でも原本一致 | 最終原本validateエラー0/警告21、engine48/48・PDIタグ・cloud61/61・progression・npm test（配信＋模擬タイムアウト5/5）・build/18ページ・1440/390pxのJPN74保存/解答/模試検証が成功。最初の両repo pushは並行更新のためnon-fast-forwardで拒否され、強制pushせず統合。先行Developer以外の原本も最新mainとJSON一致。CI/Pagesと公開HTTP確認は未完了。
 
 2026-12-14 | release準備（v215） | Sharing and VisibilityへJPN74資料74問（ID201〜274）を追加し計274問。既存200問の内容と他15資格原本のバイトhashを保持。新タグの単独・複数出典選択、保存・復帰、PC/スマホ学習・60問模試・単答/複数答の採点表示を確認。 | 原本指定validateエラー0/警告21（既存20＋資料の三択74問の集計1）。engine47/47・cloud61/61・progression・npm test（配信＋タイムアウト5/5）・build/18ページ成功。1440px/390pxのloopback Edge確認成功。初回UI検証の再読込初期化誤りは検証側を修正して再実行成功。本番配信・GitHub CI/Pages・実HTTPは未確認。未公開PDI作業は元フォルダーに保持し公開対象から除外。詳細docs/JPN74.md。

@@ -1,5 +1,13 @@
 # 検証記録
 
+## 2026-12-14 v216公開・本番配信の最終照合
+
+- Sharing and Visibility 200→274問、JPN74の74問と独立タグ選択を公開。3チャンクの本番データを全件照合後に原子的切替し、--verifyでも原本hash一致を再確認。既存200問・他資格原本・先行PDI522問/タグ132問を保持。認証設定/Firestoreルール/利用者/学習履歴への変更なし。
+- アプリcommit f487ca4ff6e9634f3271ebe1bfa399e20495aa64。[公開CI](https://github.com/cfn0eft/sf-exam/actions/runs/49274452071)、非公開原本CI49274471111、[Pages](https://github.com/cfn0eft/sf-exam/actions/runs/49274587366)が成功。CIのFirestore模擬権限検証も成功。
+- 2026/12/14 20:23 JSTに公開URLからHTML19＋主要JS4の23ファイルを匿名GETし、検証済みビルドのGit LF形式と全件バイト一致。JPN74のボタン、LP274問、PDIとJPN74双方のタグ登録、v216参照を確認。原本JSON・question-catalog・内部テスト・監査資料は4URLとも404。
+- 初回の実HTTP比較はWindows CRLFのローカル成果物と直接バイト比較したため22件不一致。受信HTTPは変換せず、Linux Pagesと同じGit LF形式の期待値へ合わせた再比較で全23件一致。初回結果も非公開audits/jpn74-public-http-worktree-crlf-2026-12-14.jsonに保持。最終結果はaudits/jpn74-public-http-2026-12-14.json。
+- 画面の学習・模試・解答保存確認は独立loopbackの認証/配信模擬によるもの。本番の問題配信照合とは区別し、本人アカウントでの解答保存・実Salesforce実行は未実施。以下の未公開記録は経過履歴。
+
 ## 2026-12-14 v216・先行PDI公開との統合後検証
 
 - 最初の公開側/非公開側pushはnon-fast-forwardで拒否。並行して公開されたPDIのmain（アプリ0b3562c・原本bf8ad58）を通常mergeし、PDIタグ/522問/132件と今回JPN74を保持。ソース配布物はv216へ統一した。
