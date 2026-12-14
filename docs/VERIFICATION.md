@@ -1,5 +1,33 @@
 # 検証記録
 
+## 2026-12-14 v216公開・本番配信の最終照合
+
+完了記録commit0180e6dのCI49275060934と非公開完了記録CI49275082999は成功。一方、記録のみのPages再配置49275223617は、初回はアップロード済みartifactが取得APIから0件として返り失敗し、同じ実行の再試行では同名artifactが2件として返り失敗した。稼働中のv216は元のPages49274587366で公開済みで、その後の実HTTP23件一致/4件404も維持している。GitHubの配布artifact解決の失敗をアプリや問題配信の失敗と混同しない。同名artifactを保持する実行への追加再試行は行わず、この検証記録を含む新しい実行から再配置する。
+
+- Sharing and Visibility 200→274問、JPN74の74問と独立タグ選択を公開。3チャンクの本番データを全件照合後に原子的切替し、--verifyでも原本hash一致を再確認。既存200問・他資格原本・先行PDI522問/タグ132問を保持。認証設定/Firestoreルール/利用者/学習履歴への変更なし。
+- アプリcommit f487ca4ff6e9634f3271ebe1bfa399e20495aa64。[公開CI](https://github.com/cfn0eft/sf-exam/actions/runs/49274452071)、非公開原本CI49274471111、[Pages](https://github.com/cfn0eft/sf-exam/actions/runs/49274587366)が成功。CIのFirestore模擬権限検証も成功。
+- 2026/12/14 20:23 JSTに公開URLからHTML19＋主要JS4の23ファイルを匿名GETし、検証済みビルドのGit LF形式と全件バイト一致。JPN74のボタン、LP274問、PDIとJPN74双方のタグ登録、v216参照を確認。原本JSON・question-catalog・内部テスト・監査資料は4URLとも404。
+- 初回の実HTTP比較はWindows CRLFのローカル成果物と直接バイト比較したため22件不一致。受信HTTPは変換せず、Linux Pagesと同じGit LF形式の期待値へ合わせた再比較で全23件一致。初回結果も非公開audits/jpn74-public-http-worktree-crlf-2026-12-14.jsonに保持。最終結果はaudits/jpn74-public-http-2026-12-14.json。
+- 画面の学習・模試・解答保存確認は独立loopbackの認証/配信模擬によるもの。本番の問題配信照合とは区別し、本人アカウントでの解答保存・実Salesforce実行は未実施。以下の未公開記録は経過履歴。
+
+## 2026-12-14 v216・先行PDI公開との統合後検証
+
+- 最初の公開側/非公開側pushはnon-fast-forwardで拒否。並行して公開されたPDIのmain（アプリ0b3562c・原本bf8ad58）を通常mergeし、PDIタグ/522問/132件と今回JPN74を保持。ソース配布物はv216へ統一した。
+- 統合後の原本指定validateはエラー0/警告21、engine48/48、PDIタグ、cloud61/61、progression、npm test（配信と模擬タイムアウト5/5）、build-site/test-built-site（18ページ）が成功。最終ビルドでEdge1440/390pxのJPN74選択・74件学習・60件模試・採点6問・再読込保持・全件復帰が成功、横はみ出し/例外0。
+- Sharingの既存200問は取り込み前とJSON一致。他15資格は統合した最新mainとJSON一致し、Developer522問を保持。Git blobのLFとWindows checkoutのCRLFによるバイト比較の初回不一致はJSON比較へ直して内容保持を確認。記録は非公開audits/jpn74-merged-integrity-2026-12-14.json。
+- 本番問題配信はSharingだけを274問/3チャンクへ全件照合後に切替済み。--verifyでも公開中の全チャンク/原本hash一致。復旧用manifestは非公開releases/history/2026-12-14T11-14-51-918Z.json。アカウント・学習履歴・Firestoreルールへの書き込みなし。
+- GitHub CI・Pages・公開HTTPの一致確認はこの記録時点で未完了。以下v215候補は先行PDI公開との統合前の経過記録。
+
+## 2026-12-14 JPN74追加・v215公開前検証
+
+- Sharing and VisibilityへJPN74資料74問（ID201〜274）を追加し計274問。既存200問の内容と他15資格原本のバイトhashを保持。新タグの単独・複数出典選択、保存・復帰、PC/スマホ学習・60問模試・単答/複数答の採点表示を確認。
+- 全74件の資料番号1〜74、三択222件、正解が選択肢に実在、multi（資料6/7）との一致、個別監査hashを全件確認。三択は資料形式を維持し、意味が類似する設問も資料番号と独立タグ選択のため保持。元資料と取り込み・補正・保持証跡は非公開原本audits/jpn74-{source,intake,integrity,ui}-2026-12-14.*。
+- 公式資料で主要論点と41件の誤り/必要条件を補正。API66以前と67以降、Portal/Partner Super User、監査最小権限、Partner Communityの共有セット対応、項目条件の共有、暗号化同期等。全74問の唯一解を一問ずつ完全監査したとの主張はしない。
+- 原本指定validate-data終了0、エラー0/警告21。編集前20に三択74問の集計1件が追加。初回の正解文長2警告は意味を維持した簡潔化で解消し再生成。既存20は他資格の三択3・用語title重複1・追加予定8資格の在庫不足/反復16。
+- engine47/47、cloud61/61、progression、npm test（取得検証＋模擬時計/通信のタイムアウト5/5）、build-site/test-built-site（18ページ）が終了0。
+- Edge1440px/390pxでJPN74の74件、60件模試の重複なし、学習74件、資料1/6/7/33/56/67の採点と解説、フィルター/6解答の再読込保持、他出典との和集合、全274件への復帰を確認。横はみ出し/ブラウザー例外0。初回は検証コードが再読込でもsfq_srcをallに初期化し失敗。初回のみ設定するよう検証コードを直して両幅で成功。アプリ修正は不要。
+- 画面確認はloopbackと認証/配信/利用順の模擬を使用。本人のアカウントでの動作や実Salesforce実行の確認ではない。公開と本番配信はこの記録時点では未実施。
+
 ## 2026-12-06 他15資格・v213の公開実確認
 
 2026-12-06 18:05 JST、他15資格2465問と関連教材の精査・v213公開を完了。選択15資格の問題は原本hashを照合して本番へ一括切替し、再取得でも全manifest/chunk一致。アプリの公開CI [47631123128](https://github.com/cfn0eft/sf-exam/actions/runs/47631123128)、非公開原本CI 47631161871、[Pages 47631207604](https://github.com/cfn0eft/sf-exam/actions/runs/47631207604)が成功。公開CIのFirestore模擬権限検査は162件成功。実HTTPでv213のHTML・JS・CSS・教材等116ファイルがローカルビルドと一致し、生問題・question-catalog・内部ツールは404を確認。コンテンツcommitはdb338ec4e980b5d89ed1eada9db9575fb5891ed9、原本commitはf2b6c277280660406c76d7e1c009cac905b98837。[アプリ](https://cfn0eft.github.io/sf-exam/)で反映済み。
@@ -114,3 +142,9 @@
 
 
 - 2026-12-06 Developer先頭400問照合後: 原本指定engine46/46・npm test exit0。全15資格ID順/既存出典保持、2366問hash/正答/選択肢/multi/分野/根拠整合と全map一致。16資格2830問再生成後dataエラー0/警告37、新規問題警告0。両repo diff --check成功。446の部分成功後の全体rollbackを0件へ採点訂正、458のコード不要要件を保存前Flowへ更新。RUS参照方向・例外テスト・TestSetup・RunSpecified・Heroku世代・LWC設定綴り・イベントとFlexQueue用途等も訂正。残りDev99・全15教材・最終UI/build・配信/CI/Pages未実施。公開v212維持。
+
+## 2026-12-14 PDI解説拡充の統合後検証（v217）
+
+統合後v217の最終検証：原本指定validateエラー0/警告21（既存20＋先行JPN74三択形式1、解説由来0）。engine48/48・cloud61/61・配信/模擬タイムアウト5/5・タグ・進行・ビルド18ページ成功。132問×1440/390pxの解答・長文表示を確認、横はみ出し/本文切詰め/例外0。Developer522問の解説以外と他390問、最新origin/mainの他15資格原本/catalog、JPN74の74問/計274問を保持。
+
+本番Developerは5チャンクを再取得し、132問の具体例・誤答比較を含め原本一致を確認済み。他15資格の本番manifestは不変。GitHub公開の別更新を通常マージで保持し、Pages反映はこの後に確認する。

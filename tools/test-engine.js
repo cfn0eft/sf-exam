@@ -720,5 +720,29 @@ t('PDI: 既存出典を保持するタグの件数・和集合・保存・再選
   }
 });
 
+t('JPN74: 出典の単独・複数選択と保存、全件への復帰', () => {
+  const backup=run('({allQ,QDATA,srcSel})');
+  const savedSource=run("localStorage.getItem('sfq_src')");
+  try {
+    sandbox.__sharingJpnCatalog=JSON.parse(fs.readFileSync(path.join(__dirname,'../question-catalog.json'),'utf8'))['sharing-visibility'].items;
+    run("allQ=__sharingJpnCatalog.map(q=>({...q,question:'test',choices:['A','B','C'],answers:['A'],keywords:[],diff:2}));QDATA=allQ;srcSel=new Set();");
+    eq(run("SRC_LABEL.JPN74"),'JPN74');
+    run("setSrcFilter('JPN74')");
+    eq(run('scopedQ().length'),74);
+    ok(run("scopedQ().every(q=>q.source==='JPN74')"));
+    eq(run("localStorage.getItem('sfq_src')"),'JPN74');
+    eq(run("document.getElementById('chip-src-JPN74').getAttribute('aria-pressed')"),'true');
+    eq(run("document.getElementById('src-JPN74-count').textContent"),' 74');
+    run("setSrcFilter('gen')");
+    eq(run('scopedQ().length'),run("allQ.filter(q=>q.source==='gen'||q.source==='JPN74').length"));
+    run("setSrcFilter('all')");
+    eq(run('scopedQ().length'),274);
+    eq(run("localStorage.getItem('sfq_src')"),'all');
+  } finally {
+    sandbox.__sharingJpnBackup=backup;sandbox.__sharingJpnSaved=savedSource;
+    run("allQ=__sharingJpnBackup.allQ;QDATA=__sharingJpnBackup.QDATA;srcSel=__sharingJpnBackup.srcSel;if(__sharingJpnSaved==null)localStorage.removeItem('sfq_src');else localStorage.setItem('sfq_src',__sharingJpnSaved);");
+  }
+});
+
 console.log('\n' + (fail ? '❌ 失敗 ' + fail + '件 / 成功 ' + pass + '件' : '✅ 全 ' + pass + '件成功'));
 process.exit(fail ? 1 : 0);
