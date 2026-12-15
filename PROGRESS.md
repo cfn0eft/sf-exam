@@ -1,10 +1,24 @@
 # PROGRESS — 自律改善ループ 実行ログ
 
-## 2026-12-15 AI解説用プロンプトのコピー（v218公開準備）
+## 2026-12-15 AI解説用プロンプトのコピー（v219公開準備）
 
 本人の「公開して」に基づき、学習と模試結果の解説へワンクリックのコピーを追加。資格・問題ID・シナリオ・問題文・選択肢・自分の回答・正解・既存解説・参考URLをまとめ、ChatGPT/Geminiに貼り付けられる。単答/複数答/未回答に対応。拒否時は手動コピー本文を全選択して表示。個人メモ・認証・履歴全体は含めず、AIへの自動送信なし。
 
-元sf-examの別作業（問題キャッシュ・依存・CI変更）を含めず、origin/mainから専用checkoutで公開対象だけを用意。教材/正答/ID/履歴キー/Firebase設定/ルールは変更しない。候補の事前検証はengine52/52・cloud61/61・原本指定データエラー0/既存警告21・18ページのビルドとPC1440px/390pxの実コピー/手動コピー/単答/多答/模試未回答が成功。公開用checkoutの最終検証：原本指定validate-dataはエラー0/既存警告21。engine52/52・cloud61/61・問題配信/模擬タイムアウト5/5・progression・PDIタグ・build-site/test-built-site18ページが全て終了0。Edge1440px/390pxで実Clipboard読み戻し・学習単答/多答・別問切替・模試未回答/多答・コピー拒否/手動本文全選択/再試行・コピー時store不変/メモ除外・横はみ出し/ページ例外なしを確認。UIは独立loopbackと架空問題配信で、本番本人認証やSalesforce実行の検証ではない。CI/Pages/実HTTP照合は未完了。
+最新origin/mainに先行公開された問題キャッシュ・依存・CI変更を通常マージで保持し、AI解説コピー機能を統合。教材/正答/ID/履歴キー/Firebase設定/ルールは変更しない。候補の事前検証はengine52/52・cloud61/61・原本指定データエラー0/既存警告21・18ページのビルドとPC1440px/390pxの実コピー/手動コピー/単答/多答/模試未回答が成功。公開用checkoutの最終検証：原本指定validate-dataはエラー0/既存警告21。engine52/52・cloud61/61・問題配信/模擬タイムアウト5/5・progression・PDIタグ・build-site/test-built-site18ページが全て終了0。Edge1440px/390pxで実Clipboard読み戻し・学習単答/多答・別問切替・模試未回答/多答・コピー拒否/手動本文全選択/再試行・コピー時store不変/メモ除外・横はみ出し/ページ例外なしを確認。UIは独立loopbackと架空問題配信で、本番本人認証やSalesforce実行の検証ではない。統合後も原本指定validateエラー0/既存警告21、engine52/52、cloud61/61、配信/タイムアウト5/5/キャッシュ21/21、進行/PDIタグ/18ページのビルド、1440/390pxのコピー確認が終了0。先行キャッシュ機能を保持。CI/Pages/実HTTP照合は未完了。
+
+
+## 2026-12-15 1資格分の問題キャッシュ（v218・公開前検証）
+
+本人の実装・公開指示により、最後に取得した資格1つ分だけをIndexedDBへ保存する。再表示でも毎回サーバーmanifestの権限・版・件数・SHA-256を確認し、保存本文の全体hash・形式も検証。別資格は取得成功後に置換し、通信失敗時は前の保存を保持する。ログアウト・アカウント切替・許可変更・権限拒否で削除し、複数タブの古い処理による上書き/復活をトランザクションの世代と要求番号で防ぐ。保存不可・容量不足・停止は通常の取得へ進む。オンライン接続は必須。公開JSON・Service Workerによる問題保存は追加しない。
+
+- 原本指定validate-data: エラー0/既存警告21。四択未満4資格の集計4、App Builderの用語title重複1、追加予定8資格の在庫不足/反復16。新規警告0。
+- engine48/48、cloud61/61、progression、問題配信、模擬タイムアウト5/5、キャッシュ21/21が成功。キャッシュ検証は架空問題・模擬Auth/Firestoreとfake-indexeddb。保存不能・容量不足・停止/遅延接続、改変、更新、同時要求、複数タブの競合、許可取り消しも確認。
+- Chromeの実IndexedDBと公開用ビルドを使い1440px/390pxで確認。初回はmanifest1＋本文2、ページ再読込はmanifest1＋本文0。学習表示・別資格置換・失敗時保持・更新時再取得・権限拒否時の非表示/削除・ログアウト削除を確認。横はみ出し/ページ例外0。認証と配信はloopback内の架空データであり、本番の本人アカウントでの速度測定ではない。
+- build-site/test-built-site成功（接続設定18ページ、原本除外）。既存の問題原本・catalog・quiz-engine・quiz.css・cloud-sync・Firestoreルール・履歴キーを変更していない。
+- 初回の既存配信テストは「再要求は通信0回」という旧仕様の期待で失敗。毎回manifestを1回確認する新仕様へ合わせて成功。初回ブラウザー検証は検証コードのセレクター誤りで待機終了し、実DOMのs-qtextへ修正して成功。
+- 共有checkoutで並行作業のAI解説コピー変更を検出し、専用worktreeのcodex/single-bank-cache-20261215へ公開差分を分離。AI機能は公開対象外。元checkoutの復元処理は未コミット作業上書きリスクとして自動承認レビューが拒否し、実行せず保持した。専用worktree以降は元checkoutを変更していない。
+
+公開CI・Pages・実HTTPの一致確認はこの記録時点で未完了。ローカル証跡はApex学習アプリ/source-review/bank-cache-20261215/。実装は[IndexedDBのトランザクション](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB)と[Firestoreの取得元指定](https://firebase.google.com/docs/firestore/query-data/get-data#source_options)を参照。
 
 
 > 1サイクルにつき1行追記する（書式: `YYYY-MM-DD HH:MM | <type> | やったこと | 検証結果`）。新しい記録を上に積む。
