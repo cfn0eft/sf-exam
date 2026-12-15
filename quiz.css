@@ -175,6 +175,11 @@ body{
 .exp-ok{border-color:var(--success)}
 .exp-ng{border-color:var(--danger)}
 .exp-head{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:8px}
+.ai-explanation{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);min-width:0}
+.ai-explanation .btn{max-width:100%;white-space:normal;text-align:left;line-height:1.5}
+.ai-explanation-help,.ai-explanation-status{font-size:12px;line-height:1.6;margin:6px 0 0;color:var(--text-sub)}
+.ai-explanation-status:empty{display:none}
+.ai-explanation-text{box-sizing:border-box;width:100%;min-height:200px;margin-top:8px;padding:10px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;font:inherit;resize:vertical}
 .reflink{
   display:inline-flex;align-items:center;gap:4px;color:var(--primary);
   text-decoration:none;font-size:12px;margin-top:8px;padding:4px 10px;

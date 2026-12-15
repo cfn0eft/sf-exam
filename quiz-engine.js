@@ -1474,6 +1474,57 @@ function onMemoInput(){
   clearTimeout(_memoT);
   _memoT=setTimeout(()=>{save();const ms=document.getElementById('memo-saved');if(ms){ms.classList.add('on');setTimeout(()=>ms.classList.remove('on'),1200);}},600);
 }
+function buildAiExplanationPrompt(q,selected){
+  const choices=q.choices||[];
+  const label=i=>(i+1)+'. '+choices[i];
+  const selectedSet=new Set(selected||[]);
+  const yours=choices.map((_,i)=>i).filter(i=>selectedSet.has(i)).map(label);
+  const correct=choices.map((ch,i)=>q.answers.includes(ch)?label(i):null).filter(Boolean);
+  return [
+    'あなたはSalesforce資格学習の講師です。以下の練習問題を、初学者にも分かる日本語で解説してください。',
+    '1. 問題で問われていることと前提条件を整理してください。',
+    '2. 正解の理由と、各不正解の選択肢が適さない理由を、それぞれ説明してください。',
+    '3. 私の回答と正解の違いがあれば、混同しやすい点を説明してください。',
+    '4. 専門用語をかみ砕き、具体例と覚えるポイントを添えてください。',
+    '5. 既存の正解・解説をうのみにせず、仕様やバージョンに依存する点は明示してください。確認できる場合は公式Salesforce資料のURLを示し、確認できないことは推測と区別してください。',
+    '', '【資格】', CFG.certName||CFG.slug||'Salesforce',
+    '【問題ID】', String(q.id),
+    ...(q.scenario?['【シナリオ】',q.scenario]:[]),
+    '【問題文】',q.question,
+    '【解答形式】',q.answers.length>1?q.answers.length+'つ選択':'1つ選択',
+    '【選択肢】',choices.map((_,i)=>label(i)).join('\n'),
+    '【私の回答】',yours.length?yours.join('\n'):'未回答',
+    '【アプリ上の正解】',correct.join('\n'),
+    '【既存の解説】',q.explanation||'解説なし',
+    ...(q.reference_url?['【参考URL】',q.reference_url]:[]),
+    ...(q.fig||q.expFig?['【補足】','画面の図はこのテキストに含まれていません。図の情報が必要な場合は、その旨を伝えてください。']:[])
+  ].join('\n');
+}
+function aiExplanationHTML(mode,index){
+  return '<div class="ai-explanation">'
+    +'<button type="button" class="btn bg btn-sm" onclick="event.stopPropagation();copyAiExplanation(\''+mode+'\','+index+',this)">📋 AI解説用プロンプトをコピー</button>'
+    +'<p class="ai-explanation-help">ChatGPTやGeminiに貼り付けて、詳しい解説を頼めます。</p>'
+    +'<p class="ai-explanation-status" role="status" aria-live="polite"></p>'
+    +'<textarea class="ai-explanation-text" aria-label="AI解説用プロンプト（手動コピー）" readonly hidden></textarea></div>';
+}
+async function copyAiExplanation(mode,index,button){
+  const q=mode==='study'?(sRevealed?sQueue[sCur]:null):eQ[index];
+  if(!q)return;
+  const text=buildAiExplanationPrompt(q,mode==='study'?sSel:(eAns[index]||[]));
+  const host=button.closest('.ai-explanation');
+  const status=host.querySelector('.ai-explanation-status');
+  const area=host.querySelector('textarea');
+  button.disabled=true;
+  try{
+    await navigator.clipboard.writeText(text);
+    area.hidden=true;area.value='';
+    status.textContent='コピーしました。ChatGPTやGeminiにそのまま貼り付けてください。';
+  }catch(e){
+    area.value=text;area.hidden=false;
+    status.textContent='自動コピーできませんでした。下の本文を選択してコピーしてください。';
+    area.focus();area.select();
+  }finally{button.disabled=false;}
+}
 function checkAnswer(){
   if(sRevealed)return;sRevealed=true;
   var _sh=document.getElementById('s-hint');if(_sh)_sh.style.display='none';
@@ -1495,6 +1546,7 @@ function checkAnswer(){
   exp.innerHTML=_eh+'<div style="white-space:pre-wrap">'+escH(q.explanation||'解説なし')+'</div>';
   if(q.expFig)exp.innerHTML+=figHTML(q.expFig);
   if(q.reference_url){exp.innerHTML+='<br><a class="reflink" href="'+q.reference_url+'" target="_blank">🔗 Salesforce ヘルプを見る</a>';}
+  exp.innerHTML+=aiExplanationHTML('study',0);
   if(!isOk){
     const wrDiv=document.createElement('div');wrDiv.className='wr-pick';
     wrDiv.innerHTML='<div class="wr-q">なぜ間違えた？（任意・分析に使います）</div>';
@@ -2198,6 +2250,7 @@ function examReviewHTML(q,i,isOk){
   h+='<div class="erev-exp '+(isOk?'exp-ok':'exp-ng')+'"><div class="exp-head"><span>'+(isOk?'✅':'❌')+'</span><span>'+(isOk?'正解':'不正解')+'</span></div><div style="white-space:pre-wrap">'+escH(q.explanation||'解説なし')+'</div>';
   if(q.expFig||q.fig)h+=figHTML(q.expFig||q.fig);
   if(q.reference_url)h+='<br><a class="reflink" href="'+q.reference_url+'" target="_blank">🔗 Salesforce ヘルプを見る</a>';
+  h+=aiExplanationHTML('exam',i);
   h+='<div style="margin-top:10px"><button class="btn bg btn-sm" style="width:auto" onclick="event.stopPropagation();jumpQ('+q.id+')">この問題を学習 →</button></div>';
   h+='</div>';
   return h;

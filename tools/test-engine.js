@@ -744,5 +744,28 @@ t('JPN74: 出典の単独・複数選択と保存、全件への復帰', () => {
   }
 });
 
+t('AI解説: 問題・全選択肢・回答・正解・シナリオ・参考を含め、コードを保持する', () => {
+  const prompt=run(`buildAiExplanationPrompt({id:901,question:'if (a < 2) { return "A"; }',scenario:'架空のシナリオ',choices:['誤答','正答','別の誤答'],answers:['正答'],explanation:'理由を説明',reference_url:'https://trailhead.salesforce.com/',fig:'sample'},[0])`);
+  for(const text of ['テスト資格','901','架空のシナリオ','if (a < 2) { return "A"; }','1. 誤答','2. 正答','3. 別の誤答','【私の回答】\n1. 誤答','【アプリ上の正解】\n2. 正答','理由を説明','https://trailhead.salesforce.com/','図はこのテキストに含まれていません'])ok(prompt.includes(text),text);
+});
+t('AI解説: 複数回答は元の選択肢に対応し、未回答や解説なしも明記する', () => {
+  const question=`{id:902,question:'架空',choices:['甲','乙','丙'],answers:['甲','丙']}`;
+  const prompt=run(`buildAiExplanationPrompt(${question},[2,0])`);
+  ok(prompt.includes('2つ選択'));ok(prompt.includes('【私の回答】\n1. 甲\n3. 丙'));
+  ok(prompt.includes('【アプリ上の正解】\n1. 甲\n3. 丙'));
+  ok(run(`buildAiExplanationPrompt(${question},[])`).includes('【私の回答】\n未回答'));
+  ok(prompt.includes('解説なし'));
+});
+t('AI解説: 個人メモ・ログイン情報・他問の履歴をコピー対象にしない', () => {
+  const before=run('JSON.stringify(store)');
+  const prompt=run(`buildAiExplanationPrompt({id:903,question:'架空',choices:['甲'],answers:['甲'],notes:'PRIVATE-NOTE',email:'PRIVATE-LOGIN',history:'PRIVATE-HISTORY'},[0])`);
+  ok(!prompt.includes('PRIVATE-'));eq(run('JSON.stringify(store)'),before);
+});
+t('AI解説: 学習と模試のボタンに手動コピー欄を用意する', () => {
+  ok(run(`aiExplanationHTML('study',0)`).includes('copyAiExplanation(\'study\',0,this)'));
+  ok(run(`aiExplanationHTML('exam',2)`).includes('copyAiExplanation(\'exam\',2,this)'));
+  ok(run(`aiExplanationHTML('study',0)`).includes('readonly hidden'));
+});
+
 console.log('\n' + (fail ? '❌ 失敗 ' + fail + '件 / 成功 ' + pass + '件' : '✅ 全 ' + pass + '件成功'));
 process.exit(fail ? 1 : 0);
