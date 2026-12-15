@@ -27,7 +27,7 @@ function setup(initialize=true){
  await assert.rejects(startup,{code:'bank-init-failed',message:'Configuration unavailable'});
  await assert.rejects(broken.bank.load('sf-admin'),{code:'bank-init-failed'});assert.equal(broken.reads(),0);
  let t=setup(),authorized=0;await assert.rejects(t.bank.load('sf-admin',()=>authorized++),{code:'bank-auth-pending'});assert.equal(t.reads(),0);assert.equal(authorized,0);
- t.login();assert.equal((await t.bank.load('sf-admin',()=>authorized++)).length,rows.length);assert.equal(authorized,1);let read=t.reads();await t.bank.load('sf-admin');assert.equal(t.reads(),read);
+ t.login();assert.equal((await t.bank.load('sf-admin',()=>authorized++)).length,rows.length);assert.equal(authorized,1);let read=t.reads();await t.bank.load('sf-admin');assert.equal(t.reads(),read+1); // Even a memory hit rechecks the server manifest.
  t.logout();await assert.rejects(t.bank.load('sf-admin'));t.login('other');await t.bank.load('sf-admin');assert.ok(t.reads()>read);
  t=setup();t.login();t.fail();authorized=0;await assert.rejects(t.bank.load('sf-admin',()=>authorized++),{code:'permission-denied'});assert.equal(authorized,0);
  t=setup();t.login();t.corrupt();await assert.rejects(t.bank.load('sf-admin'));
@@ -35,4 +35,5 @@ function setup(initialize=true){
  t=setup();t.login();t.onHash(n=>{if(n===bundle.chunks.length+1)t.revoke();});await assert.rejects(t.bank.load('sf-admin'));
  console.log('Question delivery: split/reassembly, auth, cache isolation, denial, corruption and revocation passed');
  await require('./test-question-bank-timeouts')();
+ await require('./test-question-bank-cache')();
 })().catch(e=>{console.error(e);process.exitCode=1;});

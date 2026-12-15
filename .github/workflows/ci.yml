@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: npm ci --ignore-scripts
       - name: データ整合性チェック
         run: node tools/validate-data.js
       - name: エンジン スモークテスト
@@ -32,6 +33,5 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: npm ci --ignore-scripts
       - name: Firestoreの権限ルールを検証
         run: npx firebase emulators:exec --only firestore --project demo-sfq-bank "node tools/test-bank-rules.js"
