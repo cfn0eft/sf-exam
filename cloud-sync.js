@@ -1080,6 +1080,7 @@
     out.push('sfq_elective', 'sfq_feedback_pending', 'sfq_fbreply_seen');
     if (uid) {
       out.push('sfq_access_' + uid, 'sfq_force_logout_seen_' + uid, 'sfq_device_id_' + uid);
+      if (window.SFQ_FLIGHT && typeof window.SFQ_FLIGHT.localKeys === 'function') out = out.concat(window.SFQ_FLIGHT.localKeys(uid));
     }
     return out;
   }

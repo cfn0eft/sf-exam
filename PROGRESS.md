@@ -188,3 +188,18 @@ changelog.jsの内容と先頭お知らせIDは前版と同一で、新規お知
 初回同期ではFirestoreの予約名__...__によるinvalid-argumentが出たため、レシート領域を_sfqFlightSyncへ修正し実エミュレーターで再確認した。WebKitのPlaywright offlineフラグはService Workerまで拒否する既知問題のため、配信元を実際に通信拒否する方式で検証。WebKitのエミュレーター接続切断警告は別集計し、未知のアプリ例外0・レイアウトはみ出し0。実iPhone端末や本番ユーザーの認証・学習保存は未操作。
 
 [オフライン動作の公式資料](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation)、[iPhoneのホーム画面追加](https://support.apple.com/ja-jp/guide/iphone/iphea86e5236/ios)、[Playwright検証上の既知問題](https://github.com/microsoft/playwright/issues/42775)。証跡はApex学習アプリ/source-review/flight-app-20261219/。changelogとお知らせIDは変更せず告知しない。公開CI・Pages・実HTTPの最終照合はこれから行う。
+
+
+## 2026-12-19 機内学習v221公開完了（告知なし）
+
+公開コードf36cde65ee03fa29ab1b3c7a0afd080cc61b67a8の[CI50338446312](https://github.com/cfn0eft/sf-exam/actions/runs/50338446312)と[Pages50338651836](https://github.com/cfn0eft/sf-exam/actions/runs/50338651836)は成功。実HTTP37/37ファイルがGitのLFで構成したビルドとバイト一致し、原本・catalog・内部ツール/文書・PDFの5URLは404。changelogとお知らせIDは前版と同一で、新規告知・broadcast・個別通知は出していない。
+
+公開サイトの未ログイン状態で新しい入口とログイン必須を確認した後、公開されている静的アセット19個だけを専用の新規ブラウザーで保存して実Service Workerを登録し、通信を切っても公開の機内画面を開けることを確認した。保存済みの権限付き問題を持たないため問題は0件のままで、Firebase SDKなし・公開アセットからの個人情報や問題漏出なし。公開先の実レスポンスヘッダーを含む動作確認であり、本人の認証や学習履歴は操作していない。
+
+実Auth/FirestoreエミュレーターではWebKitのiPhone表示・Chromium390px/1440pxの3条件で各79問採点・60問模試・通信遮断・再読込・別端末の7件と合算146件・再送重複なし・ログアウト時削除に成功。追加9条件で実ブラウザー再起動、期限切れ、破損、未承認拒否、保存削除時の未同期保持、専門許可解除後の通常ログイン、一時同期失敗後の回復を確認。WebKitのPlaywright固有のoffline設定問題は実際の接続拒否で確認し、エミュレーターの接続切断警告は別集計した。実iPhone端末のホーム画面インストールと本人の本番ログイン・学習保存は未操作。
+
+最終の小修正で、明示的な退会時は本人に紐付く機内ジャーナルも既存の端末データ削除対象へ含めるようにした。ログアウトや機内用保存データの削除では未同期の学習履歴を保持する。対応する回帰テストを追加し、cloud62/62・機内20/20、データエラー0/既存警告22が成功。engine53/53・配信/模擬タイムアウト5/5・キャッシュ21/21・権限164件・公開ビルド設定18ページ＋機内1ページの検証も成功。
+
+問題原本・タグ79問/全269問・他15資格・Firestoreルール/接続設定は変更していない。Sales Cloudの本番配信も再取得で一致を確認済み。通常画面でオンラインの利用確認をして「JPN79を機内用に保存」→「機内学習を開く」を押し、その後に機内モードで開き直せることを本人のiPhoneで確認して利用する。保存から72時間利用でき、ホーム画面追加後は追加したアイコンからログイン・保存する。通信が戻ったら機内画面のオンライン復帰ボタンで履歴を同期する。
+
+証跡: Apex学習アプリ/source-review/flight-app-20261219/。公開・テスト用コードは専用チェックアウトC:/Users/PC_User/.codex/worktrees/offline-flight-20261219/sf-examで管理し、元の作業中ファイルを復元/上書きしていない。今回の完了記録と退会時の削除対象の小修正を含む最終CI/Pagesは追って照合する。

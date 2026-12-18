@@ -608,5 +608,10 @@ t('分野別時間集計: 未改訂資格のキーと欠損データに対応す
   eq(Object.keys(T.aggregateDomainTime([],{defs:[]}).current).length,0);
 });
 
+t('退会時の端末データ削除対象: 本人の未同期機内ジャーナルを含める', () => {
+  const previous=sandbox.window.SFQ_FLIGHT;
+  try { sandbox.window.SFQ_FLIGHT={localKeys:uid=>uid==='self'?['sfq-flight-session:self']:[]};ok(T.accountLocalKeys('self').includes('sfq-flight-session:self'));ok(!T.accountLocalKeys('other').includes('sfq-flight-session:self')); }
+  finally { sandbox.window.SFQ_FLIGHT=previous; }
+});
 console.log('\n' + (fail ? ('❌ ' + fail + ' 件失敗 / ') : '✅ ') + '全 ' + (pass + fail) + '件' + (fail ? '' : '成功'));
 process.exit(fail ? 1 : 0);

@@ -158,7 +158,7 @@
       saved().then(function (s) { var ready = C.validLease(s.pack, uid(), Date.now()); showReady(ready); status(ready ? s.pack.count + '問を保存済み · ' + new Date(s.pack.expiresAt).toLocaleString('ja-JP') + 'まで' : '機内用データはまだ保存されていません。'); }).catch(function (e) { status(e.message, true); });
     }
   }
-  window.SFQ_FLIGHT = { prepare: prepare, revoke: revoke, accountChanged: accountChanged, sync: sync, recordProgress: recordProgress };
+  window.SFQ_FLIGHT = { prepare: prepare, revoke: revoke, accountChanged: accountChanged, sync: sync, recordProgress: recordProgress, localKeys: function (account) { return sessions(account).map(function (item) { return item.key; }); } };
   if (offline) {
     if (window.CERT_CONFIG) window.CERT_CONFIG.shortName += ' · 機内';
     window.SFQ_BANK = { load: loadOffline, generation: function () { return generation; } };
