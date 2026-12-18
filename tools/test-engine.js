@@ -767,5 +767,23 @@ t('AI解説: 学習と模試のボタンに手動コピー欄を用意する', (
   ok(run(`aiExplanationHTML('study',0)`).includes('readonly hidden'));
 });
 
+
+t('JPN79: タグ79問の選択・和集合・60問模試・再読込用の保存を確認する', () => {
+ const backup=run('({allQ,QDATA,srcSel})'),saved=storage.get('sfq_src');
+ try {
+  const catalog=JSON.parse(fs.readFileSync(path.join(__dirname,'../question-catalog.json'),'utf8'))['sales-cloud'];
+  eq(catalog.count,269);eq(catalog.items.filter(q=>q.tags&&q.tags.includes('JPN79')).length,79);
+  sandbox.__salesJpn=catalog.items.map(q=>({...q,question:'公開CI用の架空問題',choices:['正答','誤答1','誤答2'],answers:['正答'],multi:false,diff:2}));
+  run("allQ=__salesJpn;QDATA=__salesJpn;srcSel=new Set();setSrcFilter('JPN79')");
+  eq(run('scopedQ().length'),79);ok(run("scopedQ().every(q=>q.tags.includes('JPN79'))"));
+  eq(run("document.getElementById('src-JPN79-count').textContent"),' 79');
+  eq(run("localStorage.getItem('sfq_src')"),'JPN79');
+  eq(run('pickWeightedExam(60).length'),60);eq(run('new Set(pickWeightedExam(60).map(q=>q.id)).size'),60);
+  ok(run("pickWeightedExam(60).every(q=>q.tags.includes('JPN79'))"));
+  run("setSrcFilter('jpnshiken')");eq(run('scopedQ().length'),260);
+  run("setSrcFilter('all')");eq(run('scopedQ().length'),269);
+ } finally {sandbox.__salesBackup=backup;sandbox.__salesSaved=saved;run("allQ=__salesBackup.allQ;QDATA=__salesBackup.QDATA;srcSel=__salesBackup.srcSel;if(__salesSaved==null)localStorage.removeItem('sfq_src');else localStorage.setItem('sfq_src',__salesSaved)");}
+});
+
 console.log('\n' + (fail ? '❌ 失敗 ' + fail + '件 / 成功 ' + pass + '件' : '✅ 全 ' + pass + '件成功'));
 process.exit(fail ? 1 : 0);

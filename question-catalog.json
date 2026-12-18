@@ -9483,8 +9483,8 @@
     ]
   },
   "sales-cloud": {
-    "count": 213,
-    "sha256": "14a118b8b25df596ab2e01c3d4a9859023ced075bd1f6706c618c7fda9b67167",
+    "count": 269,
+    "sha256": "58e98cc535657436d63831c7b8a356cce9184b04333386d7790b72e8c2a5e0f4",
     "items": [
       {
         "id": 1,
@@ -9494,7 +9494,10 @@
       {
         "id": 2,
         "domain": "data",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 3,
@@ -9524,12 +9527,18 @@
       {
         "id": 8,
         "domain": "app",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 9,
         "domain": "app",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 10,
@@ -9539,12 +9548,18 @@
       {
         "id": 11,
         "domain": "strat",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 12,
         "domain": "app",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 13,
@@ -9579,7 +9594,10 @@
       {
         "id": 19,
         "domain": "app",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 20,
@@ -9609,7 +9627,10 @@
       {
         "id": 25,
         "domain": "app",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 26,
@@ -9619,7 +9640,10 @@
       {
         "id": 27,
         "domain": "strat",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 28,
@@ -9634,7 +9658,10 @@
       {
         "id": 30,
         "domain": "strat",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 31,
@@ -9674,12 +9701,18 @@
       {
         "id": 38,
         "domain": "app",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 39,
         "domain": "app",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 40,
@@ -9689,7 +9722,10 @@
       {
         "id": 41,
         "domain": "data",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 42,
@@ -9734,7 +9770,10 @@
       {
         "id": 50,
         "domain": "app",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 51,
@@ -9754,7 +9793,10 @@
       {
         "id": 54,
         "domain": "strat",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 55,
@@ -9769,7 +9811,10 @@
       {
         "id": 57,
         "domain": "strat",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 58,
@@ -9789,7 +9834,10 @@
       {
         "id": 61,
         "domain": "app",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 62,
@@ -9804,7 +9852,10 @@
       {
         "id": 64,
         "domain": "data",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 65,
@@ -9814,7 +9865,10 @@
       {
         "id": 66,
         "domain": "app",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 67,
@@ -9824,7 +9878,10 @@
       {
         "id": 68,
         "domain": "strat",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 69,
@@ -9859,7 +9916,10 @@
       {
         "id": 75,
         "domain": "data",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 76,
@@ -9884,7 +9944,10 @@
       {
         "id": 80,
         "domain": "life",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 81,
@@ -10299,7 +10362,10 @@
       {
         "id": 163,
         "domain": "app",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 164,
@@ -10469,7 +10535,10 @@
       {
         "id": 197,
         "domain": "app",
-        "source": "jpnshiken"
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       },
       {
         "id": 198,
@@ -10550,6 +10619,454 @@
         "id": 213,
         "domain": "ai",
         "source": "gen"
+      },
+      {
+        "id": 214,
+        "domain": "life",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 215,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 217,
+        "domain": "life",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 218,
+        "domain": "strat",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 220,
+        "domain": "ai",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 221,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 223,
+        "domain": "life",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 224,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 225,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 226,
+        "domain": "strat",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 227,
+        "domain": "data",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 229,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 230,
+        "domain": "strat",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 231,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 232,
+        "domain": "strat",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 233,
+        "domain": "data",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 238,
+        "domain": "strat",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 240,
+        "domain": "strat",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 241,
+        "domain": "life",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 242,
+        "domain": "strat",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 245,
+        "domain": "life",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 246,
+        "domain": "strat",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 247,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 248,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 249,
+        "domain": "life",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 250,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 251,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 252,
+        "domain": "life",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 253,
+        "domain": "life",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 254,
+        "domain": "data",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 255,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 258,
+        "domain": "life",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 259,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 260,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 261,
+        "domain": "data",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 262,
+        "domain": "strat",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 263,
+        "domain": "strat",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 264,
+        "domain": "strat",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 265,
+        "domain": "ai",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 266,
+        "domain": "strat",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 267,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 268,
+        "domain": "data",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 274,
+        "domain": "strat",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 276,
+        "domain": "data",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 278,
+        "domain": "strat",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 279,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 280,
+        "domain": "life",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 284,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 286,
+        "domain": "data",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 287,
+        "domain": "life",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 291,
+        "domain": "data",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 292,
+        "domain": "strat",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 216,
+        "domain": "life",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 256,
+        "domain": "data",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 271,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
+      },
+      {
+        "id": 285,
+        "domain": "app",
+        "source": "jpnshiken",
+        "tags": [
+          "JPN79"
+        ]
       }
     ]
   },

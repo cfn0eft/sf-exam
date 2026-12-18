@@ -5,7 +5,7 @@
  * cache-first worker, so this final worker exists only to remove those caches
  * and unregister itself. It does not intercept fetch requests.
  */
-const RELEASE = 'sf-exam-v219';
+const RELEASE = 'sf-exam-v220';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
