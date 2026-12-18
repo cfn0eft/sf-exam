@@ -60,14 +60,22 @@
     }
     return found.sort(function (a, b) { return a.value.createdAt - b.value.createdAt; });
   }
+  function adminReady() { return window.SFQ_PROGRESS_READY === true && window.SFQ_IS_ADMIN === true; }
+  async function verifyAdmin(db) {
+    // The existing version-document rule permits only server-authorized admins,
+    // even when this deliberately unused document does not exist. No user data
+    // or question body is read and no production write is needed.
+    await db.collection('questionBanks').doc('sales-cloud').collection('versions').doc('flight-access').get({ source: 'server' });
+  }
   async function sync(db, account, admin) {
+    if (admin !== true) throw new Error('機内学習はadmin専用です。');
     var pending = sessions(account), latest = null;
+    if (pending.length) await verifyAdmin(db);
     for (var item of pending) {
       var snapshot = item.value;
       if (C.same(snapshot.base, snapshot.current)) { localStorage.removeItem(item.key); continue; }
       latest = await db.runTransaction(async function (tx) {
         var ref = db.collection('progress').doc(account), doc = await tx.get(ref), data = doc.exists ? doc.data() : {};
-        if (!admin && (data.access !== 'approved' || data.specialistAccess !== true)) throw new Error('利用権限を確認してから機内の履歴を同期してください。');
         var stores = data.stores || {}, receipts = C.copy((stores._sfqFlightSync || {}).receipts);
         if (receipts[snapshot.receipt]) return data;
         var merged = C.merge(stores[snapshot.slug], snapshot.base, snapshot.current);
@@ -102,13 +110,18 @@
     if (busy) return; busy = true; var cacheName;
     var button = document.getElementById('flight-save'); if (button) button.disabled = true;
     try {
+      if (!adminReady()) throw new Error('機内学習はadmin専用です。adminでログインしてください。');
       if (navigator.onLine === false) throw new Error('通信できる場所でログインしてから保存してください。');
       if (!window.SFQ_BANK || !window.SFQ_BANK.identity) throw new Error('アプリを再読み込みしてから保存してください。');
       if (!window.SFQ_PROG || window.SFQ_PROG.stateOf('sales-cloud') !== 'open') throw new Error('この資格を利用できるアカウントでログインしてください。');
+      var user = window.firebase && firebase.auth().currentUser;
+      if (!user) throw new Error('adminでログインしてから保存してください。');
+      await verifyAdmin(firebase.firestore());
+      if (!adminReady() || !firebase.auth().currentUser || firebase.auth().currentUser.uid !== user.uid) throw new Error('ログイン状態が変わりました。保存し直してください。');
       localStorage.setItem('sfq-flight-probe', '1'); localStorage.removeItem('sfq-flight-probe');
       status('利用権限とJPN79の問題を確認しています…');
       var rows = await window.SFQ_BANK.load('sales-cloud'), identity = window.SFQ_BANK.identity(), token = window.SFQ_BANK.generation();
-      if (!identity) throw new Error('ログイン状態を確認してください。');
+      if (!identity || identity.uid !== user.uid || !adminReady()) throw new Error('ログイン状態を確認してください。');
       rows = rows.filter(function (q) { return q.tags && q.tags.indexOf('JPN79') >= 0; });
       if (!rows.length) throw new Error('JPN79の問題を取得できませんでした。');
       var previous = await saved();
@@ -123,10 +136,10 @@
         await cache.put(url.href, response);
       }
       await workerReady(registration.active, cacheName);
-      if (window.SFQ_BANK.generation() !== token || !window.SFQ_BANK.identity() || window.SFQ_BANK.identity().key !== identity.key) throw new Error('保存中に利用状態が変わりました。ログインしてやり直してください。');
-      var created = Date.now(), next = { schema: 1, uid: identity.uid, slug: 'sales-cloud', createdAt: created, expiresAt: created + C.hours * 3600000, count: rows.length, rows: rows, sha256: await hash(JSON.stringify(rows)), cacheName: cacheName, config: C.copy(window.CERT_CONFIG) };
-      await database(function (store, epoch, result) { if (epoch !== previous.epoch || window.SFQ_BANK.generation() !== token) throw new Error('利用状態が変わりました。もう一度保存してください。'); store.put(next, 'pack'); result(true); });
-      if (window.SFQ_BANK.generation() !== token || !window.SFQ_BANK.identity() || window.SFQ_BANK.identity().uid !== identity.uid) { await revoke(); throw new Error('利用状態が変わりました。ログインして保存し直してください。'); }
+      if (!adminReady() || window.SFQ_BANK.generation() !== token || !window.SFQ_BANK.identity() || window.SFQ_BANK.identity().key !== identity.key) throw new Error('保存中に利用状態が変わりました。ログインしてやり直してください。');
+      var created = Date.now(), next = { schema: 2, adminUid: identity.uid, uid: identity.uid, slug: 'sales-cloud', createdAt: created, expiresAt: created + C.hours * 3600000, count: rows.length, rows: rows, sha256: await hash(JSON.stringify(rows)), cacheName: cacheName, config: C.copy(window.CERT_CONFIG) };
+      await database(function (store, epoch, result) { if (!adminReady() || epoch !== previous.epoch || window.SFQ_BANK.generation() !== token) throw new Error('利用状態が変わりました。もう一度保存してください。'); store.put(next, 'pack'); result(true); });
+      if (!adminReady() || window.SFQ_BANK.generation() !== token || !window.SFQ_BANK.identity() || window.SFQ_BANK.identity().uid !== identity.uid) { await revoke(); throw new Error('利用状態が変わりました。ログインして保存し直してください。'); }
       localStorage.setItem(UID, identity.uid); cacheName = null;
       var names = await caches.keys(); await Promise.all(names.filter(function (name) { return name.indexOf(PREFIX) === 0 && name !== next.cacheName; }).map(function (name) { return caches.delete(name); }));
       if (navigator.storage && navigator.storage.persist) try { await navigator.storage.persist(); } catch (e) {}
@@ -136,7 +149,8 @@
   }
   async function loadOffline(slug, authorized) {
     var s = await saved(); pack = s.pack;
-    if (!C.validLease(pack, uid(), Date.now()) || slug !== pack.slug || await hash(JSON.stringify(pack.rows)) !== pack.sha256) throw new Error('利用できる機内用データがありません。通信できる場所でJPN79を保存してください。');
+    if (!C.validLease(pack, uid(), Date.now()) || slug !== pack.slug || await hash(JSON.stringify(pack.rows)) !== pack.sha256) throw new Error('機内学習はadmin専用です。通信できる場所でadminでログインし、JPN79を保存し直してください。');
+    var card = document.querySelector('.flight-card'); if (card) card.hidden = false;
     if (!sessionKey) {
       var initial = json(pack.config.storageKey) || {}, sessionId = id(); sessionKey = C.prefix + sessionId;
       localStorage.setItem(sessionKey, JSON.stringify({ uid: pack.uid, slug: pack.slug, receipt: sessionId, base: initial, current: initial, createdAt: Date.now() }));
@@ -149,13 +163,22 @@
   }
   function mount() {
     var target = document.getElementById('pg-home'); if (!target || !window.CERT_CONFIG || window.CERT_CONFIG.slug !== 'sales-cloud') return;
-    var card = document.createElement('section'); card.className = 'card flight-card'; card.setAttribute('aria-labelledby', 'flight-title');
+    var card = document.createElement('section'); card.className = 'card flight-card'; card.hidden = true; card.setAttribute('aria-labelledby', 'flight-title');
     card.innerHTML = '<h2 id="flight-title">✈ 機内学習</h2><p class="flight-help">' + (offline ? '通信なしで問題・解説・模試を使えます。通信が戻ったらオンライン画面へ戻ると履歴を同期します。' : '出発前にJPN79を保存すると、72時間、通信なしでアプリを開き直して勉強できます。ホーム画面へ追加する場合は、追加後のアプリ内でログインして保存してください。') + '</p><p id="flight-status" role="status" aria-live="polite">保存状態を確認しています…</p><div class="flight-actions">' + (offline ? '<a class="btn bp" href="' + onlineURL + '">オンライン画面へ戻る・履歴を同期</a>' : '<button class="btn bp" id="flight-save" type="button">JPN79を機内用に保存</button><a class="btn bg" id="flight-open" hidden href="' + offlineURL + '">機内学習を開く</a><button class="btn bg" id="flight-remove" hidden type="button">保存データを削除</button>') + '</div>';
     target.insertBefore(card, target.firstChild);
-    if (offline) { var title = document.getElementById('topbar-title'); if (title) title.textContent = 'Agentforce Sales · 機内'; }
+    if (offline) { card.hidden = !C.validLease(pack, uid(), Date.now()); var title = document.getElementById('topbar-title'); if (title) title.textContent = 'Agentforce Sales · 機内'; }
     else {
       document.getElementById('flight-save').onclick = prepare; document.getElementById('flight-remove').onclick = function () { revoke().catch(function (e) { status(e.message, true); }); };
-      saved().then(function (s) { var ready = C.validLease(s.pack, uid(), Date.now()); showReady(ready); status(ready ? s.pack.count + '問を保存済み · ' + new Date(s.pack.expiresAt).toLocaleString('ja-JP') + 'まで' : '機内用データはまだ保存されていません。'); }).catch(function (e) { status(e.message, true); });
+      async function refreshAccess() {
+        var allowed = adminReady(); card.hidden = !allowed;
+        try {
+          var s = await saved();
+          if (s.pack && ((!allowed && window.SFQ_PROGRESS_READY === true) || !C.validLease(s.pack, uid(), Date.now()))) { await revoke(); return; }
+          if (!allowed || !adminReady()) return;
+          var ready = C.validLease(s.pack, uid(), Date.now()); showReady(ready); status(ready ? s.pack.count + '問を保存済み · ' + new Date(s.pack.expiresAt).toLocaleString('ja-JP') + 'まで' : '機内用データはまだ保存されていません。');
+        } catch (e) { if (allowed) status(e.message, true); }
+      }
+      window.addEventListener('sfq-progress', refreshAccess); refreshAccess();
     }
   }
   window.SFQ_FLIGHT = { prepare: prepare, revoke: revoke, accountChanged: accountChanged, sync: sync, recordProgress: recordProgress, localKeys: function (account) { return sessions(account).map(function (item) { return item.key; }); } };

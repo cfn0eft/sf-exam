@@ -10,7 +10,7 @@
   function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
   function number(n) { return typeof n === 'number' && isFinite(n) ? n : 0; }
   function validLease(p, uid, now) {
-    return !!p && p.schema === 1 && p.uid === uid && p.slug === 'sales-cloud' &&
+    return !!p && p.schema === 2 && !!uid && p.uid === uid && p.adminUid === uid && p.slug === 'sales-cloud' &&
       p.createdAt <= now && now < p.expiresAt && p.expiresAt - p.createdAt <= HOURS * 3600000 &&
       Array.isArray(p.rows) && p.rows.length === p.count && p.count > 0 &&
       new Set(p.rows.map(function (q) { return q.id; })).size === p.count &&

@@ -1408,7 +1408,7 @@
         showLock('adminonly');
         return;
       }
-      if (window.SFQ_FLIGHT && (isAdmin || data.specialistAccess === true)) {
+      if (window.SFQ_FLIGHT && isAdmin) {
         var flightData;
         try { flightData = await window.SFQ_FLIGHT.sync(db, user.uid, isAdmin); }
         catch (flightError) { flightError.flightSyncPending = true; throw flightError; }
