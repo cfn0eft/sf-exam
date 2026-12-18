@@ -1966,3 +1966,5 @@ textarea { min-height: var(--ui-control-min); }
 
 /* Long textbook and cram section labels must fit narrow screens. */
 #tb-cmp .filter-bar .chip,#cram-body .filter-bar .chip{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+/* Explicit flight downloads stay separate from automatic question caching. */
+.flight-card h2{margin:0 0 8px;font-size:19px}.flight-help,#flight-status{font-size:13px;line-height:1.7;overflow-wrap:anywhere}.flight-help{color:var(--text-sub)}#flight-status{margin:9px 0}.flight-actions{display:flex;flex-wrap:wrap;gap:8px}.flight-actions .btn{font-size:13px;text-decoration:none;white-space:normal;text-align:center}.flight-actions [hidden]{display:none!important}@media(max-width:600px){.flight-actions{flex-direction:column}.flight-actions .btn{width:100%}}

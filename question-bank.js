@@ -45,6 +45,7 @@
     });
   }
   function clearStored() {
+    if (window.SFQ_FLIGHT) window.SFQ_FLIGHT.revoke().catch(function () {});
     memory = undefined; requestSequence++;
     storageBarrier = storage(function (store, state, result) {
       store.delete('bank');
@@ -177,5 +178,5 @@
     if (initialized) return;
     initError = new Error(message); initError.code = 'bank-init-failed'; initResolve();
   }
-  window.SFQ_BANK = { initialize: initialize, failInitialization: failInitialization, load: load, generation: function () { return generation; } };
+  window.SFQ_BANK = { initialize: initialize, failInitialization: failInitialization, load: load, generation: function () { return generation; }, identity: function () { return ready && auth && auth.currentUser ? {uid: auth.currentUser.uid, key: accessKey} : null; } };
 })();

@@ -369,7 +369,10 @@ function validateNoHardCache() {
     const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
     if (/serviceWorker\.register\s*\(/.test(src)) err(file + ' がService Workerを再登録している');
   });
-  info('  fetch横取りなし / Cache Storage書込なし / 全ページで再登録なし');
+  const flightWorker=fs.readFileSync(path.join(ROOT,'flight-worker.js'),'utf8');
+  if(!flightWorker.includes('url.origin !== ROOT.origin')||!flightWorker.includes('event.request.method !== \'GET\''))err('機内用workerの取得範囲が制限されていない');
+  if(/cache\.put|cache\.add/.test(flightWorker))err('機内用workerが任意の応答を自動保存している');
+  info('  通常表示のハードキャッシュなし / 旧SW除去 / 機内保存は明示操作の専用worker');
 }
 
 /* ---- manifest.webmanifest の形式・参照整合 ---- */
@@ -507,7 +510,7 @@ function validateBlueprint() {
 /* ---- 主要 JS の構文チェック ---- */
 function validateSyntax() {
   info('\n== JS 構文 ==');
-  const files = ['question-bank.js', 'quiz-engine.js', 'cloud-sync.js', 'analytics.js', 'changelog.js', 'figures.js', 'progression.js', 'firebase-config.js', 'sw.js']
+  const files = ['question-bank.js', 'quiz-engine.js', 'cloud-sync.js', 'analytics.js', 'changelog.js', 'figures.js', 'progression.js', 'firebase-config.js', 'sw.js', 'flight.js', 'flight-core.js', 'flight-worker.js']
     .concat(fs.readdirSync(path.join(ROOT, 'tools')).filter((f) => f.endsWith('.js')).map((f) => 'tools/' + f));
   files.forEach((f) => {
     try { execFileSync(process.execPath, ['--check', path.join(ROOT, f)], { stdio: 'pipe' }); }

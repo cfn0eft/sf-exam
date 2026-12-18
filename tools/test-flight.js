@@ -1,0 +1,47 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),{webcrypto}=require('node:crypto');
+const C=require('../flight-core');let checks=0;
+function test(name,run){return Promise.resolve().then(run).then(()=>{checks++;console.log('PASS '+name);});}
+function setup(initial={}){
+ const values=new Map(Object.entries(initial));
+ const ls={get length(){return values.size;},key:i=>Array.from(values.keys())[i]||null,getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,String(v)),removeItem:k=>values.delete(k)};
+ const win={SFQ_FLIGHT_CORE:C,addEventListener(){},dispatchEvent(){}};
+ const ctx={window:win,document:{currentScript:{src:'https://example.test/sf-exam/flight.js?v=221'},readyState:'complete',getElementById:()=>null},localStorage:ls,URL,crypto:webcrypto,TextEncoder,Uint8Array,setTimeout,clearTimeout,setInterval,clearInterval,console,navigator:{}};
+ vm.runInNewContext(fs.readFileSync('flight.js','utf8'),ctx);return {api:win.SFQ_FLIGHT,values,ls};
+}
+function database(data){return{data:C.copy(data),commits:0,after:null,failAfterCommit:false,collection(){return{doc:uid=>({uid})}},async runTransaction(work){
+ let pending;const value=await work({get:async()=>({exists:true,data:()=>C.copy(this.data)}),update:(ref,fields)=>{pending={ref,fields}},set:()=>{throw Error('Unexpected create')}});
+ if(pending){for(const[key,value]of Object.entries(pending.fields)){if(key.startsWith('stores.')){this.data.stores=this.data.stores||{};this.data.stores[key.slice(7)]=C.copy(value);}else this.data[key]=value;}this.commits++;}
+ if(this.after)await this.after();if(this.failAfterCommit){this.failAfterCommit=false;throw Error('Connection lost after commit');}return value;
+}};}
+const journal=(receipt,base,current)=>({uid:'u',slug:'sales-cloud',receipt,base,current,createdAt:1});
+async function main(){
+ const q={id:1,question:'問題',choices:['正','誤'],answers:['正'],tags:['JPN79']},lease={schema:1,uid:'u',slug:'sales-cloud',createdAt:100,expiresAt:100+72*3600000,count:1,rows:[q]};
+ await test('保存した本人と72時間の範囲だけを許可',()=>{assert(C.validLease(lease,'u',101));assert(!C.validLease(lease,'other',101));assert(!C.validLease(lease,'u',lease.expiresAt));assert(!C.validLease(lease,'u',99));assert(!C.validLease({...lease,expiresAt:lease.expiresAt+1},'u',101));});
+ await test('空・重複・別資格・別資料の保存を拒否',()=>{assert(!C.validLease({...lease,count:0,rows:[]},'u',101));assert(!C.validLease({...lease,count:2,rows:[q,q]},'u',101));assert(!C.validLease({...lease,slug:'developer'},'u',101));assert(!C.validLease({...lease,rows:[{...q,tags:[]}]},'u',101));});
+ const base={hist:{1:{c:2,w:1}},daily:{today:3},time:{tot:30,dom:{app:{sec:30,n:3}}},xp:23,bm:[1],notes:{a:'元'},exams:[{ts:1,ok:1}]};
+ const local={...C.copy(base),hist:{1:{c:4,w:2,last:'c'}},daily:{today:6},time:{tot:70,dom:{app:{sec:70,n:6}}},xp:46,bm:[2],notes:{a:'機内'},exams:[{ts:1,ok:1},{ts:3,ok:60}]};
+ const remote={...C.copy(base),hist:{1:{c:5,w:2},2:{c:8,w:0}},daily:{today:10},time:{tot:200,dom:{app:{sec:200,n:10}}},xp:100,bm:[1,3],notes:{a:'元',b:'別端末'},exams:[{ts:1,ok:1},{ts:2,ok:55}]};
+ await test('他端末の回答を保持して機内の正誤数だけ加算',()=>{const r=C.merge(remote,base,local);assert.equal(r.hist[1].c,7);assert.equal(r.hist[1].w,3);assert.equal(r.hist[2].c,8);});
+ await test('日別件数・分野時間・XPを増分で加算',()=>{const r=C.merge(remote,base,local);assert.equal(r.daily.today,13);assert.equal(r.time.tot,240);assert.equal(r.time.dom.app.sec,240);assert.equal(r.time.dom.app.n,13);assert.equal(r.xp,123);});
+ await test('ブックマークの編集と別端末のメモを両立',()=>{const r=C.merge(remote,base,local);assert.deepEqual(r.bm.sort(),[2,3]);assert.deepEqual(r.notes,{a:'機内',b:'別端末'});});
+ await test('模試を重複させず別端末の結果も保持',()=>{const r=C.merge(remote,base,local);assert.deepEqual(r.exams.map(e=>e.ts),[1,2,3]);});
+ await test('未変更の目標・既存フィールドを上書きしない',()=>{const r=C.merge({...remote,goal:25,custom:'保持'},{...base,goal:10},{...local,goal:10});assert.equal(r.goal,25);assert.equal(r.custom,'保持');});
+ await test('カウンターのリセットでサーバー履歴を減らさない',()=>{assert.equal(C.merge(remote,base,{...local,hist:{1:{c:0,w:0}},time:{tot:0}}).hist[1].c,5);});
+ await test('同期成功後にだけ端末のジャーナルを削除',async()=>{const key=C.prefix+'one',s=setup({[key]:JSON.stringify(journal('one',base,local))}),db=database({access:'approved',specialistAccess:true,stores:{'sales-cloud':remote}});await s.api.sync(db,'u',false);assert.equal(db.data.stores['sales-cloud'].hist[1].c,7);assert.equal(s.ls.getItem(key),null);assert(db.data.stores._sfqFlightSync.receipts.one);});
+ await test('コミット後の応答喪失でも再送で二重加算しない',async()=>{const key=C.prefix+'lost',s=setup({[key]:JSON.stringify(journal('lost',base,local))}),db=database({access:'approved',specialistAccess:true,stores:{'sales-cloud':remote}});db.failAfterCommit=true;await assert.rejects(s.api.sync(db,'u',false));assert(s.ls.getItem(key));await s.api.sync(db,'u',false);assert.equal(db.commits,1);assert.equal(db.data.stores['sales-cloud'].hist[1].c,7);assert.equal(s.ls.getItem(key),null);});
+ await test('未承認・専門許可なしでは同期せず履歴を保持',async()=>{for(const data of[{access:'pending',specialistAccess:true},{access:'approved',specialistAccess:false}]){const key=C.prefix+'denied',s=setup({[key]:JSON.stringify(journal('denied',base,local))}),db=database(data);await assert.rejects(s.api.sync(db,'u',false));assert(s.ls.getItem(key));assert.equal(db.commits,0);}});
+ await test('別アカウントの未同期履歴は読まずに残す',async()=>{const key=C.prefix+'other',s=setup({[key]:JSON.stringify(journal('other',base,local))}),db=database({});await s.api.sync(db,'different-user',false);assert(s.ls.getItem(key));assert.equal(db.commits,0);});
+ await test('複数の機内セッションを順に反映',async()=>{const s=setup({[C.prefix+'a']:JSON.stringify(journal('a',base,local)),[C.prefix+'b']:JSON.stringify(journal('b',base,local))}),db=database({access:'approved',specialistAccess:true,stores:{'sales-cloud':remote}});await s.api.sync(db,'u',false);assert.equal(db.data.stores['sales-cloud'].hist[1].c,9);assert.equal(s.values.size,0);});
+ await test('同期中に追加された回答を次の増分として残す',async()=>{const key=C.prefix+'racing',s=setup({[key]:JSON.stringify(journal('racing',base,local))}),db=database({access:'approved',specialistAccess:true,stores:{'sales-cloud':remote}});db.after=()=>{db.after=null;const r=JSON.parse(s.ls.getItem(key));r.current.hist[1].c++;s.ls.setItem(key,JSON.stringify(r));};await s.api.sync(db,'u',false);assert(s.ls.getItem(key));await s.api.sync(db,'u',false);assert.equal(db.data.stores['sales-cloud'].hist[1].c,8);assert.equal(s.ls.getItem(key),null);});
+ await test('処理済みレシートは直近100件に制限',async()=>{const receipts=Object.fromEntries(Array.from({length:100},(_,i)=>['old'+i,i+1])),s=setup({[C.prefix+'new']:JSON.stringify(journal('new',base,local))}),db=database({access:'approved',specialistAccess:true,stores:{'sales-cloud':remote,_sfqFlightSync:{receipts}}});await s.api.sync(db,'u',false);assert.equal(Object.keys(db.data.stores._sfqFlightSync.receipts).length,100);});
+ const handlers={},cache={match:async request=>String(request.url||request).includes('offline.html')?{shell:true}:{asset:true}},w={location:{href:'https://example.test/sf-exam/flight-worker.js'},addEventListener:(n,f)=>handlers[n]=f};
+ const wc={self:w,URL,Response,fetch:async()=>{throw Error('offline')},caches:{keys:async()=>['sfq-flight-assets-test'],open:async()=>cache},console};vm.runInNewContext(fs.readFileSync('flight-worker.js','utf8'),wc);
+ function dispatch(url,mode='cors',method='GET'){let response;handlers.fetch({request:{url,mode,method},respondWith:p=>{response=p}});return response;}
+ await test('Firebase・外部API・POSTをService Workerが横取りしない',()=>{assert.equal(dispatch('https://firestore.googleapis.com/x'),undefined);assert.equal(dispatch('https://example.test/sf-exam/quiz-engine.js','cors','POST'),undefined);});
+ await test('問題JSON・内部ファイルはキャッシュから配信しない',()=>{for(const file of['certifications/sales-cloud/data/questions.json','question-catalog.json','tools/test.js','cloud-sync.js'])assert.equal(dispatch('https://example.test/sf-exam/'+file),undefined);});
+ await test('保存済み公開アセットだけを通信失敗時に返す',async()=>{assert.deepEqual(await dispatch('https://example.test/sf-exam/quiz-engine.js?v=221'),{asset:true});});
+ await test('オフラインの通常起動を機内画面へ誘導',async()=>{const r=await dispatch('https://example.test/sf-exam/index.html','navigate');assert.equal(r.status,302);assert.equal(r.headers.get('Location'),'https://example.test/sf-exam/certifications/sales-cloud/offline.html');});
+ console.log('Flight study: '+checks+'/'+checks+' passed');
+}
+if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1});module.exports=main;

@@ -12,6 +12,11 @@ function walk(dir){
     if(!file.endsWith('.html'))continue;
     const html=fs.readFileSync(file,'utf8');
     assert.ok(!/<script\b[^>]*\bsrc=["'][^"']*firebase-config\.js/i.test(html),'Config must not need a separate request: '+file);
+    if(path.relative(out,file).replaceAll('\\','/')==='certifications/sales-cloud/offline.html'){
+      assert.ok(html.includes('SFQ_FLIGHT_PAGE=true'),'Offline adapter must be explicit');
+      assert.ok(!/firebase(?:-app|-auth|-firestore|-config)|cloud-sync\.js|analytics\.js|maintenance\.js|question-bank\.js/.test(html),'Offline shell must not need authentication or network scripts');
+      continue;
+    }
     const original=fs.readFileSync(path.join(root,path.relative(out,file)),'utf8');
     if(!original.includes('firebase-config.js'))continue;
     const match=html.match(/<script data-sfq-config>([\s\S]*?)<\/script>/);

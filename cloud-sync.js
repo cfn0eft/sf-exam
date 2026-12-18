@@ -103,6 +103,7 @@
   var networkRecordInFlight = {};
   var NETWORK_DEFAULT_DAYS = 30;
   var NETWORK_STORE_KEY = '__sfq_network__';
+  var FLIGHT_STORE_KEY = '_sfqFlightSync';
   var forcedLogoutNotice = false, forcedLogoutRunning = false;
   var sfqcModalStack = [];
 
@@ -907,7 +908,7 @@
           var appPath = home.pathname.replace(/\/index\.html$/, '/');
           return Promise.all(regs.filter(function (reg) {
             try { return new URL(reg.scope).pathname === appPath; } catch (e) { return false; }
-          }).map(function (reg) { return reg.unregister(); }));
+          }).filter(function (reg) { return ![reg.active, reg.waiting, reg.installing].some(function (worker) { return worker && /\/flight-worker\.js(?:\?|$)/.test(worker.scriptURL); }); }).map(function (reg) { return reg.unregister(); }));
         }).catch(function () {});
       }
     } catch (e) {}
@@ -1382,7 +1383,7 @@
 
     setStatus('確認中…');
     if (!isAdmin) startAccessWatch(user.uid);
-    db.collection(COLLECTION).doc(user.uid).get().then(function (doc) {
+    db.collection(COLLECTION).doc(user.uid).get().then(async function (doc) {
       var data = (doc.exists && doc.data()) || {};
       if (shouldRecordNetwork(isAdmin, data)) recordNetworkVisit(user.uid);
 
@@ -1405,6 +1406,13 @@
       if (window.SFQ_ADMIN_ONLY && !isAdmin) {
         showLock('adminonly');
         return;
+      }
+      if (window.SFQ_FLIGHT && (isAdmin || data.specialistAccess === true)) {
+        var flightData;
+        try { flightData = await window.SFQ_FLIGHT.sync(db, user.uid, isAdmin); }
+        catch (flightError) { flightError.flightSyncPending = true; throw flightError; }
+        if (!currentUser || currentUser.uid !== user.uid) return;
+        if (flightData) data = flightData;
       }
       hideLock();
       maintExempt = !!data.maintOk;
@@ -1444,7 +1452,16 @@
       setMsg(''); if (elPw) elPw.value = ''; hideOverlay();
       surfaceReplies(data.fbReplies);
       syncNewsSeen(data);
-    }).catch(function () {
+    }).catch(function (error) {
+      try { console.warn('[cloud-sync] progress restore failed', error.code || error.message); } catch (e) {}
+      if (error.flightSyncPending) {
+        hideOverlay(); setStatus('機内の履歴は同期待ちです');
+        var flightMessage='機内の学習履歴はこの端末に残っています。通信を確認して、もう一度読み込んでください。';
+        window.SFQ_FLIGHT_SYNC_ERROR=flightMessage;
+        if (typeof window.bankStatus === 'function') window.bankStatus(flightMessage,'error');
+        var flightRetry=document.getElementById('sfq-bank-retry');if(flightRetry)flightRetry.onclick=function(){location.reload();};
+        toastSafe(flightMessage);return;
+      }
       if (window.SFQ_ADMIN_ONLY && !isAdmin) { showLock('adminonly'); return; }
       if (!isAdmin && !cachedApprovalValid(user.uid, Date.now())) { showLock('error'); return; }
       hideLock();
@@ -1465,7 +1482,7 @@
       var acq = {}, lk = {};
       var stores = (data && data.stores) || {};
       Object.keys(stores).forEach(function (slug) {
-        if (slug === NETWORK_STORE_KEY) return;
+        if (slug === NETWORK_STORE_KEY || slug === FLIGHT_STORE_KEY) return;
         var s = stores[slug];
         if (s && s.acquiredDate) { acq[slug] = s.acquiredDate; if (s.acqLock) lk[slug] = 1; }
       });
@@ -2680,7 +2697,7 @@
       var entry = { uid: d.id, name: nm, baseName: baseName, displayName: displayName, email: email, updated: data.updated || 0, access: (data.access || 'pending'), req: (data.req || null), maintOk: !!data.maintOk, specialistAccess: data.specialistAccess === true, expiredAt: data.expiredAt || 0, approvedAt: data.approvedAt || 0, elective: (data.elective || ''), notices: (Array.isArray(data.notices) ? data.notices : []), read: (data.read && typeof data.read === 'object' ? data.read : {}), lastLogin: data.lastLogin || 0, lastSeen: data.lastSeen || 0, logins: (Array.isArray(data.logins) ? data.logins : []), netDevices: netPruned.devices, netAccess: netPruned.access, netUpdated: netSource.netUpdated || 0, certs: [] };
       var stores = data.stores;
       if (stores && typeof stores === 'object' && Object.keys(stores).length) {
-        Object.keys(stores).forEach(function (ck) { if (ck !== NETWORK_STORE_KEY) entry.certs.push({ cert: ck, store: stores[ck] || emptyStore() }); });
+        Object.keys(stores).forEach(function (ck) { if (ck !== NETWORK_STORE_KEY && ck !== FLIGHT_STORE_KEY) entry.certs.push({ cert: ck, store: stores[ck] || emptyStore() }); });
       }
       if (!entry.certs.length && data.store) {
         entry.certs.push({ cert: '(旧)', store: data.store });
@@ -4400,6 +4417,7 @@
     showAuthWait();
 
     auth.onAuthStateChanged(function (user) {
+      if (window.SFQ_FLIGHT) window.SFQ_FLIGHT.accountChanged(user ? user.uid : null);
       if (user) {
         onLogin(user);
       } else {

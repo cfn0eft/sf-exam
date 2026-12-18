@@ -456,6 +456,7 @@ function finishCertLoading(){
 }
 window.addEventListener('sfq-progress',finishCertLoading);
 function bankStatus(message,state='loading',step=0){
+  if(window.SFQ_FLIGHT_SYNC_ERROR){message=window.SFQ_FLIGHT_SYNC_ERROR;state='error';step=0;}
   const el=document.getElementById('sfq-bank-status');if(!el)return;
   el.dataset.state=state;
   document.getElementById('sfq-bank-title').textContent=state==='error'?'読み込みを完了できませんでした':'今日の学習を準備しています';
@@ -3373,7 +3374,7 @@ function renderOnlineState(){
   let bar=document.getElementById('offline-bar');
   const off=(typeof navigator!=='undefined')&&navigator.onLine===false;
   if(off){
-    if(!bar){bar=document.createElement('div');bar.id='offline-bar';bar.className='offline-bar';bar.textContent='📴 オフラインです。インターネット接続を確認してください';document.body.appendChild(bar);}
+    if(!bar){bar=document.createElement('div');bar.id='offline-bar';bar.className='offline-bar';bar.textContent=window.SFQ_FLIGHT_PAGE?'✈ 機内学習中です。履歴はこの端末に保存しています':'📴 オフラインです。インターネット接続を確認してください';document.body.appendChild(bar);}
     bar.classList.add('on');
   }else if(bar){bar.classList.remove('on');}
 }
@@ -3589,7 +3590,7 @@ async function updateApp(){
       const home=new URL(window.SFQ_HOME_URL||'./index.html',location.href);
       const appPath=home.pathname.replace(/\/index\.html$/,'/');
       const regs=await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.filter(r=>{try{return new URL(r.scope).pathname===appPath;}catch(e){return false;}}).map(r=>r.unregister().catch(function(){})));
+      await Promise.all(regs.filter(r=>{try{return new URL(r.scope).pathname===appPath&&![r.active,r.waiting,r.installing].some(w=>w&&/\/flight-worker\.js(?:\?|$)/.test(w.scriptURL));}catch(e){return false;}}).map(r=>r.unregister().catch(function(){})));
     }
   }catch(e){}
   setTimeout(function(){

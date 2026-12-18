@@ -42,6 +42,8 @@ const assert=require('node:assert/strict');
   await assertFails(updateDoc(doc(dbFor('pending'),'progress','pending'),{access:'approved'}));checks++;
   await assertFails(updateDoc(doc(dbFor('blocked'),'progress','blocked'),{access:'pending'}));checks++;
   const admin=dbFor('zX5ZYus58QMrig8aD08t3uGsi4t2');
+  await assertSucceeds(updateDoc(doc(dbFor('approved'),'progress','approved'),{'stores._sfqFlightSync':{receipts:{localFlight:1}}}));checks++;
+  await assertFails(updateDoc(doc(dbFor('approved'),'progress','pending'),{'stores._sfqFlightSync':{receipts:{otherFlight:1}}}));checks++;
   await assertSucceeds(updateDoc(doc(admin,'progress','approved'),{access:'blocked'}));checks++;
   await assertFails(getDoc(doc(dbFor('approved'),'questionBanks/sf-admin/versions/v-test/chunks/part-000')));checks++;
   await assertSucceeds(updateDoc(doc(admin,'progress','special'),{specialistAccess:false}));checks++;
