@@ -1,1 +1,232 @@
-[]
+[
+  {
+    "id": "sales-records",
+    "title": "01 会社・人・案件を分けて理解する",
+    "domain": "life",
+    "est": "6分",
+    "slides": [
+      {
+        "title": "1社・2人・2案件で考える",
+        "body": "鹿児島商事に購買担当とシステム担当がいて、新規導入と追加研修を相談しているとします。\n- 会社＝取引先1件\n- 人＝取引先責任者2件\n- 案件＝商談2件\n\n> 名前が似ていても、管理する対象を先に見分けます。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/create-and-convert-leads-lightning)",
+        "fig": "data-model",
+        "figCap": "1社・2人・2案件で考える"
+      },
+      {
+        "title": "リードを変換するタイミング",
+        "body": "新しい問い合わせはリードとして追跡できます。営業が追う対象だと判断したら変換します。\n- 法人向けでは取引先と取引先責任者へつなぐ\n- 商談作成は任意\n- 既存の顧客・人物に関連付ける場合もある\n\n> この説明はビジネス取引先の例です。個人取引先は別の扱いを確認します。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/create-and-convert-leads-lightning)",
+        "fig": "lead-conversion",
+        "figCap": "リードを変換するタイミング"
+      },
+      {
+        "title": "担当者と決裁者を混同しない",
+        "body": "取引先責任者は人物の情報です。商談での決裁者・評価担当などの立場は、その商談の取引先責任者の役割で表します。\n\n同じ佐藤さんが、案件Aでは決裁者、案件Bでは相談先という運用も考えられます。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/create-and-convert-leads-lightning)"
+      },
+      {
+        "title": "自分で説明してみる",
+        "body": "### 確認\n1. 同じ顧客から翌年に追加相談が来たら何を作る？\n2. リード変換で商談は必須？\n3. 取引先責任者は常に決裁者？\n\n### 答えと理由\n1. 同じ取引先に新しい商談を作る。\n2. 必須ではない。作成しない選択もある。\n3. 常に決裁者ではない。案件内の役割を分けて考える。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/create-and-convert-leads-lightning)"
+      }
+    ]
+  },
+  {
+    "id": "sales-process",
+    "title": "02 ステージ・レコードタイプ・パスを使い分ける",
+    "domain": "app",
+    "est": "6分",
+    "slides": [
+      {
+        "title": "業務からステージを決める",
+        "body": "新規契約と更新契約では、確認事項や進行の段階が異なります。まず現状と目的を整理し、各段階の開始条件・終了条件を利用者と合意します。\n\n> 画面の設定を先に決めず、営業が何を確認して次へ進むかを考えます。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/projects/customize-a-sales-path-for-your-team/customize-a-sales-path)",
+        "fig": "sales-lifecycle",
+        "figCap": "業務からステージを決める"
+      },
+      {
+        "title": "3つの設定の関係",
+        "body": "- セールスプロセス：使う商談ステージ\n- レコードタイプ：業務ごとの設定を関連付ける\n- パス：ステージごとの主要項目やガイダンス\n\n新規用と更新用のレコードタイプに、それぞれのセールスプロセスを関連付ける例です。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/projects/customize-a-sales-path-for-your-team/customize-a-sales-path)",
+        "fig": "process-design",
+        "figCap": "3つの設定の関係"
+      },
+      {
+        "title": "ガイダンスと強制を分ける",
+        "body": "パスで「提案前に予算を確認」と案内しても、それだけで未入力の保存が拒否されるわけではありません。\n\n保存条件の強制が必要なら入力規則などを設計し、例外や運用負荷も確認します。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/projects/customize-a-sales-path-for-your-team/customize-a-sales-path)"
+      },
+      {
+        "title": "要件から機能を選ぶ",
+        "body": "### 確認\n- 更新案件で使うステージを減らしたい。\n- ステージごとに確認事項を見せたい。\n- 条件未達なら保存を止めたい。\n\n### 答えと理由\n- セールスプロセスを設計し、レコードタイプへ関連付ける。\n- パスのガイダンスを使う。\n- 入力規則などで保存条件を実装する。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/projects/customize-a-sales-path-for-your-team/customize-a-sales-path)"
+      }
+    ]
+  },
+  {
+    "id": "sales-pricing",
+    "title": "03 商品・価格表・見積の関係をたどる",
+    "domain": "app",
+    "est": "6分",
+    "slides": [
+      {
+        "title": "商品と価格は別に管理する",
+        "body": "商品は「何を売るか」、価格表は「どの価格体系で売るか」です。価格表エントリが商品と価格表を結び、リスト価格を持ちます。\n\n同じ研修サービスでも、法人向けと販売店向けで価格を分ける例を考えます。\n\n[公式資料](https://help.salesforce.com/s/articleView?id=000266912&language=en_US&type=1)",
+        "fig": "price-book",
+        "figCap": "商品と価格は別に管理する"
+      },
+      {
+        "title": "案件の数量と価格は商談商品",
+        "body": "研修サービスを数量3、販売価格8万円で追加すると、明細の金額は24万円です。\n- 商品マスタ：研修サービス\n- 価格表エントリ：その価格体系の価格\n- 商談商品：今回売る数量と販売価格\n\n> リスト価格と販売価格は常に同じとは限りません。\n\n[公式資料](https://help.salesforce.com/s/articleView?id=000266912&language=en_US&type=1)",
+        "fig": "quote-sync",
+        "figCap": "案件の数量と価格は商談商品"
+      },
+      {
+        "title": "複数の見積と同期先1件",
+        "body": "標準見積では、同じ商談に基本案と拡張案など複数の見積を持てます。同時に同期する見積は1件です。\n\n同期対象の見積明細と商談商品は互いに変更が反映されるため、どの見積が同期中か確認します。\n\n[公式資料](https://help.salesforce.com/s/articleView?id=sf.sales_core_turn_opptys_into_deals.htm&language=en_US&type=5)",
+        "fig": "quote-sync",
+        "figCap": "複数の見積と同期先1件"
+      },
+      {
+        "title": "金額の場所を説明する",
+        "body": "### 確認\n1. 商品を作れば案件の売上が増える？\n2. 見積が3件なら3件とも同時同期？\n3. 標準見積を学べばCPQの機能も同じ？\n\n### 答えと理由\n1. 商品マスタと商談明細は別。案件へ商品を追加する。\n2. 同時に同期できるのは1件。\n3. 別製品固有の機能を標準見積へ当てはめない。\n\n[公式資料](https://help.salesforce.com/s/articleView?id=sf.sales_core_turn_opptys_into_deals.htm&language=en_US&type=5)"
+      }
+    ]
+  },
+  {
+    "id": "sales-forecast",
+    "title": "04 予測を数字で読み解く",
+    "domain": "app",
+    "est": "6分",
+    "slides": [
+      {
+        "title": "分類と集計方式を分ける",
+        "body": "商談ステージから予測カテゴリへ対応付けます。一方、単一カテゴリ集計か累積集計かは、表示される数値の意味を決めます。\n\n> この授業はMost Likelyなし、調整なし、同じ予測タイプ・期間での例です。\n\n[公式資料](https://help.salesforce.com/s/articleView?id=forecasts3_cumulative_columns_overview.htm&language=en_US&type=0)",
+        "fig": "forecast-categories",
+        "figCap": "分類と集計方式を分ける"
+      },
+      {
+        "title": "10・20・30・40で計算する",
+        "body": "単位を万円として、Pipeline10・Best Case20・Commit30・Closed40とします。\n- 単一Commit＝30\n- 累積Commit＝30＋40＝70\n- 累積Best Case＝20＋30＋40＝90\n- Open Pipeline＝10＋20＋30＝60\n\n> Open PipelineにはClosedを含めません。\n\n[公式資料](https://help.salesforce.com/s/articleView?id=forecasts3_cumulative_columns_overview.htm&language=en_US&type=0)",
+        "fig": "forecast-rollup",
+        "figCap": "10・20・30・40で計算する"
+      },
+      {
+        "title": "列を足すと二重計上になる",
+        "body": "累積Best Case90と累積Commit70には、同じCommit30とClosed40が含まれます。90＋70を案件全体の合計にすると二重計上です。\n\n予測タイプ、対象期間、カテゴリ集計方式、調整額を確かめてから数値を読みます。\n\n[公式資料](https://help.salesforce.com/s/articleView?id=forecasts3_cumulative_columns_overview.htm&language=en_US&type=0)"
+      },
+      {
+        "title": "なぜ70になるか説明する",
+        "body": "### 確認\n1. 上の例で累積Commitは？\n2. Open PipelineにClosed40を加える？\n3. 商談金額×確度とカテゴリ別合計は同じ？\n\n### 答えと理由\n1. 70。Commit30とClosed40を足す。\n2. 加えない。Open Pipelineは未完了分の60。\n3. 同じではない。期待収益と分類別の予測集計を分ける。\n\n[公式資料](https://help.salesforce.com/s/articleView?id=forecasts3_cumulative_columns_overview.htm&language=en_US&type=0)"
+      }
+    ]
+  },
+  {
+    "id": "sales-teams",
+    "title": "05 チーム・分割・テリトリーを整理する",
+    "domain": "app",
+    "est": "6分",
+    "slides": [
+      {
+        "title": "協力者と貢献配分は別の要件",
+        "body": "- 顧客を継続支援する人たち：取引先チーム\n- この案件を支援する人たち：商談チーム\n- 誰に売上貢献を配分するか：商談分割\n\n「協力して閲覧・編集する」と「売上の実績を配分する」を分けて要件を整理します。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/sell-as-a-team-and-split-the-credit)",
+        "fig": "team-split",
+        "figCap": "協力者と貢献配分は別の要件"
+      },
+      {
+        "title": "収益と重複を数字で理解する",
+        "body": "100万円の案件の収益分割を担当70%、協力者30%にすると、合計は100%です。\n\n重複分割は追加貢献の評価などに使い、合計100%を超えることができます。商品の分割では明細単位で貢献を表します。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/sell-as-a-team-and-split-the-credit)",
+        "fig": "team-split",
+        "figCap": "収益と重複を数字で理解する"
+      },
+      {
+        "title": "テリトリーの計画と有効化",
+        "body": "地域や製品に応じた担当範囲を、テリトリーモデルで整理します。\n- 計画中：担当案を検討\n- 有効：実運用\n- アーカイブ：利用を終えたモデル\n\n> アーカイブ等は商談や予測へ影響するため、検討用モデルを作ることと本番モデルを切り替えることを分けます。\n\n[公式資料](https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_implementing_territory_mgmt2_guide.pdf)",
+        "fig": "territory-model",
+        "figCap": "テリトリーの計画と有効化"
+      },
+      {
+        "title": "要件の主語を見つける",
+        "body": "### 確認\n- 1件の案件に技術担当を加えたい。\n- 営業と協力者へ70/30で貢献を配分したい。\n- 地域別の担当範囲を設計したい。\n\n### 答えと理由\n- 商談チーム。案件の協力者を表す。\n- 収益分割。合計100%で貢献を配分する。\n- テリトリーモデル。人事上のロール階層とは区別する。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/sell-as-a-team-and-split-the-credit)"
+      }
+    ]
+  },
+  {
+    "id": "sales-access",
+    "title": "06 見えない商談の原因を切り分ける",
+    "domain": "app",
+    "est": "6分",
+    "slides": [
+      {
+        "title": "種類・項目・レコードの3層",
+        "body": "「商談が見えない」という相談を3つに分けます。\n1. 商談というオブジェクトを参照できるか\n2. 必要な項目を参照できるか\n3. その商談レコードへアクセスできるか\n\n> 図は一般ユーザーの基本的な切り分けです。View All等の強い権限も別途確認します。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_records)",
+        "fig": "access-decision",
+        "figCap": "種類・項目・レコードの3層"
+      },
+      {
+        "title": "OWDを基準に必要な共有を加える",
+        "body": "他者所有レコードへのアクセスの基準をOWDで決め、ロール階層・共有ルール・チームなどで必要なアクセスを付与します。\n\n共有ルールはアクセスを追加する手段です。共有を加えても、項目やオブジェクトの権限不足を埋めるわけではありません。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_records)",
+        "fig": "access-decision",
+        "figCap": "OWDを基準に必要な共有を加える"
+      },
+      {
+        "title": "画面と権限を混同しない",
+        "body": "画面に項目がないときは、FLSとページレイアウト等を分けて調べます。\n\n機密の原価を隠す要件は、画面から外すだけでなく項目権限を設計します。レコードタイプも、それ自体が閲覧権限の境界にはなりません。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_records)"
+      },
+      {
+        "title": "症状から調べる",
+        "body": "### 確認\n1. 商談は見えるが機密項目が見えない。\n2. 自分の商談は見えるが他担当の商談が見えない。\n3. オブジェクト権限なしで共有だけ追加した。\n\n### 答えと理由\n1. FLSと画面構成を確認。\n2. レコードの共有を確認。\n3. 参照権限も必要。共有だけで解消すると考えない。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_records)"
+      }
+    ]
+  },
+  {
+    "id": "sales-quality",
+    "title": "07 重複を見つける・防ぐ・整理する",
+    "domain": "data",
+    "est": "6分",
+    "slides": [
+      {
+        "title": "品質の問題を分ける",
+        "body": "同じ人物が複数件ある重複、必須情報の欠落、誤った参照先など、データ品質の問題は一種類ではありません。\n\n既存データの整理と、新しく入ってくるデータへの予防策を分け、移行後の運用まで決めます。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/sales_admin_duplicate_management/sales_admin_duplicate_management_unit_1)",
+        "fig": "duplicate-flow",
+        "figCap": "品質の問題を分ける"
+      },
+      {
+        "title": "検出の基準と保存時の扱い",
+        "body": "- 一致ルール：比較する項目や一致の判定方法\n- 重複ルール：候補が見つかったときの警告・ブロック等\n\n同じメールを持つ候補が出た場合も、業務上の例外を踏まえて許可・拒否を選びます。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/sales_admin_duplicate_management/sales_admin_duplicate_management_unit_1)",
+        "fig": "duplicate-flow",
+        "figCap": "検出の基準と保存時の扱い"
+      },
+      {
+        "title": "外部IDとUpsertを過信しない",
+        "body": "移行元の識別子を外部IDへ持たせると、再取り込み時に同じ顧客を識別しやすくなります。\n\n一方、別番号で二重登録された同一人物は、識別子で更新・追加を分けるだけでは解決しません。参照関係の確認と重複管理も必要です。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/sales_admin_duplicate_management/sales_admin_duplicate_management_unit_1)\n\n[Upsertの公式資料](https://developer.salesforce.com/docs/platform/api-rest/guide/dome-upsert.html)"
+      },
+      {
+        "title": "処理の違いを説明する",
+        "body": "### 確認\n1. 同一候補を探す基準は？\n2. 警告かブロックかを決めるのは？\n3. ルール有効化で既存の重複は自動マージされる？\n\n### 答えと理由\n1. 一致ルール。\n2. 重複ルール。\n3. 自動マージとは別。既存データの整理を計画する。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/sales_admin_duplicate_management/sales_admin_duplicate_management_unit_1)"
+      }
+    ]
+  },
+  {
+    "id": "sales-ai",
+    "title": "08 営業AIを安全に使う判断軸",
+    "domain": "ai",
+    "est": "6分",
+    "slides": [
+      {
+        "title": "スコアか、文章か",
+        "body": "予測AIは見込みや優先度の判断を助け、生成AIはメールや要約などのたたき台を作ります。\n\nスコアの高さは受注保証ではありません。生成文が自然に読めても、内容が正しいとは限りません。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/follow-the-prompt-journey)\n\n[営業AIの公式資料](https://trailhead.salesforce.com/content/learn/modules/sales-gpt-quick-look/get-started-with-sales-gpt)",
+        "fig": "predictive-vs-generative",
+        "figCap": "スコアか、文章か"
+      },
+      {
+        "title": "文脈を加えてから生成する",
+        "body": "プロンプトテンプレートへ、アクセスを許されたCRMデータなどの関連情報を加えます。これがグラウンディングです。\n\n> 関連情報を加えることと、モデルを再学習させることは同じではありません。データが古ければ判断を誤る可能性もあります。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/follow-the-prompt-journey)",
+        "fig": "trusted-ai",
+        "figCap": "文脈を加えてから生成する"
+      },
+      {
+        "title": "保持・マスキング・監査を分ける",
+        "body": "外部LLMでのゼロデータ保持は、Salesforce内の監査ログまで存在しないという意味ではありません。\n\nまた、Agentforceエージェントではデータマスキングが無効という適用差があります。「Trust Layerがあれば必ず全項目をマスク」と一般化しないでください。\n\n[公式資料](https://help.salesforce.com/s/articleView?id=ai.agent_trust_data_masking.htm&language=en_US)",
+        "fig": "trusted-ai",
+        "figCap": "保持・マスキング・監査を分ける"
+      },
+      {
+        "title": "送る前に元データと比べる",
+        "body": "### 確認\n1. 商談データで文脈を加えることは？\n2. 生成メールはそのまま送ってよい？\n3. ゼロデータ保持なら監査記録もない？\n\n### 答えと理由\n1. グラウンディング。\n2. 人が宛先・金額・契約条件などを確認する。\n3. 外部LLMの保持とSalesforce内の監査は別。\n\n[公式資料](https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/follow-the-prompt-journey)"
+      }
+    ]
+  }
+]
