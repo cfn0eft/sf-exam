@@ -1,5 +1,5 @@
 'use strict';
-const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),{webcrypto}=require('node:crypto'),{IDBFactory}=require('fake-indexeddb');
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),{webcrypto,createHash}=require('node:crypto'),{IDBFactory}=require('fake-indexeddb');
 const C=require('../flight-core');let checks=0;
 function test(name,run){return Promise.resolve().then(run).then(()=>{checks++;console.log('PASS '+name);});}
 function setup(initial={},options={},environment={}){
@@ -32,6 +32,16 @@ async function main(){
   async function until(check){for(let i=0;i<100&&!check();i++)await new Promise(r=>setTimeout(r,5));assert(check(),'Asynchronous saved-state check did not finish');}
   await until(()=>!!resume);s.win.SFQ_PROGRESS_READY=true;s.win.SFQ_IS_ADMIN=true;resume();
   await until(()=>nodes['flight-status'].textContent.includes('保存済み'));assert.equal(s.ls.getItem('sfq-flight-uid'),'u');assert.equal(nodes['flight-open'].hidden,false);
+ });
+ await test('機内の再開情報は有効な本人用保存と画面があるadminだけに返す',async()=>{
+  for(const mode of ['valid','expired','corrupt','foreign','missing-assets','logout','switch','nonadmin']){
+   const factory=new IDBFactory(),p={...lease,scope:'all',createdAt:Date.now()-100,expiresAt:Date.now()+3600000,cacheName:'sfq-flight-assets-test',sha256:createHash('sha256').update(JSON.stringify(lease.rows)).digest('hex')};
+   if(mode==='expired')p.expiresAt=Date.now()-1;if(mode==='corrupt')p.sha256='broken';if(mode==='foreign')p.uid=p.adminUid='other';
+   await new Promise((resolve,reject)=>{const r=factory.open('sfq-flight-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('saved');r.onsuccess=()=>{const db=r.result,tx=db.transaction('saved','readwrite');tx.objectStore('saved').put(p,'pack');tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>reject(tx.error)};r.onerror=()=>reject(r.error)});
+   let app,account='u';const cache={keys:async()=>mode==='missing-assets'?[]:[p.cacheName],open:async()=>({match:async()=>{if(mode==='logout')app.win.SFQ_IS_ADMIN=false;if(mode==='switch')account='other';return{shell:true}}})};
+   app=setup({'sfq-flight-uid':'u'},{SFQ_PROGRESS_READY:true,SFQ_IS_ADMIN:mode!=='nonadmin',caches:cache,SFQ_BANK:{identity:()=>({uid:account,key:account+':approved:true'}),generation:()=>1}},{indexedDB:factory,caches:cache});
+   const info=await app.api.cachedInfo();if(mode==='valid')assert.equal(JSON.stringify(info),JSON.stringify({slug:'sales-cloud',count:1}));else assert.equal(info,null,mode);
+  }
  });
  const base={hist:{1:{c:2,w:1}},daily:{today:3},time:{tot:30,dom:{app:{sec:30,n:3}}},xp:23,bm:[1],notes:{a:'元'},exams:[{ts:1,ok:1}]};
  const local={...C.copy(base),hist:{1:{c:4,w:2,last:'c'}},daily:{today:6},time:{tot:70,dom:{app:{sec:70,n:6}}},xp:46,bm:[2],notes:{a:'機内'},exams:[{ts:1,ok:1},{ts:3,ok:60}]};

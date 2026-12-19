@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script src="analytics.js?v=223"></script>
-<script src="maintenance.js?v=223"></script>
+<script src="analytics.js?v=224"></script>
+<script src="maintenance.js?v=224"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
 <meta name="description" content="Salesforce 認定資格8種（アドミニストレーター・Platform アプリビルダー・デベロッパー・Agentforce Specialist・Sales Cloud／Service Cloud／Experience Cloud コンサルタント・Sharing and Visibility アーキテクト）の無料学習クイズ。本番形式の模試・分野別の弱点分析・間違いノート・用語帳・SRS復習で合格まで伴走します。">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -142,7 +142,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
 .card.planned{cursor:default}.card.planned .card-icon,.card.planned .card-title,.card.planned .card-desc,.card.planned .card-meta{opacity:.82}.planned-source{margin:0 0 12px;font-size:11px;line-height:1.6;color:var(--text-sub)}
 .lp-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:42px;padding-top:20px;border-top:1px solid var(--border);font-size:12px;color:var(--text-sub)}.lp-footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:3px}
 </style>
-<link rel="stylesheet" href="preparation.css?v=223">
+<link rel="stylesheet" href="preparation.css?v=224">
 </head>
 <body>
 <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
@@ -215,7 +215,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
   </div>
 </div>
 
-<script src="progression.js?v=223"></script>
+<script src="progression.js?v=224"></script>
 <script>
   const CERTS = [
     { slug:'sf-admin', storageKey:'sfq_v4', icon:'☁️', short:'Platform アドミニストレーター', title:'Salesforce 認定<br>Platform アドミニストレーター',
@@ -344,13 +344,34 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
       +'<div class="lock-reason">教材・問題はこれから追加します。</div></div>';
   }
 
+  var lpFocusRequest=0;
   function renderFocus(P,acquired){
+    var request=++lpFocusRequest;
     var box=document.getElementById('lp-focus'),progress=document.getElementById('lp-progress-value');if(!box)return;
     if(progress)progress.innerHTML=acquired+' <small>/ '+(P&&P.canUseSpecialist()?CERTS.length:3)+'資格</small>';
     var current=null,choices=[];
     CERTS.forEach(function(c){if(!P){if(!current)current=c;return;}if(!P.acquiredOf(c.slug)&&P.stateOf(c.slug)==='open'&&!P.isAdmin()&&!current)current=c;if(P.canChoose(c.slug))choices.push(c);});
     if(P&&P.isAdmin()){
-      box.innerHTML='<div><span class="lp-focus-label">管理者モード</span><div class="lp-focus-main"><span class="lp-focus-icon">⚙</span><div><h2>全8資格を確認できます</h2><p>学習者のロック状態に関係なく、各資格を開けます。</p></div></div></div><a class="lp-focus-action" href="certifications/sf-admin/index.html">最初の資格を開く</a>';
+      box.innerHTML='<div><span class="lp-focus-label">管理者モード</span><div class="lp-focus-main"><span class="lp-focus-icon">↻</span><div><h2>前回の学習を確認しています</h2><p>この端末の保存状態を確認しています。</p></div></div></div>';
+      Promise.all([
+        function(){return window.SFQ_BANK&&window.SFQ_BANK.cachedInfo?window.SFQ_BANK.cachedInfo():null;},
+        function(){return window.SFQ_FLIGHT&&window.SFQ_FLIGHT.cachedInfo?window.SFQ_FLIGHT.cachedInfo():null;}
+      ].map(function(read){return Promise.resolve().then(read).catch(function(){return null;});})).then(function(saved){
+        if(request!==lpFocusRequest||!window.SFQ_PROG||!window.SFQ_PROG.isAdmin())return;
+        var match=null;
+        saved.some(function(info,index){
+          var cert=info&&CERTS.find(function(c){return c.slug===info.slug;});
+          if(!cert||!Number.isSafeInteger(info.count)||info.count<=0)return false;
+          if(index===1&&cert.slug!=='sales-cloud')return false;
+          match={cert:cert,count:info.count,flight:index===1};return true;
+        });
+        if(match){
+          var c=match.cert,href='certifications/'+c.slug+'/'+(match.flight?'offline.html':'index.html');
+          box.innerHTML='<div><span class="lp-focus-label">'+(match.flight?'保存した機内学習':'前回の学習')+' · admin</span><div class="lp-focus-main"><span class="lp-focus-icon">'+c.icon+'</span><div><h2>'+c.short+'</h2><p>'+match.count+'問をこの端末に保存済み。前回の続きから学習を再開できます。</p></div></div></div><a class="lp-focus-action" href="'+href+'">'+(match.flight?'機内学習を続ける':'前回の学習を続ける')+'</a>';
+        }else{
+          box.innerHTML='<div><span class="lp-focus-label">管理者モード</span><div class="lp-focus-main"><span class="lp-focus-icon">⚙</span><div><h2>全'+CERTS.length+'資格を確認できます</h2><p>この端末に前回の学習は保存されていません。資格カードから選べます。</p></div></div></div><a class="lp-focus-action" href="#core-title">資格を選ぶ</a>';
+        }
+      });
     }else if(current){
       box.innerHTML='<div><span class="lp-focus-label">現在の学習</span><div class="lp-focus-main"><span class="lp-focus-icon">'+current.icon+'</span><div><h2>'+current.short+'</h2><p>前回の続きから学習を再開できます。</p></div></div></div><a class="lp-focus-action" href="certifications/'+current.slug+'/index.html">学習を続ける</a>';
     }else if(choices.length){
@@ -381,6 +402,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
   window.renderCerts = renderCerts;
   renderCerts();
   window.addEventListener('sfq-progress', renderCerts);
+  window.addEventListener('sfq-bank-access', renderCerts);
 
   (function () {
     document.documentElement.setAttribute('data-theme','dark');
@@ -392,11 +414,11 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
-<script src="changelog.js?v=223"></script>
-<script src="question-bank.js?v=223"></script>
-<script src="flight-core.js?v=223"></script>
-<script src="flight.js?v=223"></script>
-<script src="cloud-sync.js?v=223"></script>
+<script src="changelog.js?v=224"></script>
+<script src="question-bank.js?v=224"></script>
+<script src="flight-core.js?v=224"></script>
+<script src="flight.js?v=224"></script>
+<script src="cloud-sync.js?v=224"></script>
 <script>
   function lpNewsLatest(){var c=window.SFQ_CHANGELOG||[];return c.length?c[0].id:'';}
   function lpHasUnseen(){try{return (window.SFQ_CHANGELOG||[]).length>0 && localStorage.getItem('sfq_news_seen')!==lpNewsLatest();}catch(e){return false;}}

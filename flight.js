@@ -61,6 +61,18 @@
     return found.sort(function (a, b) { return a.value.createdAt - b.value.createdAt; });
   }
   function adminReady() { return window.SFQ_PROGRESS_READY === true && window.SFQ_IS_ADMIN === true; }
+  async function cachedInfo() {
+    if (!adminReady() || !window.SFQ_BANK || !window.SFQ_BANK.identity || !window.caches) return null;
+    var identity = window.SFQ_BANK.identity(), token = window.SFQ_BANK.generation();
+    if (!identity) return null;
+    var s = await saved(), p = s.pack;
+    if (!C.validLease(p, identity.uid, Date.now()) || uid() !== identity.uid || await hash(JSON.stringify(p.rows)) !== p.sha256) return null;
+    if ((await caches.keys()).indexOf(p.cacheName) < 0 || !(await (await caches.open(p.cacheName)).match(offlineURL))) return null;
+    var current = window.SFQ_BANK.identity();
+    if (!adminReady() || !current || current.key !== identity.key || window.SFQ_BANK.generation() !== token ||
+        !C.validLease(p, uid(), Date.now())) return null;
+    return { slug: p.slug, count: p.count };
+  }
   async function verifyAdmin(db) {
     // The existing version-document rule permits only server-authorized admins,
     // even when this deliberately unused document does not exist. No user data
@@ -181,7 +193,7 @@
       window.addEventListener('sfq-progress', refreshAccess); refreshAccess();
     }
   }
-  window.SFQ_FLIGHT = { prepare: prepare, revoke: revoke, accountChanged: accountChanged, sync: sync, recordProgress: recordProgress, localKeys: function (account) { return sessions(account).map(function (item) { return item.key; }); } };
+  window.SFQ_FLIGHT = { prepare: prepare, revoke: revoke, cachedInfo: cachedInfo, accountChanged: accountChanged, sync: sync, recordProgress: recordProgress, localKeys: function (account) { return sessions(account).map(function (item) { return item.key; }); } };
   if (offline) {
     if (window.CERT_CONFIG) window.CERT_CONFIG.shortName += ' · 機内';
     window.SFQ_BANK = { load: loadOffline, generation: function () { return generation; } };

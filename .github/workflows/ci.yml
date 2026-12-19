@@ -29,6 +29,8 @@ jobs:
         run: node tools/test-question-bank.js
       - name: 機内学習と履歴の増分同期を検証
         run: node tools/test-flight.js
+      - name: adminの前回学習の再開先を検証
+        run: node tools/test-gateway-resume.js
       - name: 公開HTMLの接続設定と問題原本の除外を検証
         run: node tools/build-site.js && node tools/test-built-site.js
       - uses: actions/setup-java@v4

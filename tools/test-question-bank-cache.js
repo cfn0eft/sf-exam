@@ -173,6 +173,27 @@ test('停止した保存は1.5秒で諦め、遅延したDB接続も書き込み
   requests[0].result = { close() { closed++; }, transaction() { throw new Error('Must not transact after timeout'); } };
   requests[0].onsuccess(); assert.equal(closed, 1);
 });
+test('再開先は本人の直近キャッシュの資格名と件数だけ返し、問題を再取得しない', async () => {
+  const first=setup();assert.equal(await first.bank.cachedInfo(),null);assert.equal(first.reads.length,0);
+  await first.bank.load('developer');const next=setup(first.indexedDB);
+  assert.equal(JSON.stringify(await next.bank.cachedInfo()),JSON.stringify({slug:'developer',count:120}));assert.equal(next.reads.length,0);
+});
+test('ログアウト・別アカウント・権限解除後は前アカウントの再開先を返さない',async()=>{
+  const t=setup();await t.bank.load('developer');t.logout();assert.equal(await t.bank.cachedInfo(),null);
+  t.login('other');assert.equal(await t.bank.cachedInfo(),null);assert.equal((await record(t.indexedDB)),undefined);
+  await t.bank.load('developer');t.snapshot({access:'blocked'});assert.equal(await t.bank.cachedInfo(),null);
+});
+test('破損した問題キャッシュを前回の学習として表示しない',async()=>{
+  const first=setup();await first.bank.load('developer');await record(first.indexedDB,b=>({...b,rows:b.rows.map((q,i)=>i? q:{...q,question:'破損'})}));
+  const next=setup(first.indexedDB);assert.equal(await next.bank.cachedInfo(),null);assert.equal(next.reads.length,0);
+});
+test('保存不可でも現在の本人用メモリの再開情報を利用する',async()=>{
+  const t=setup(null);await t.bank.load('developer');const before=t.reads.length;
+  assert.equal(JSON.stringify(await t.bank.cachedInfo()),JSON.stringify({slug:'developer',count:120}));assert.equal(t.reads.length,before);
+});
+test('再開先のハッシュ照合中にログアウトした場合は結果を破棄する',async()=>{
+  const t=setup();await t.bank.load('developer');t.onHash(()=>t.logout());assert.equal(await t.bank.cachedInfo(),null);
+});
 async function main() {
   let passed = 0;
   for (const scenario of scenarios) { await scenario.run(); console.log('PASS ' + scenario.name); passed++; }

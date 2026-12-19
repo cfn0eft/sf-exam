@@ -178,5 +178,20 @@
     if (initialized) return;
     initError = new Error(message); initError.code = 'bank-init-failed'; initResolve();
   }
-  window.SFQ_BANK = { initialize: initialize, failInitialization: failInitialization, load: load, generation: function () { return generation; }, identity: function () { return ready && auth && auth.currentUser ? {uid: auth.currentUser.uid, key: accessKey} : null; } };
+  async function cachedInfo() {
+    await storageBarrier;
+    if (!ready || !auth || !auth.currentUser) return null;
+    var token = generation, key = accessKey;
+    var entry = await storage(function (store, state, result) {
+      if (state.key !== key) return;
+      var get = store.get('bank'); get.onsuccess = function () { result(get.result); };
+    }) || memory;
+    if (!entry || entry.schema !== 1 || entry.key !== key || !/^[a-z][a-z-]+$/.test(entry.slug) ||
+        !validRows(entry.rows) || !entry.count || entry.rows.length !== entry.count ||
+        await digest(JSON.stringify(entry.rows)) !== entry.sha256) return null;
+    if (generation !== token || !ready || !auth.currentUser || accessKey !== key) return null;
+    // Navigation metadata only. Opening the page still authorizes its manifest.
+    return { slug: entry.slug, count: entry.count };
+  }
+  window.SFQ_BANK = { initialize: initialize, failInitialization: failInitialization, load: load, cachedInfo: cachedInfo, generation: function () { return generation; }, identity: function () { return ready && auth && auth.currentUser ? {uid: auth.currentUser.uid, key: accessKey} : null; } };
 })();
