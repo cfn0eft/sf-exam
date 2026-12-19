@@ -173,10 +173,10 @@
     return C.copy(pack.rows);
   }
   function mount() {
-    var target = document.getElementById('pg-home'); if (!target || !window.CERT_CONFIG || window.CERT_CONFIG.slug !== 'sales-cloud') return;
+    var target = document.getElementById('pg-mypage'); if (!target || !window.CERT_CONFIG || window.CERT_CONFIG.slug !== 'sales-cloud') return;
     var card = document.createElement('section'); card.className = 'card flight-card'; card.hidden = true; card.setAttribute('aria-labelledby', 'flight-title');
     card.innerHTML = '<h2 id="flight-title">✈ 機内学習</h2><p class="flight-help">' + (offline ? '通信なしで問題・解説・模試を使えます。出題設定で全問題やJPN79などの出典を選べます。通信が戻ったらオンライン画面へ戻ると履歴を同期します。' : '出発前にセールスコンサルタントの全問題を保存すると、72時間、通信なしでアプリを開き直して勉強できます。ホーム画面へ追加する場合は、追加後のアプリ内でログインして保存してください。') + '</p><p id="flight-status" role="status" aria-live="polite">保存状態を確認しています…</p><div class="flight-actions">' + (offline ? '<a class="btn bp" href="' + onlineURL + '">オンライン画面へ戻る・履歴を同期</a>' : '<button class="btn bp" id="flight-save" type="button">セールスの全問題を機内用に保存</button><a class="btn bg" id="flight-open" hidden href="' + offlineURL + '">機内学習を開く</a><button class="btn bg" id="flight-remove" hidden type="button">保存データを削除</button>') + '</div>';
-    target.insertBefore(card, target.firstChild);
+    target.appendChild(card);
     if (offline) { card.hidden = !C.validLease(pack, uid(), Date.now()); var title = document.getElementById('topbar-title'); if (title) title.textContent = 'Agentforce Sales · 機内'; }
     else {
       document.getElementById('flight-save').onclick = prepare; document.getElementById('flight-remove').onclick = function () { revoke().catch(function (e) { status(e.message, true); }); };

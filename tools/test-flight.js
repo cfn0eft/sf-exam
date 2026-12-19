@@ -26,7 +26,7 @@ async function main(){
   const factory=new IDBFactory(),p={...lease,scope:'all',createdAt:Date.now()-100,expiresAt:Date.now()+3600000};
   await new Promise((resolve,reject)=>{const r=factory.open('sfq-flight-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('saved');r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,tx=db.transaction('saved','readwrite');tx.objectStore('saved').put(p,'pack');tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>reject(tx.error)}});
   let resume;const delayed={open(...args){const r=factory.open(...args),outer={};r.onsuccess=()=>{outer.result=r.result;resume=()=>outer.onsuccess();};return outer;}};
-  const nodes=Object.fromEntries(['pg-home','flight-status','flight-save','flight-open','flight-remove'].map(k=>[k,{hidden:true,textContent:'',setAttribute(){},insertBefore(){}}]));
+  const nodes=Object.fromEntries(['pg-mypage','flight-status','flight-save','flight-open','flight-remove'].map(k=>[k,{hidden:true,textContent:'',setAttribute(){},appendChild(){}}]));
   const document={currentScript:{src:'https://example.test/sf-exam/flight.js?v=223'},readyState:'complete',getElementById:k=>nodes[k]||null,createElement:()=>({setAttribute(){}})};
   const s=setup({'sfq-flight-uid':'u'},{CERT_CONFIG:{slug:'sales-cloud'},SFQ_PROGRESS_READY:false,SFQ_IS_ADMIN:false},{document,indexedDB:delayed});
   async function until(check){for(let i=0;i<100&&!check();i++)await new Promise(r=>setTimeout(r,5));assert(check(),'Asynchronous saved-state check did not finish');}
