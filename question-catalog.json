@@ -9483,8 +9483,8 @@
     ]
   },
   "sales-cloud": {
-    "count": 269,
-    "sha256": "58e98cc535657436d63831c7b8a356cce9184b04333386d7790b72e8c2a5e0f4",
+    "count": 500,
+    "sha256": "6bc7aa0e6940a4df5fab380e7b97aad98962cde3cec90e54d7428fe4d30ceba9",
     "items": [
       {
         "id": 1,
@@ -11067,6 +11067,1161 @@
         "tags": [
           "JPN79"
         ]
+      },
+      {
+        "id": 293,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 294,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 295,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 296,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 297,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 298,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 299,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 300,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 301,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 302,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 303,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 304,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 305,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 306,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 307,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 308,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 309,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 310,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 311,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 312,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 313,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 314,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 315,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 316,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 317,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 318,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 319,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 320,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 321,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 322,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 323,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 324,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 325,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 326,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 327,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 328,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 329,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 330,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 331,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 332,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 333,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 334,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 335,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 336,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 337,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 338,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 339,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 340,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 341,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 342,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 343,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 344,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 345,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 346,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 347,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 348,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 349,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 350,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 351,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 352,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 353,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 354,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 355,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 356,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 357,
+        "domain": "strat",
+        "source": "gen"
+      },
+      {
+        "id": 358,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 359,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 360,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 361,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 362,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 363,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 364,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 365,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 366,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 367,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 368,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 369,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 370,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 371,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 372,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 373,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 374,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 375,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 376,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 377,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 378,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 379,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 380,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 381,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 382,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 383,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 384,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 385,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 386,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 387,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 388,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 389,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 390,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 391,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 392,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 393,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 394,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 395,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 396,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 397,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 398,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 399,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 400,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 401,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 402,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 403,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 404,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 405,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 406,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 407,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 408,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 409,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 410,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 411,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 412,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 413,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 414,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 415,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 416,
+        "domain": "life",
+        "source": "gen"
+      },
+      {
+        "id": 417,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 418,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 419,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 420,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 421,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 422,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 423,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 424,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 425,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 426,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 427,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 428,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 429,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 430,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 431,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 432,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 433,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 434,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 435,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 436,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 437,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 438,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 439,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 440,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 441,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 442,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 443,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 444,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 445,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 446,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 447,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 448,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 449,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 450,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 451,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 452,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 453,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 454,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 455,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 456,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 457,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 458,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 459,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 460,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 461,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 462,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 463,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 464,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 465,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 466,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 467,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 468,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 469,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 470,
+        "domain": "data",
+        "source": "gen"
+      },
+      {
+        "id": 471,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 472,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 473,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 474,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 475,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 476,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 477,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 478,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 479,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 480,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 481,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 482,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 483,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 484,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 485,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 486,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 487,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 488,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 489,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 490,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 491,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 492,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 493,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 494,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 495,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 496,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 497,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 498,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 499,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 500,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 501,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 502,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 503,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 504,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 505,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 506,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 507,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 508,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 509,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 510,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 511,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 512,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 513,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 514,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 515,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 516,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 517,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 518,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 519,
+        "domain": "ai",
+        "source": "gen"
+      },
+      {
+        "id": 520,
+        "domain": "app",
+        "source": "gen"
+      },
+      {
+        "id": 521,
+        "domain": "app",
+        "source": "gen"
+      },
+      {
+        "id": 522,
+        "domain": "app",
+        "source": "gen"
+      },
+      {
+        "id": 523,
+        "domain": "app",
+        "source": "gen"
       }
     ]
   },

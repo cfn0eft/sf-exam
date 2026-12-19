@@ -9,8 +9,8 @@
 ![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-no_framework-F7DF1E?logo=javascript&logoColor=black)
 ![Authentication](https://img.shields.io/badge/問題配信-認証必須-5A0FC8)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth_+_Firestore-FFCA28?logo=firebase&logoColor=black)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-deployed-224?logo=github)
-![Questions](https://img.shields.io/badge/総問題数-2656-1f6feb)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-deployed-226?logo=github)
+![Questions](https://img.shields.io/badge/総問題数-2943-1f6feb)
 ![Static Site](https://img.shields.io/badge/site-static-success)
 
 </div>
@@ -80,7 +80,7 @@ Sharing and Visibilityに提供資料74問を新しい出典タグ「JPN74」で
 | **Salesforce 認定 Platform アプリケーションビルダー** | Plat-Admn-202 | **445 問** | 5 分野 | 83 語 | 10 本 | 73% |
 | **Salesforce 認定 Platform デベロッパー** | Plat-Dev-201 | **522 問** | 4 分野 | 75 語 | 19 本 | 68% |
 | **Salesforce 認定 Agentforce Specialist** | AI-201 | **365 問** | 6 分野 | 26 語 | — | 72% |
-| **Salesforce 認定 Agentforce Sales コンサルタント**<br><sub>旧 Sales Cloud コンサルタント</sub> | — | **269 問** | 5 分野 | 97 語 | 8本（32枚） | 73% |
+| **Salesforce 認定 Agentforce Sales コンサルタント**<br><sub>旧 Sales Cloud コンサルタント</sub> | — | **500 問** | 5 分野 | 97 語 | 8本（32枚） | 73% |
 | **Salesforce 認定 Agentforce Service コンサルタント**<br><sub>旧 Service Cloud コンサルタント</sub> | Service-Con-201 | **200 問** | 8 分野 | 75 語 | — | 78% |
 | **Salesforce 認定 Experience Cloud コンサルタント** | EX-Con-101 | **200 問** | 8 分野 | 68 語 | — | 65% |
 | **Salesforce 認定 Sharing and Visibility アーキテクト** | Plat-Arch-205 | **274 問** | 4 分野 | 54 語 | — | 58% |
@@ -377,3 +377,8 @@ adminのホームには、この端末の通常キャッシュに残っている
 ## Sales Cloud 教材（v224）
 
 用語97語（既存67＋追加30）、Sales Cloud図14点（8点追加）、授業8本32スライド、比較表17枚、直前まとめ12本、設定マップ13本。顧客・人物・案件、価格表と見積、数値で読む予測、アクセス3層、重複管理、テリトリー、営業AIを具体例と自己確認で学ぶ。既存用語2件の問題参照配列を補完し、教科書一覧の描画を修復。学習履歴キー・問題269問・JPN79タグ79件・機内学習のadmin制限を保持。アプリのお知らせ・broadcast・個別通知は追加しない。
+
+
+## Sales Cloud問題構成（v226）
+
+全500問。導入戦略125問（25%）、製品知識120問（24%）、営業ライフサイクル100問（20%）、データ90問（18%）、AI65問（13%）。既存269問を維持し、公式資料に基づく独自練習問題231問を生成で追加。60問模試は15/14/12/11/8問へ整数化する。JPN79の79問や他の出典を選ぶ場合は別の母集団になり、全体の比率を使う際は「すべて」を選ぶ。機内用の古い保存を500問へ更新するにはオンラインで保存し直す。お知らせは追加しない。

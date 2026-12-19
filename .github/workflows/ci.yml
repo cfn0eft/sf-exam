@@ -21,6 +21,8 @@ jobs:
         run: node tools/validate-data.js
       - name: エンジン スモークテスト
         run: node tools/test-engine.js
+      - name: Sales Cloudの公式比率と模試抽出を検証
+        run: node tools/test-sales-blueprint.js
       - name: クラウド同期 集計ロジック スモークテスト
         run: node tools/test-cloud-sync.js
       - name: 資格の利用許可と取得順のテスト
