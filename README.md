@@ -9,7 +9,7 @@
 ![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-no_framework-F7DF1E?logo=javascript&logoColor=black)
 ![Authentication](https://img.shields.io/badge/問題配信-認証必須-5A0FC8)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth_+_Firestore-FFCA28?logo=firebase&logoColor=black)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-deployed-222?logo=github)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-deployed-224?logo=github)
 ![Questions](https://img.shields.io/badge/総問題数-2656-1f6feb)
 ![Static Site](https://img.shields.io/badge/site-static-success)
 
@@ -80,7 +80,7 @@ Sharing and Visibilityに提供資料74問を新しい出典タグ「JPN74」で
 | **Salesforce 認定 Platform アプリケーションビルダー** | Plat-Admn-202 | **445 問** | 5 分野 | 83 語 | 10 本 | 73% |
 | **Salesforce 認定 Platform デベロッパー** | Plat-Dev-201 | **522 問** | 4 分野 | 75 語 | 19 本 | 68% |
 | **Salesforce 認定 Agentforce Specialist** | AI-201 | **365 問** | 6 分野 | 26 語 | — | 72% |
-| **Salesforce 認定 Agentforce Sales コンサルタント**<br><sub>旧 Sales Cloud コンサルタント</sub> | Sales-Con-201 | **213 問** | 5 分野 | 67 語 | — | 73% |
+| **Salesforce 認定 Agentforce Sales コンサルタント**<br><sub>旧 Sales Cloud コンサルタント</sub> | — | **269 問** | 5 分野 | 97 語 | 8本（32枚） | 73% |
 | **Salesforce 認定 Agentforce Service コンサルタント**<br><sub>旧 Service Cloud コンサルタント</sub> | Service-Con-201 | **200 問** | 8 分野 | 75 語 | — | 78% |
 | **Salesforce 認定 Experience Cloud コンサルタント** | EX-Con-101 | **200 問** | 8 分野 | 68 語 | — | 65% |
 | **Salesforce 認定 Sharing and Visibility アーキテクト** | Plat-Arch-205 | **274 問** | 4 分野 | 54 語 | — | 58% |
@@ -179,7 +179,7 @@ Experienceの第22弾では184問・67用語へ更新し、既存11問を修正�
 各資格とも「出典」フィルタで、タイソンブログ由来・jpnshiken 由来・AI 生成の問題を**複数選択**で切り替えられます。
 
 > **「授業」列**は、スライド形式で順に学ぶ「イチから授業」（`data/lessons.json`）の本数です。
-> `—` の 5 資格（Agentforce / Sales Cloud / Service Cloud / Experience Cloud / Sharing and Visibility）は
+> `—` の 4 資格（Agentforce / Service Cloud / Experience Cloud / Sharing and Visibility）は
 > **授業コンテンツが未整備**で、ホームの授業導線も表示されません。問題・教科書・用語帳・比較表・模試は全 8 資格で利用できます。
 
 ---
@@ -367,3 +367,8 @@ Sales Cloud（Agentforce Sales）は269問。JPN79タグで、2025-07-11版79問
 一般アカウントには機内学習の入口を表示せず、専門資格の利用許可があっても保存・起動・機内履歴同期はできません。admin限定への変更前に保存した機内用データは新版で無効となるため、adminもオンラインで保存し直してください。通常のオンライン学習は従来どおりです。
 
 機内用の保存には現在登録されているセールスコンサルタント全269問を含みます。出題設定で「すべて」やJPN79の79問などを選択でき、オフラインの再読込後も出典の選択を保持します。既存のadmin用JPN79保存は有効期限内なら継続利用でき、全問題へ切り替える場合はオンラインで保存し直してください。
+
+
+## Sales Cloud 教材（v224）
+
+用語97語（既存67＋追加30）、Sales Cloud図14点（8点追加）、授業8本32スライド、比較表17枚、直前まとめ12本、設定マップ13本。顧客・人物・案件、価格表と見積、数値で読む予測、アクセス3層、重複管理、テリトリー、営業AIを具体例と自己確認で学ぶ。既存用語2件の問題参照配列を補完し、教科書一覧の描画を修復。学習履歴キー・問題269問・JPN79タグ79件・機内学習のadmin制限を保持。アプリのお知らせ・broadcast・個別通知は追加しない。

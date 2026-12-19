@@ -96,7 +96,8 @@
         "examPoints": [
           "研修などの**範囲（誰に・どこまで）＝Scope セクション**",
           "**進め方（どのように）＝Approach セクション**（id181）"
-        ]
+        ],
+        "questions": []
       },
       {
         "title": "運営委員会（ステアリングコミッティ）",
@@ -151,6 +152,32 @@
         "questions": [
           3
         ]
+      },
+      {
+        "title": "受入テスト",
+        "jaName": "受入テスト",
+        "enName": "User Acceptance Testing / UAT",
+        "definition": "利用者が業務シナリオに沿って、合意した要件を満たすか確認する工程。",
+        "examPoints": [
+          "**具体例**：新規営業と更新営業の利用者が、それぞれ商談作成から見積まで試す。",
+          "**見分け方**：設定担当者の単体確認だけで業務受入が完了するとは判断しない。権限の異なる利用者も含める。",
+          "教科書の用語詳細から公式資料を確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/user-acceptance-testing-video/learn-about-user-acceptance-testing)"
+        ],
+        "questions": []
+      },
+      {
+        "title": "KPIの基準値と目標値",
+        "jaName": "KPIの基準値と目標値",
+        "enName": "KPI Baseline and Target",
+        "definition": "改善前の実績と、達成したい指標を同じ定義で比較するための基準。",
+        "examPoints": [
+          "**具体例**：導入前の案件更新率60%に対し、対象者と計算期間を固定して90%を目標にする。",
+          "**見分け方**：ログイン数の増加だけで営業成果が改善したとは言えない。定着指標と受注率などの成果指標を分ける。",
+          "教科書の用語詳細から公式資料を確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/projects/customize-a-sales-path-for-your-team/customize-a-sales-path)"
+        ],
+        "questions": []
       }
     ]
   },
@@ -283,6 +310,33 @@
         "questions": [
           22
         ]
+      },
+      {
+        "title": "リードの適格性判断",
+        "jaName": "リードの適格性判断",
+        "enName": "Lead Qualification",
+        "definition": "見込み客の課題や購入可能性などを確かめ、営業が追う対象か判断すること。",
+        "examPoints": [
+          "**具体例**：問い合わせ件数だけを増やさず、対象顧客か、時期や課題が確認できたかを判断する。",
+          "**見分け方**：資格判定の基準は業務ごとに合意する。すべての新規リードをすぐ商談へ変換するとは限らない。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/create-and-convert-leads-lightning)"
+        ],
+        "questions": [],
+        "fig": "lead-conversion"
+      },
+      {
+        "title": "キャンペーンメンバーの状況",
+        "jaName": "キャンペーンメンバーの状況",
+        "enName": "Campaign Member Status",
+        "definition": "キャンペーンに参加するリードや取引先責任者の反応状況を表す。",
+        "examPoints": [
+          "**具体例**：セミナーの招待済・登録済・参加済を区別し、反応を測定する。",
+          "**見分け方**：メンバーの反応、商談の受注、キャンペーンへの売上帰属はそれぞれ別の指標。",
+          "教科書の用語詳細から公式資料を確認できる。",
+          "[公式資料](https://help.salesforce.com/s/articleView?id=000321540&language=en_US&type=1)"
+        ],
+        "questions": []
       }
     ]
   },
@@ -311,12 +365,15 @@
         "definition": "商談で利用可能なステージの集合を定義し、**レコードタイプ** に紐付けて表示するステージを制御する仕組み。",
         "examPoints": [
           "事業ライン別にステージを出し分ける＝**レコードタイプ＋セールスプロセス**（例：3事業＝3レコードタイプ＋3販売プロセス＋1セットのステージ）（id117）",
-          "金額で使えるステージ集合を分ける場合、対応する販売プロセス/レコードタイプを用意し、作成時と金額変更時にFlow等で再評価"
+          "金額で使えるステージ集合を分ける場合、対応する販売プロセス/レコードタイプを用意し、作成時と金額変更時にFlow等で再評価",
+          "**具体例と注意**：新規契約は調査→提案→交渉、更新は更新確認→条件合意のように、使える商談ステージを業務ごとに選ぶ。レコードタイプに関連付け、パスには入力の目安を示す。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/projects/customize-a-sales-path-for-your-team/customize-a-sales-path)"
         ],
         "questions": [
           117,
           130
-        ]
+        ],
+        "fig": "process-design"
       },
       {
         "title": "パス",
@@ -325,12 +382,15 @@
         "definition": "商談などの各ステージを可視化し、ステージごとにガイドライン・サポート資料・コーチングのヒント・主要項目をレコード上に表示する機能。プロセスの順守と新人の早期戦力化を支援する。",
         "examPoints": [
           "各ステージのガイド・資料・コーチングのヒント＝**パス**（id8）",
-          "パスの「主要項目」は入力を**強制しない**ガイド。必須化は[入力規則](term:入力規則（検証ルール）)や必須項目と併用（id21, 182）"
+          "パスの「主要項目」は入力を**強制しない**ガイド。必須化は[入力規則](term:入力規則（検証ルール）)や必須項目と併用（id21, 182）",
+          "**具体例と注意**：提案ステージで予算・決裁者の確認を促す。パスのガイダンスを表示しても、その条件が保存時に自動で強制されるわけではない。必要なら入力規則などを設計する。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/projects/customize-a-sales-path-for-your-team/customize-a-sales-path)"
         ],
         "questions": [
           8,
           21
-        ]
+        ],
+        "fig": "process-design"
       },
       {
         "title": "予測カテゴリ",
@@ -389,13 +449,16 @@
         "definition": "取引先（と関連する商談・ケース）へのアクセスをメンバーに付与する機能。既定取引先チームを設定すると、担当外のユーザー（例：セールスエンジニア）へ自動でアクセス付与できる。",
         "examPoints": [
           "**取引先＋関連商談・ケース**へのアクセス（[商談チーム](term:商談チーム)は商談単位）（id138, 185）",
-          "アクセスレベルをオブジェクト別に指定でき、非公開活動は非公開のまま保てる（GDPR の最小権限に適合）（id151, 185）"
+          "アクセスレベルをオブジェクト別に指定でき、非公開活動は非公開のまま保てる（GDPR の最小権限に適合）（id151, 185）",
+          "**具体例と注意**：顧客を継続的に支援する担当者をまとめる。特定商談だけの協力者は商談チーム、売上への貢献配分は商談分割と使い分ける。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/sell-as-a-team-and-split-the-credit)"
         ],
         "questions": [
           138,
           151,
           185
-        ]
+        ],
+        "fig": "team-split"
       },
       {
         "title": "Kanban ビュー",
@@ -422,6 +485,75 @@
           101,
           139
         ]
+      },
+      {
+        "title": "商談",
+        "jaName": "商談",
+        "enName": "Opportunity",
+        "definition": "顧客との具体的な販売案件。金額、完了予定日、ステージなどを持ち、営業活動と予測の基礎になる。",
+        "examPoints": [
+          "**具体例**：鹿児島商事への初回導入と翌年の追加導入は、同じ取引先に別商談として記録する。",
+          "**見分け方**：取引先は継続する顧客、商談は期限と売上見込みを持つ案件。リード変換を経ず直接作成することもできる。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/create-and-convert-leads-lightning)"
+        ],
+        "questions": [],
+        "fig": "data-model"
+      },
+      {
+        "title": "レコードタイプ",
+        "jaName": "レコードタイプ",
+        "enName": "Record Type",
+        "definition": "同じオブジェクトで業務ごとの選択肢やページレイアウト、商談のセールスプロセスなどを分ける設定。",
+        "examPoints": [
+          "**具体例**：新規契約用と更新用で、利用するステージと画面を分ける。",
+          "**見分け方**：レコードタイプを分けただけでレコードの閲覧権限が分かれるわけではない。アクセス設計は別に行う。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/projects/customize-a-sales-path-for-your-team/customize-a-sales-path)"
+        ],
+        "questions": [],
+        "fig": "process-design"
+      },
+      {
+        "title": "完了予定日",
+        "jaName": "完了予定日",
+        "enName": "Close Date",
+        "definition": "商談が成立または終了すると見込む日付。対象期間を絞る予測やパイプライン分析に使う。",
+        "examPoints": [
+          "**具体例**：12月予定の案件が1月へ延期されたら、対象月のパイプラインも見直す。",
+          "**見分け方**：受注確度と日付を混同しない。金額だけ正しくても完了予定日が古いと期間別の予測を誤る。",
+          "教科書の用語詳細から公式資料を確認できる。",
+          "[公式資料](https://help.salesforce.com/s/articleView?id=opp_fields.htm&language=en_US&type=5)"
+        ],
+        "questions": []
+      },
+      {
+        "title": "商談の確度",
+        "jaName": "商談の確度",
+        "enName": "Probability",
+        "definition": "商談が成立する見込みを百分率で表す値。ステージの既定値と、実際の案件の判断を区別する。",
+        "examPoints": [
+          "**具体例**：100万円の商談、確度40%なら期待収益は40万円という計算例になる。",
+          "**見分け方**：金額×確度で求める期待収益と、予測カテゴリ別の集計は異なる。確度40%だからCommit40万円とはならない。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://help.salesforce.com/s/articleView?id=opp_fields.htm&language=en_US&type=5)"
+        ],
+        "questions": [],
+        "fig": "forecast-rollup"
+      },
+      {
+        "title": "商談商品の分割",
+        "jaName": "商談商品の分割",
+        "enName": "Opportunity Product Splits",
+        "definition": "商談全体より細かく、商品明細ごとに担当者の売上貢献を配分する仕組み。",
+        "examPoints": [
+          "**具体例**：同じ商談でも、ライセンスと研修で貢献したメンバーが異なる場合に使い分ける。",
+          "**見分け方**：収益型は合計100%、重複型は100%超を許す。単なる商品カテゴリ別集計とは違う。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/sell-as-a-team-and-split-the-credit)"
+        ],
+        "questions": [],
+        "fig": "team-split"
       }
     ]
   },
@@ -449,12 +581,15 @@
         "definition": "予測の測定軸を定義する構成。商談金額・商品ファミリ・[商談分割](term:商談分割)・収益／数量など、目的に応じた予測タイプを作成・有効化する。複数を有効化できる。",
         "examPoints": [
           "製品グループ別の予測金額を出す＝**製品ファミリ別の予測タイプ**（id111）",
-          "予測タイプは対象オブジェクトや金額・数量などの測定軸を定義する。ステージの違いとタイプの違いを混同しない（id1）"
+          "予測タイプは対象オブジェクトや金額・数量などの測定軸を定義する。ステージの違いとタイプの違いを混同しない（id1）",
+          "**具体例と注意**：同じ商談でも金額を合計する予測と数量を合計する予測を分ける。集計対象・日付・階層・フィルターを先に確認し、カテゴリ名だけで判断しない。",
+          "[公式資料](https://help.salesforce.com/s/articleView?id=forecasts3_cumulative_columns_overview.htm&language=en_US&type=0)"
         ],
         "questions": [
           1,
           111
-        ]
+        ],
+        "fig": "forecast-rollup"
       },
       {
         "title": "フォーキャスト階層／予測マネージャー",
@@ -494,6 +629,47 @@
         "questions": [
           60
         ]
+      },
+      {
+        "title": "パイプライン",
+        "jaName": "パイプライン",
+        "enName": "Sales Pipeline",
+        "definition": "現在進行中の商談の集合。案件の件数、金額、ステージ、予定時期などから営業の状況を捉える。",
+        "examPoints": [
+          "**具体例**：今四半期に完了予定の未完了商談を集め、停滞や不足を確認する。",
+          "**見分け方**：一般的な営業パイプラインと、予測カテゴリ名のPipelineは範囲が同じとは限らない。画面と集計定義を確認する。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://help.salesforce.com/s/articleView?id=forecasts3_cumulative_columns_overview.htm&language=en_US&type=0)"
+        ],
+        "questions": [],
+        "fig": "forecast-rollup"
+      },
+      {
+        "title": "単一カテゴリ集計／累積集計",
+        "jaName": "単一カテゴリ集計／累積集計",
+        "enName": "Single Category / Cumulative Rollups",
+        "definition": "単一カテゴリは各分類だけ、累積は定義された複数カテゴリを合計する予測の表示方式。",
+        "examPoints": [
+          "**具体例**：Pipeline10、Best Case20、Commit30、Closed40なら、累積Commitは70、累積Best Caseは90。",
+          "**見分け方**：この例はMost Likelyなし・調整なし。Open Pipelineは60でClosedを含まない。列同士を足すと重複計上する。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://help.salesforce.com/s/articleView?id=forecasts3_cumulative_columns_overview.htm&language=en_US&type=0)"
+        ],
+        "questions": [],
+        "fig": "forecast-rollup"
+      },
+      {
+        "title": "予測調整",
+        "jaName": "予測調整",
+        "enName": "Forecast Adjustment",
+        "definition": "担当者やマネージャーが、集計された予測に自分の判断を反映する仕組み。",
+        "examPoints": [
+          "**具体例**：大口案件の遅延リスクを判断し、対象期間の予測を調整する。",
+          "**見分け方**：予測調整と商談そのものの金額・ステージの修正は別操作。調整権限や利用可能な予測タイプも確認する。",
+          "教科書の用語詳細から公式資料を確認できる。",
+          "[公式資料](https://help.salesforce.com/s/articleView?id=sf.forecasts3_adjusting_forecasts.htm&language=en_US&type=5)"
+        ],
+        "questions": []
       }
     ]
   },
@@ -539,7 +715,8 @@
         "examPoints": [
           "**リスト価格＝価格表ごとの定価／販売価格＝商談上の実売価格**（上書き可）",
           "同じ商品でも価格表が違えばリスト価格を変えられる"
-        ]
+        ],
+        "questions": []
       },
       {
         "title": "収益スケジュール",
@@ -561,12 +738,15 @@
         "definition": "標準見積は商談に複数作成でき、同期対象は1件だけ。Synced Quoteで対象を確認する。同期されていることは契約上の承認・顧客提示の有効性まで意味しない。標準の見積/商談項目・商品の対応を使い、カスタム項目等まで無条件に同期するものではない。",
         "examPoints": [
           "Synced Quoteは現在の同期対象。最新更新日時やChatterフォローだけでは識別できない",
-          "見積と商談の金額不一致は**同期**で解消する（id172）"
+          "見積と商談の金額不一致は**同期**で解消する（id172）",
+          "**具体例と注意**：標準見積は1商談に複数作成できるが、同時に同期できるのは1件。見積の総数と同期先の数を混同しない。商談・見積の明細が同期されるので、切替前に対象を確認する。",
+          "[公式資料](https://help.salesforce.com/s/articleView?id=sf.sales_core_turn_opptys_into_deals.htm&language=en_US&type=5)"
         ],
         "questions": [
           172,
           173
-        ]
+        ],
+        "fig": "quote-sync"
       },
       {
         "title": "注文／削減注文",
@@ -594,6 +774,47 @@
         "questions": [
           92
         ]
+      },
+      {
+        "title": "商談商品",
+        "jaName": "商談商品",
+        "enName": "Opportunity Product / OpportunityLineItem",
+        "definition": "商談で販売する商品の明細。価格表エントリをもとに、数量や販売価格を記録する。",
+        "examPoints": [
+          "**具体例**：研修サービスを数量3、販売価格8万円で追加すれば、その明細の金額は24万円。",
+          "**見分け方**：商品マスタを作っただけでは商談明細は増えない。商品、価格表の価格、案件内の明細を区別する。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://help.salesforce.com/s/articleView?id=000266912&language=en_US&type=1)"
+        ],
+        "questions": [],
+        "fig": "quote-sync"
+      },
+      {
+        "title": "見積品目",
+        "jaName": "見積品目",
+        "enName": "Quote Line Item",
+        "definition": "見積に含める商品の明細。数量や販売価格を提案内容として管理する。",
+        "examPoints": [
+          "**具体例**：同じ商談に基本案と追加サポート案の見積を作り、提案内容を分ける。",
+          "**見分け方**：ここで扱うのは標準見積。CPQやRevenue Cloud固有の設定や自動計算を標準機能と混同しない。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://help.salesforce.com/s/articleView?id=sf.sales_core_turn_opptys_into_deals.htm&language=en_US&type=5)"
+        ],
+        "questions": [],
+        "fig": "quote-sync"
+      },
+      {
+        "title": "契約",
+        "jaName": "契約",
+        "enName": "Contract",
+        "definition": "顧客との合意条件や期間などを管理するレコード。販売案件や注文とは目的が異なる。",
+        "examPoints": [
+          "**具体例**：年間の取引条件を契約、今回発注された商品と数量を注文として記録する。",
+          "**見分け方**：商談が受注になれば契約・注文・資産がすべて自動生成される、とは限らない。必要な自動化を確認する。",
+          "教科書の用語詳細から公式資料を確認できる。",
+          "[公式資料](https://help.salesforce.com/s/articleView?id=sf.sales_core_turn_opptys_into_deals.htm&language=en_US&type=5)"
+        ],
+        "questions": []
       }
     ]
   },
@@ -683,6 +904,34 @@
           115,
           157
         ]
+      },
+      {
+        "title": "取引先",
+        "jaName": "取引先",
+        "enName": "Account",
+        "definition": "法人顧客や組織との関係を管理する単位。ここではビジネス取引先を扱う。",
+        "examPoints": [
+          "**具体例**：鹿児島商事が取引先で、購入担当者の佐藤さんは取引先責任者。",
+          "**見分け方**：会社と担当者と案件を1件に混ぜない。個人顧客向けには個人取引先という別の運用もある。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/create-and-convert-leads-lightning)"
+        ],
+        "questions": [],
+        "fig": "data-model"
+      },
+      {
+        "title": "取引先責任者",
+        "jaName": "取引先責任者",
+        "enName": "Contact",
+        "definition": "取引先に関係する人物の連絡先。氏名、メール、役職などを管理する。",
+        "examPoints": [
+          "**具体例**：同じ会社に購買担当と情報システム担当を別々の取引先責任者として登録する。",
+          "**見分け方**：Contactの日本語名は取引先責任者だが、必ずしも決裁者とは限らない。商談での立場は取引先責任者の役割で表す。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/create-and-convert-leads-lightning)"
+        ],
+        "questions": [],
+        "fig": "data-model"
       }
     ]
   },
@@ -752,12 +1001,15 @@
         "definition": "重複の検出・ブロック・警告を行う仕組み。一致ルールが「何を重複とみなすか」を定義し、重複ルールが「検出時にどうするか」を決める。",
         "examPoints": [
           "**一致ルールは作成後に有効化（アクティブ化）しないと機能しない**。標準一致ルールは条件編集不可（id95）",
-          "リードと取引先責任者を横断照合する標準リード重複ルールで作成をブロック/警告（id153）"
+          "リードと取引先責任者を横断照合する標準リード重複ルールで作成をブロック/警告（id153）",
+          "**具体例と注意**：同じメールの候補を探すのが一致ルール、候補があったとき警告・保存制限を決めるのが重複ルール。既存重複の整理と新規流入の予防を分けて計画する。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/sales_admin_duplicate_management/sales_admin_duplicate_management_unit_1)"
         ],
         "questions": [
           95,
           153
-        ]
+        ],
+        "fig": "duplicate-flow"
       },
       {
         "title": "入力規則（検証ルール）",
@@ -822,12 +1074,15 @@
         "definition": "上位ロールが下位ロールの所有レコードを参照できる縦のアクセス継承。組織構造の表現とレコード可視性の拡張に使う。",
         "examPoints": [
           "1人が1万件超を所有する偏りは避ける。やむを得ない場合はロールなしを優先し、必須なら**最上位の独立した枝・子ロールなし**を推奨（id53）",
-          "OWD が非公開でも、ロール階層上位者は既定で下位のレコードにアクセスできる（id188）"
+          "OWD が非公開でも、ロール階層上位者は既定で下位のレコードにアクセスできる（id188）",
+          "**具体例と注意**：人の管理系統に沿う階層と、地域や商品で分ける営業担当範囲の階層を区別する。テリトリー予測の利用条件は組織設定と公式資料を確認する。",
+          "[公式資料](https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_implementing_territory_mgmt2_guide.pdf)"
         ],
         "questions": [
           53,
           188
-        ]
+        ],
+        "fig": "territory-model"
       },
       {
         "title": "組織の共有設定（OWD）",
@@ -837,12 +1092,15 @@
         "examPoints": [
           "取引先の存在確認だけなら**公開／参照のみ**で足りる。商談の基準を非公開にして、必要な例外だけ追加共有する（id163）",
           "OWD で特定グループだけにアクセスを限定する設定は存在しない（id76）",
-          "非公開でも商談チームによる参照共有を追加できる。1件の共有が同じ所有者の全商談へ広がるわけではない（id177）"
+          "非公開でも商談チームによる参照共有を追加できる。1件の共有が同じ所有者の全商談へ広がるわけではない（id177）",
+          "**具体例と注意**：他者所有のレコードに対する基準を決める。共有ルールやチームで必要なアクセスを追加しても、オブジェクト権限やFLSは別に満たす必要がある。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_records)"
         ],
         "questions": [
           163,
           177
-        ]
+        ],
+        "fig": "access-decision"
       },
       {
         "title": "共有ルール",
@@ -851,12 +1109,127 @@
         "definition": "OWD が制限的なオブジェクトに対し、所有者や条件をもとに公開グループ・ロール・テリトリーへアクセスを自動拡張するルール。",
         "examPoints": [
           "商談への追加アクセスには商談共有ルール等。Account共有やチームから関連商談へアクセスが付く構成もあるため、取引先共有が一律に無関係とはしない",
-          "リードの共有ルールは**変換後の取引先・商談には引き継がれない**（id188）"
+          "リードの共有ルールは**変換後の取引先・商談には引き継がれない**（id188）",
+          "**具体例と注意**：非公開の商談を一定条件で特定グループへ追加共有する。共有ルールを作って既存のアクセスを取り上げる、という設計にはしない。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_records)"
         ],
         "questions": [
           38,
           76
-        ]
+        ],
+        "fig": "access-decision"
+      },
+      {
+        "title": "オブジェクト権限",
+        "jaName": "オブジェクト権限",
+        "enName": "Object Permissions / CRUD",
+        "definition": "その種類のデータに対して作成・参照・編集・削除のどの操作を許すかを決める。",
+        "examPoints": [
+          "**具体例**：商談を共有されても、商談オブジェクトの参照権限がなければ閲覧できない。",
+          "**見分け方**：共有はレコードへのアクセス。オブジェクトや項目の権限を代わりに付与するものではない。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_records)"
+        ],
+        "questions": [],
+        "fig": "access-decision"
+      },
+      {
+        "title": "項目レベルセキュリティ",
+        "jaName": "項目レベルセキュリティ",
+        "enName": "Field-Level Security / FLS",
+        "definition": "項目を参照・編集できるかを制御する権限。画面の配置とは別に管理する。",
+        "examPoints": [
+          "**具体例**：商談レコードは見せるが、機密の原価項目は営業担当に見せない。",
+          "**見分け方**：ページレイアウトから外すだけで機密情報のアクセス制御が完了する、とは判断しない。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_records)"
+        ],
+        "questions": [],
+        "fig": "access-decision"
+      },
+      {
+        "title": "権限セット",
+        "jaName": "権限セット",
+        "enName": "Permission Set",
+        "definition": "ユーザーに必要な追加権限を割り当てる仕組み。業務ごとの権限付与に使う。",
+        "examPoints": [
+          "**具体例**：見積を扱う担当者だけに、必要な追加権限を付与する。",
+          "**見分け方**：権限セットでオブジェクト参照を付けても、共有が必要な非公開レコードまで自動で見えるわけではない。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/data_security/data_security_records)"
+        ],
+        "questions": [],
+        "fig": "access-decision"
+      },
+      {
+        "title": "一致ルール",
+        "jaName": "一致ルール",
+        "enName": "Matching Rule",
+        "definition": "どの項目をどの比較方式で照合し、同一候補とするかを定義する。",
+        "examPoints": [
+          "**具体例**：メールアドレスなどの照合で、既存の取引先責任者と同一候補を探す。",
+          "**見分け方**：一致ルールは検出の基準。警告するか保存を止めるかは重複ルールの役割。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/sales_admin_duplicate_management/sales_admin_duplicate_management_unit_1)"
+        ],
+        "questions": [],
+        "fig": "duplicate-flow"
+      },
+      {
+        "title": "重複ルール",
+        "jaName": "重複ルール",
+        "enName": "Duplicate Rule",
+        "definition": "一致ルールの結果を受け、重複候補に警告を出すか保存をブロックするかなどを決める。",
+        "examPoints": [
+          "**具体例**：リード登録時に同一候補を表示し、運用に応じて保存を許可または拒否する。",
+          "**見分け方**：重複の検出・抑止と、既存データのマージは別の作業。ルールの有効化だけで既存重複が消えるわけではない。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/sales_admin_duplicate_management/sales_admin_duplicate_management_unit_1)"
+        ],
+        "questions": [],
+        "fig": "duplicate-flow"
+      },
+      {
+        "title": "テリトリーモデル",
+        "jaName": "テリトリーモデル",
+        "enName": "Territory Model",
+        "definition": "地域や製品などに応じて営業担当範囲と階層を整理するモデル。計画中・有効・アーカイブを区別する。",
+        "examPoints": [
+          "**具体例**：次年度の地域担当案を計画モデルで検討してから有効化する。",
+          "**見分け方**：テリトリー階層と人事上のロール階層は別。担当範囲と管理職への集計を同一視しない。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_implementing_territory_mgmt2_guide.pdf)"
+        ],
+        "questions": [],
+        "fig": "territory-model"
+      },
+      {
+        "title": "テリトリー割り当てルール",
+        "jaName": "テリトリー割り当てルール",
+        "enName": "Territory Assignment Rule",
+        "definition": "取引先の条件をもとに、テリトリーへの割り当てを行うルール。",
+        "examPoints": [
+          "**具体例**：都道府県などの条件で取引先の担当地域を分類する。",
+          "**見分け方**：取引先の割り当てと、商談のテリトリー割り当ては区別する。前者を設定すれば後者も必ず同じになるとは断定しない。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_implementing_territory_mgmt2_guide.pdf)"
+        ],
+        "questions": [],
+        "fig": "territory-model"
+      },
+      {
+        "title": "Upsert",
+        "jaName": "Upsert",
+        "enName": "Update or Insert",
+        "definition": "識別子に一致する既存データを更新し、該当しなければ新規挿入する操作。",
+        "examPoints": [
+          "**具体例**：旧システムの顧客番号を外部IDにして、同じ顧客を繰り返し取り込む際の識別に使う。",
+          "**見分け方**：外部IDの設計、参照関係、同じ値の重複を事前に確認する。Upsertだけで全種類の業務重複を解消できるわけではない。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://developer.salesforce.com/docs/platform/api-rest/guide/dome-upsert.html)"
+        ],
+        "questions": [],
+        "fig": "duplicate-flow"
       }
     ]
   },
@@ -950,11 +1323,13 @@
         "jaName": "生成AI",
         "enName": "Generative AI",
         "definition": "業務データを文脈として、営業メールの下書きや通話に関する回答などを作成するAI機能群。生成結果の事実確認と安全性の確認が必要。",
-        "fig": "predictive-vs-generative",
+        "fig": "trusted-ai",
         "examPoints": [
           "Sales Emailsは対象者などのCRM情報で文章をグラウンディングする（id208）。",
           "外部に送信する前に正確性と安全性を確認する（id209）。",
-          "Call Explorerは通話トランスクリプトに基づき回答し、対象レコードへの参照権も必要（id210・211）。"
+          "Call Explorerは通話トランスクリプトに基づき回答し、対象レコードへの参照権も必要（id210・211）。",
+          "**具体例と注意**：生成したメールの金額や条件を元データと照合する。スコアを出す予測AIと、文章を作る生成AIでは成果物と検証方法が違う。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/follow-the-prompt-journey)"
         ],
         "questions": [
           208,
@@ -976,6 +1351,76 @@
           27,
           85
         ]
+      },
+      {
+        "title": "グラウンディング",
+        "jaName": "グラウンディング",
+        "enName": "Grounding",
+        "definition": "生成AIへの指示に、業務に関係するデータや文脈を加えて回答の関連性を高めること。",
+        "examPoints": [
+          "**具体例**：商談要約に、その商談の項目や関連する業務情報を利用する。",
+          "**見分け方**：グラウンディングしても誤りがなくなる保証はない。参照データの品質とアクセス権を確認する。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/follow-the-prompt-journey)"
+        ],
+        "questions": [],
+        "fig": "trusted-ai"
+      },
+      {
+        "title": "プロンプトテンプレート",
+        "jaName": "プロンプトテンプレート",
+        "enName": "Prompt Template",
+        "definition": "生成AIに依頼する内容を再利用できる形に定義するもの。実行時に必要な文脈を加える。",
+        "examPoints": [
+          "**具体例**：担当者ごとに一から指示を書かず、顧客向けメールのたたき台を共通の方針で生成する。",
+          "**見分け方**：テンプレートはAIへの指示。営業手順を示すパスや、操作を実行するフローとは役割が異なる。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/follow-the-prompt-journey)"
+        ],
+        "questions": [],
+        "fig": "trusted-ai"
+      },
+      {
+        "title": "Einstein Trust Layer",
+        "jaName": "Einstein Trust Layer",
+        "enName": "Einstein Trust Layer",
+        "definition": "Salesforceの生成AI利用に対する保護機能の仕組み。安全なデータ取得や外部LLMでの保持制御などを扱う。",
+        "examPoints": [
+          "**具体例**：AIに渡す業務データ、利用権限、生成後の確認をセットで設計する。",
+          "**見分け方**：すべての利用形態で同じマスキングが動くとは限らない。Agentforceのエージェントではデータマスキングが無効である点を公式仕様で確認する。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://help.salesforce.com/s/articleView?id=ai.agent_trust_data_masking.htm&language=en_US)"
+        ],
+        "questions": [],
+        "fig": "trusted-ai"
+      },
+      {
+        "title": "ゼロデータ保持",
+        "jaName": "ゼロデータ保持",
+        "enName": "Zero Data Retention",
+        "definition": "外部LLMプロバイダーがプロンプトや応答を保持・学習利用しないという保護方針。",
+        "examPoints": [
+          "**具体例**：外部モデルでの保持と、Salesforce内で監査に使う記録を分けて考える。",
+          "**見分け方**：Salesforce内の監査ログまで存在しない、またはデータが一切処理されないという意味ではない。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/follow-the-prompt-journey)"
+        ],
+        "questions": [],
+        "fig": "trusted-ai"
+      },
+      {
+        "title": "人による確認",
+        "jaName": "人による確認",
+        "enName": "Human Review / Human in the Loop",
+        "definition": "AIの出力を業務判断や顧客向けの送信に使う前に、担当者が内容を検証すること。",
+        "examPoints": [
+          "**具体例**：生成メールの宛先、金額、契約条件を元の商談と照合してから送信する。",
+          "**見分け方**：流暢な文章は正確さの保証ではない。誤情報、機密の混入、不適切な表現も確認する。",
+          "教科書の用語詳細で関連図を拡大して確認できる。",
+          "[公式資料](https://trailhead.salesforce.com/content/learn/modules/the-einstein-trust-layer/follow-the-prompt-journey)"
+        ],
+        "questions": [],
+        "fig": "trusted-ai"
       }
     ]
   }
