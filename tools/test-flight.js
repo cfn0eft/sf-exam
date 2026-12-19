@@ -1,13 +1,13 @@
 'use strict';
-const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),{webcrypto}=require('node:crypto');
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),{webcrypto}=require('node:crypto'),{IDBFactory}=require('fake-indexeddb');
 const C=require('../flight-core');let checks=0;
 function test(name,run){return Promise.resolve().then(run).then(()=>{checks++;console.log('PASS '+name);});}
-function setup(initial={},options={}){
+function setup(initial={},options={},environment={}){
  const values=new Map(Object.entries(initial));
  const ls={get length(){return values.size;},key:i=>Array.from(values.keys())[i]||null,getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,String(v)),removeItem:k=>values.delete(k)};
  const win={SFQ_FLIGHT_CORE:C,addEventListener(){},dispatchEvent(){},...options};
- const ctx={window:win,document:{currentScript:{src:'https://example.test/sf-exam/flight.js?v=222'},readyState:'complete',getElementById:()=>null,querySelector:()=>null},localStorage:ls,URL,crypto:webcrypto,TextEncoder,Uint8Array,setTimeout,clearTimeout,setInterval,clearInterval,console,navigator:{}};
- vm.runInNewContext(fs.readFileSync('flight.js','utf8'),ctx);return {api:win.SFQ_FLIGHT,values,ls};
+ const ctx={window:win,document:{currentScript:{src:'https://example.test/sf-exam/flight.js?v=223'},readyState:'complete',getElementById:()=>null,querySelector:()=>null},localStorage:ls,URL,crypto:webcrypto,TextEncoder,Uint8Array,setTimeout,clearTimeout,setInterval,clearInterval,console,navigator:{},...environment};
+ vm.runInNewContext(fs.readFileSync('flight.js','utf8'),ctx);return {api:win.SFQ_FLIGHT,values,ls,win};
 }
 function database(data){return{data:C.copy(data),commits:0,after:null,failAfterCommit:false,allowAdmin:true,collection(name){if(name==='questionBanks')return{doc:()=>({collection:()=>({doc:()=>({get:async options=>{assert.equal(options.source,'server');if(!this.allowAdmin)throw Error('permission-denied');return{exists:false}}})})})};return{doc:uid=>({uid})}},async runTransaction(work){
  let pending;const value=await work({get:async()=>({exists:true,data:()=>C.copy(this.data)}),update:(ref,fields)=>{pending={ref,fields}},set:()=>{throw Error('Unexpected create')}});
@@ -20,7 +20,19 @@ async function main(){
  await test('保存した本人と72時間の範囲だけを許可',()=>{assert(C.validLease(lease,'u',101));assert(!C.validLease(lease,'other',101));assert(!C.validLease(lease,'u',lease.expiresAt));assert(!C.validLease(lease,'u',99));assert(!C.validLease({...lease,expiresAt:lease.expiresAt+1},'u',101));});
  await test('空・重複・別資格・別資料の保存を拒否',()=>{assert(!C.validLease({...lease,count:0,rows:[]},'u',101));assert(!C.validLease({...lease,count:2,rows:[q,q]},'u',101));assert(!C.validLease({...lease,slug:'developer'},'u',101));assert(!C.validLease({...lease,rows:[{...q,tags:[]}]},'u',101));});
  await test('旧版・admin確認なし・別adminの保存を拒否',()=>{for(const p of[{...lease,schema:1},{...lease,adminUid:undefined},{...lease,adminUid:'other'},{...lease,uid:'',adminUid:''}])assert(!C.validLease(p,p.uid,101));});
+ await test('全問題の保存はタグなしや別出典も許可し、既存JPN79保存も期限内は維持',()=>{const mixed=[q,{...q,id:2,tags:[],source:'gen'},{...q,id:3,tags:undefined,source:'tyson'}],all={...lease,scope:'all',count:mixed.length,rows:mixed};assert(C.validLease(all,'u',101));assert(C.validLease(lease,'u',101));assert(!C.validLease({...all,scope:undefined},'u',101));assert(!C.validLease({...all,scope:'unknown'},'u',101));assert(!C.validLease(all,'other',101));});
  await test('未ログイン・一般・専門許可だけでは保存を開始しない',async()=>{let loads=0;for(const role of[{},{SFQ_PROGRESS_READY:true,SFQ_IS_ADMIN:false,SFQ_SPECIALIST_ACCESS:true},{SFQ_PROGRESS_READY:false,SFQ_IS_ADMIN:true}]){const s=setup({}, {...role,SFQ_BANK:{identity:()=>({uid:'u'}),load:()=>{loads++;throw Error('Unexpected load')}},SFQ_PROG:{stateOf:()=> 'open'}});await s.api.prepare();assert.equal(s.values.size,0);}assert.equal(loads,0);});
+ await test('保存確認の待機中にadmin認証が復元されても既存の保存を誤削除しない',async()=>{
+  const factory=new IDBFactory(),p={...lease,scope:'all',createdAt:Date.now()-100,expiresAt:Date.now()+3600000};
+  await new Promise((resolve,reject)=>{const r=factory.open('sfq-flight-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('saved');r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,tx=db.transaction('saved','readwrite');tx.objectStore('saved').put(p,'pack');tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>reject(tx.error)}});
+  let resume;const delayed={open(...args){const r=factory.open(...args),outer={};r.onsuccess=()=>{outer.result=r.result;resume=()=>outer.onsuccess();};return outer;}};
+  const nodes=Object.fromEntries(['pg-home','flight-status','flight-save','flight-open','flight-remove'].map(k=>[k,{hidden:true,textContent:'',setAttribute(){},insertBefore(){}}]));
+  const document={currentScript:{src:'https://example.test/sf-exam/flight.js?v=223'},readyState:'complete',getElementById:k=>nodes[k]||null,createElement:()=>({setAttribute(){}})};
+  const s=setup({'sfq-flight-uid':'u'},{CERT_CONFIG:{slug:'sales-cloud'},SFQ_PROGRESS_READY:false,SFQ_IS_ADMIN:false},{document,indexedDB:delayed});
+  async function until(check){for(let i=0;i<100&&!check();i++)await new Promise(r=>setTimeout(r,5));assert(check(),'Asynchronous saved-state check did not finish');}
+  await until(()=>!!resume);s.win.SFQ_PROGRESS_READY=true;s.win.SFQ_IS_ADMIN=true;resume();
+  await until(()=>nodes['flight-status'].textContent.includes('保存済み'));assert.equal(s.ls.getItem('sfq-flight-uid'),'u');assert.equal(nodes['flight-open'].hidden,false);
+ });
  const base={hist:{1:{c:2,w:1}},daily:{today:3},time:{tot:30,dom:{app:{sec:30,n:3}}},xp:23,bm:[1],notes:{a:'元'},exams:[{ts:1,ok:1}]};
  const local={...C.copy(base),hist:{1:{c:4,w:2,last:'c'}},daily:{today:6},time:{tot:70,dom:{app:{sec:70,n:6}}},xp:46,bm:[2],notes:{a:'機内'},exams:[{ts:1,ok:1},{ts:3,ok:60}]};
  const remote={...C.copy(base),hist:{1:{c:5,w:2},2:{c:8,w:0}},daily:{today:10},time:{tot:200,dom:{app:{sec:200,n:10}}},xp:100,bm:[1,3],notes:{a:'元',b:'別端末'},exams:[{ts:1,ok:1},{ts:2,ok:55}]};

@@ -14,7 +14,8 @@
       p.createdAt <= now && now < p.expiresAt && p.expiresAt - p.createdAt <= HOURS * 3600000 &&
       Array.isArray(p.rows) && p.rows.length === p.count && p.count > 0 &&
       new Set(p.rows.map(function (q) { return q.id; })).size === p.count &&
-      p.rows.every(function (q) { return q.question && Array.isArray(q.choices) && Array.isArray(q.answers) && q.tags && q.tags.indexOf('JPN79') >= 0; });
+      p.rows.every(function (q) { return q.question && Array.isArray(q.choices) && Array.isArray(q.answers); }) &&
+      (p.scope === 'all' || (p.scope == null && p.rows.every(function (q) { return q.tags && q.tags.indexOf('JPN79') >= 0; })));
   }
   // Add only work done since this session's starting snapshot. Other devices'
   // answers and learning time are retained instead of replacing the server store.
