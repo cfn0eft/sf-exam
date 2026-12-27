@@ -36,6 +36,7 @@ let dcActive=false;
 const A11Y_FOCUSABLE='button:not([disabled]),a[href],input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 let _a11yModalStack=[];
 function reduceMotion(){try{return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(e){return false;}}
+async function quizConfirmPresentation(message){const timer=typeof eTimer==='undefined'?null:eTimer;const result=await window.SFQ_UI.confirm(message);return !!result&&(typeof eTimer==='undefined'?null:eTimer)===timer;}
 function motionBehavior(){return reduceMotion()?'auto':'smooth';}
 function a11yModalKeyDown(e){
   const st=_a11yModalStack[_a11yModalStack.length-1];if(!st)return;
@@ -738,8 +739,8 @@ function goTo(name){
   const names={home:'ホーム',study:'学習',exam:'試験',textbook:'教科書',vocab:'用語帳',stats:'統計',cram:'直前まとめ',quick:'高速めくり',lessons:'授業',mypage:'マイページ'};
   const h=document.getElementById('app-page-title');if(h){h.textContent=(CFG.shortName||CFG.certName||'資格')+' '+(names[name]||name);window.setTimeout(function(){try{h.focus({preventScroll:true});}catch(e){h.focus();}},0);}
 }
-function goBack(){
-  if(eTimer){if(!confirm('試験を中断しますか？（あとでホームから再開できます）'))return;clearInterval(eTimer);eTimer=null;saveExamState();}
+async function goBack(){
+  if(eTimer){if(!(window.SFQ_UI ? await quizConfirmPresentation('試験を中断しますか？（あとでホームから再開できます）') : confirm('試験を中断しますか？（あとでホームから再開できます）')))return;clearInterval(eTimer);eTimer=null;saveExamState();}
   goTo('home');
 }
 
@@ -2949,8 +2950,8 @@ function lessonCheck(id,idx){
   beginStudyWith(qs);
 }
 
-function resetAll(){
-  if(!confirm('進捗データをすべてリセットしますか？'))return;
+async function resetAll(){
+  if(!(window.SFQ_UI ? await quizConfirmPresentation('進捗データをすべてリセットしますか？') : confirm('進捗データをすべてリセットしますか？')))return;
   store={bm:[],hist:{},streak:0,vm:{},tbm:{},srs:{},daily:{},notes:{},examDate:'',goal:0,exams:[],badges:{},dc:{},acquiredDate:'',acqLock:0,time:{tot:0,dom:{},hour:{}},sum:{},xp:0,missions:{wk:'',claimed:{}},rdz:[],lessons:{}};save();homeStats();renderTextbook();renderMypage();toast('🗑️ リセットしました');
 }
 
@@ -3183,13 +3184,13 @@ function importProgress(input){
   const f=input&&input.files&&input.files[0];
   if(!f){return;}
   const rd=new FileReader();
-  rd.onload=()=>{
+  rd.onload=async ()=>{
     try{
       const o=JSON.parse(rd.result);
       if(!o||typeof o!=='object'||(o.hist==null&&o.bm==null&&o.vm==null&&o.srs==null)){
         toast('対応していないファイルです');input.value='';return;
       }
-      if(!confirm('現在の進捗を、読み込んだデータで置き換えます。よろしいですか？')){input.value='';return;}
+      if(!(window.SFQ_UI ? await quizConfirmPresentation('現在の進捗を、読み込んだデータで置き換えます。よろしいですか？') : confirm('現在の進捗を、読み込んだデータで置き換えます。よろしいですか？'))){input.value='';return;}
       window.__setStore(o);
       save();
       try{window.__refreshUI&&window.__refreshUI();}catch(e){}
@@ -3312,7 +3313,7 @@ function resumeExam(){
   goTo('exam');startTimer();renderEQ();
   toast('▶ 試験を再開しました');
 }
-function discardExam(){if(!confirm('中断した試験を破棄しますか？'))return;clearExamState();renderResumeBanner();toast('中断した試験を破棄しました');}
+async function discardExam(){if(!(window.SFQ_UI ? await quizConfirmPresentation('中断した試験を破棄しますか？') : confirm('中断した試験を破棄しますか？')))return;clearExamState();renderResumeBanner();toast('中断した試験を破棄しました');}
 function renderResumeBanner(){
   const host=document.getElementById('resume-banner');if(!host)return;
   if(!hasResumableExam()){host.innerHTML='';return;}

@@ -17,7 +17,7 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || url.origin !== ROOT.origin || !url.pathname.startsWith(ROOT.pathname)) return;
   // Firestore, Auth, raw question JSON, tools and internal files are never served.
   const rel = url.pathname.slice(ROOT.pathname.length);
-  const allowed = /^(?:quiz-engine\.js|quiz\.css|preparation\.css|apple-ui\.(?:js|css)|flight(?:-core)?\.js|changelog\.js|figures\.js|manifest\.webmanifest|icons\/[\w.-]+|certifications\/sales-cloud\/(?:offline\.html|data\/(?:domains|vocab|navmap|cram|compare|lessons)\.json))$/;
+  const allowed = /^(?:quiz-engine\.js|quiz\.css|preparation\.css|apple-ui\.(?:js|css)|ui-dialogs\.js|flight(?:-core)?\.js|changelog\.js|figures\.js|manifest\.webmanifest|icons\/[\w.-]+|certifications\/sales-cloud\/(?:offline\.html|data\/(?:domains|vocab|navmap|cram|compare|lessons)\.json))$/;
   if (event.request.mode !== 'navigate' && !allowed.test(rel)) return;
   event.respondWith((async () => {
     try { return await fetch(event.request); }

@@ -39,20 +39,38 @@
  };
  function svg(name){var node=document.createElementNS('http://www.w3.org/2000/svg','svg');node.setAttribute('viewBox','0 0 24 24');node.setAttribute('fill','none');node.setAttribute('stroke','currentColor');node.setAttribute('stroke-width','1.55');node.setAttribute('stroke-linecap','round');node.setAttribute('stroke-linejoin','round');node.setAttribute('aria-hidden','true');node.setAttribute('focusable','false');node.setAttribute('class','apple-line-icon');node.innerHTML=paths[name]||paths.layers;return node;}
  function slot(node,name){if(!node)return;if(node.dataset.appleLine===name&&node.querySelector('svg'))return;node.replaceChildren(svg(name));node.dataset.appleLine=name;}
- var glyphs={'🅣':'note','★':'star','📖':'book','📚':'library','🏠':'home','📊':'chart','🔤':'library','⏱️':'clock','⏱':'clock','🧠':'review','🔁':'review','🔂':'review','🗓️':'calendar','📅':'calendar','🎯':'target','🎓':'hat','⚡':'flash','📓':'note','📋':'cases','⚙️':'gear','⚙':'gear','🔍':'search','👤':'user','❓':'help','🔔':'bell','🗂️':'folder','🗂':'folder','🚩':'flag','📝':'note','✈':'plane','💾':'download','🔄':'review','🛠️':'gear','🗑️':'x','⌨️':'layers','🔀':'shuffle','💡':'sun','📄':'note','📲':'layers','👑':'user','✅':'check','❌':'x','🤔':'help','🆕':'layers','✨':'flash','📕':'book','🟢':'layers','🟡':'layers','🔴':'layers','⚠️':'alert','🔗':'layers','💼':'cases','🧭':'target','🏷️':'layers','🎛️':'gear','🤖':'layers','🗃️':'library','🖼️':'layers','🔥':'flash','🏅':'hat'};
+ var glyphs={'🅣':'note','★':'star','📖':'book','📚':'library','🏠':'home','📊':'chart','🔤':'library','⏱️':'clock','⏱':'clock','🧠':'review','🔁':'review','🔂':'review','🗓️':'calendar','📅':'calendar','🎯':'target','🎓':'hat','⚡':'flash','📓':'note','📋':'cases','⚙️':'gear','⚙':'gear','🔍':'search','👤':'user','❓':'help','🔔':'bell','🗂️':'folder','🗂':'folder','🚩':'flag','📝':'note','✈':'plane','💾':'download','🔄':'review','🛠️':'gear','🗑️':'x','⌨️':'layers','🔀':'shuffle','💡':'sun','📄':'note','📲':'layers','👑':'user','✅':'check','❌':'x','🤔':'help','🆕':'layers','✨':'flash','📕':'book','🟢':'layers','🟡':'layers','🔴':'layers','⚠️':'alert','🔗':'layers','💼':'cases','🧭':'target','🏷️':'layers','🎛️':'gear','🤖':'layers','🗃️':'library','🖼️':'layers','🔥':'flash','🏅':'hat','📢':'bell','📩':'note','✉️':'note','✏️':'note','✏':'note','🚫':'alert','⏸':'alert','🚪':'arrow','➕':'layers','⬇':'download','🧾':'note','🌐':'layers','🕑':'clock','👥':'user','🎬':'book','🚨':'alert','⌂':'home','♙':'user','▥':'chart','◎':'target','◇':'note','◉':'bell'};
+ glyphs['🗺️']='layers';glyphs['🗺']='layers';
  function decorate(){
+  document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(function(node){var text=node.getAttribute('placeholder'),clean=text;Object.keys(glyphs).forEach(function(g){clean=clean.split(g).join('');});if(clean!==text)node.setAttribute('placeholder',clean.trim());});
   var fixed={'#nb-home .nav-icon':'home','#nb-study .nav-icon':'book','#nb-apple-review .nav-icon':'review','#nb-apple-materials .nav-icon':'library','#nb-textbook .nav-icon':'book','#nb-vocab .nav-icon':'library','#nb-stats .nav-icon':'chart','#btn-back':'arrow','#btn-mypage':'user','#btn-guide':'help','.hh-gear':'gear'};
   Object.keys(fixed).forEach(function(selector){document.querySelectorAll(selector).forEach(function(node){slot(node,fixed[selector]);});});
   var news=document.getElementById('btn-news');if(news&&!news.querySelector('svg')){Array.from(news.childNodes).forEach(function(n){if(n.nodeType===3)n.remove();});news.insertBefore(svg('bell'),news.firstChild);}
   var backLink=document.querySelector('.topbar>a.topbar-btn');if(backLink)slot(backLink,'folder');
-  document.querySelectorAll('.bi,.qe-ic,.todo-ico,.mp-ic,.card-icon,.lp-news-ic,.lp-focus-icon,.mp-avatar,.qsearch-ic,.hp-ic').forEach(function(node){var text=node.textContent.trim();var key=Object.keys(glyphs).find(function(g){return text.includes(g);});if(key)slot(node,glyphs[key]);});
+  document.querySelectorAll('.bi,.qe-ic,.todo-ico,.mp-ic,.card-icon,.lp-news-ic,.lp-focus-icon,.mp-avatar,.qsearch-ic,.hp-ic,.sfqc-action-ic').forEach(function(node){var text=node.textContent.trim();var key=Object.keys(glyphs).find(function(g){return text.includes(g);});if(key)slot(node,glyphs[key]);else if(node.matches('.sfqc-action-ic')&&!node.querySelector('svg'))slot(node,text.includes('✓')?'check':'note');});
   document.querySelectorAll('.bmbtn').forEach(function(node){var on=node.getAttribute('aria-pressed')==='true';if(!node.querySelector('svg'))slot(node,'star');node.classList.toggle('apple-starred',on);});
-  document.querySelectorAll('button,summary,label.chip,.qbadge,.bank-brand,.sec-label,.gc-mtitle,.gc-mname,.hh-cd,.hh-streak').forEach(function(node){
+  document.querySelectorAll('button,summary,label.chip,.sc-head,.nb-head,.pgi-head,.pgl-title,#flight-title,.sfqc-adminhead h2,.sfqc-tab,.sfqc-sec,.sfqc-cmp-card h3,.sfqc-title,.ob-title,.les-intro,.qbadge,.bank-brand,.sec-label,.gc-mtitle,.gc-mname,.hh-cd,.hh-streak').forEach(function(node){
    if(node.closest('.choices,.qtext,.exp-box,.les-body,.les-code')||node.matches('.choice'))return;
    var walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT),texts=[];while(walker.nextNode())if(!walker.currentNode.parentElement.closest('svg'))texts.push(walker.currentNode);
    texts.forEach(function(textNode){var text=textNode.nodeValue,key=Object.keys(glyphs).find(function(g){return text.includes(g);});if(!key)return;var clean=text;Object.keys(glyphs).forEach(function(g){clean=clean.split(g).join('');});if(clean===text)return;textNode.nodeValue=clean;if(!node.querySelector('svg')){node.classList.add('apple-icon-control');node.insertBefore(svg(glyphs[key]),node.firstChild);}});
   });
   refineDisclosures();
+  refineSecondaryDisclosures();
+  document.querySelectorAll('.ob-icon,.acq-ic').forEach(function(node){if(!node.querySelector('svg'))slot(node,node.matches('.acq-ic')?'hat':'book');});
+  document.querySelectorAll('.bank-brand').forEach(function(node){if(node.querySelector('.apple-brand-logo'))return;var image=document.createElement('img');image.className='apple-brand-logo';image.alt='';image.width=36;image.height=36;var icon=document.querySelector('link[rel=icon]');if(icon)image.src=icon.href;node.replaceChildren(image,document.createTextNode('SF-exam'));});
+  document.querySelectorAll('.toast').forEach(function(node){if(!node.hasAttribute('role'))node.setAttribute('role','status');});
+  document.querySelectorAll('#sfqc-fullstop').forEach(function(node){node.classList.toggle('apple-positive',node.textContent.includes('解除'));});
+  document.querySelectorAll('.sfqc-kpi .n').forEach(function(node){if(node.textContent.includes('🟢')){var dot=document.createElement('span');dot.className='apple-status-dot';dot.setAttribute('aria-hidden','true');node.textContent=node.textContent.replace('🟢','').trim();node.prepend(dot);}});
+  document.querySelectorAll('body:has(.recheck) .icon>.gear').forEach(function(node){slot(node,'gear');});
+ }
+ function refineSecondaryDisclosures(){
+  document.querySelectorAll('details:not(.apple-disclosure)').forEach(function(details){
+   var summary=details.querySelector(':scope>summary');if(!summary)return;
+   details.classList.add('apple-disclosure','apple-disclosure-compact');
+   var copy=document.createElement('span');copy.className='apple-disclosure-copy';
+   while(summary.firstChild)copy.appendChild(summary.firstChild);
+   var arrow=document.createElement('span');arrow.className='apple-disclosure-arrow';arrow.appendChild(svg('chevron'));summary.append(copy,arrow);
+  });
  }
  function refineDisclosures(){
   var settings=document.querySelector('.settings-acc'),body=settings&&settings.querySelector('.settings-body');
@@ -129,7 +147,7 @@
  }
  function init(){
   var top=document.querySelector('.topbar');
-  var catalog=document.querySelector('.hero-copy');
+  var catalog=document.querySelector('.hero-copy')||(!document.querySelector('.topbar')&&(document.querySelector('main.wrap')||document.querySelector('body:has(.recheck)>main')));
   if((top||catalog)&&!document.querySelector('.apple-wordmark')){
    var brand=document.createElement('a');brand.className='apple-wordmark';brand.href=top?(window.SFQ_HOME_URL||'../../index.html'):'index.html';brand.setAttribute('aria-label','SF-exam 資格一覧へ');
    var logo=document.createElement('img');logo.className='apple-brand-logo';logo.src=new URL('icons/sf-exam-glass-ribbon.png',new URL(brand.href,location.href)).href;logo.alt='';logo.width=36;logo.height=36;logo.decoding='async';

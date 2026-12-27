@@ -1,5 +1,9 @@
 (function () {
   'use strict';
+  // Await only presentation; reject stale account/admin context before owner actions.
+  async function confirmPresentation(message) { var actor=currentUser, admin=isAdmin; var result=await window.SFQ_UI.confirm(message); return !!result && currentUser===actor && isAdmin===admin; }
+  async function promptPresentation(message, value) { var actor=currentUser, admin=isAdmin; var result=await window.SFQ_UI.prompt(message,value); return currentUser===actor && isAdmin===admin ? result : null; }
+
 
   var CFG = window.SFQ_FIREBASE_CONFIG || null;
   var LOGIN_DOMAIN = window.SFQ_LOGIN_DOMAIN || 'sfquiz.local';
@@ -1288,7 +1292,7 @@
     } catch (e) { if (cb) cb(false, (e && e.message) || '送信できませんでした'); }
   }
   function sendMailTest() {
-    if (!isAdmin) { alert('管理者アカウントでログインしてから実行してください。'); return; }
+    if (!isAdmin) { (window.SFQ_UI ? window.SFQ_UI.alert('管理者アカウントでログインしてから実行してください。') : alert('管理者アカウントでログインしてから実行してください。')); return; }
     toastSafe('テストメールを送信中…');
     var origin = (typeof location !== 'undefined' && location.origin) ? location.origin : '';
     notifyAdminMail('test', {
@@ -1296,17 +1300,25 @@
       detail: 'これはメール通知の設定確認用のテスト送信です。'
     }, function (ok, err) {
       if (ok) {
-        alert('EmailJS はテスト送信を受け付けました（HTTP OK）。\n\n' +
+        (window.SFQ_UI ? window.SFQ_UI.alert('EmailJS はテスト送信を受け付けました（HTTP OK）。\n\n' +
           '数分待っても届かない場合、原因は EmailJS 側か受信側です。次を確認してください:\n' +
           '① Gmail の「迷惑メール」「プロモーション」「すべてのメール」を確認\n' +
           '② EmailJS ダッシュボード → Email History で送信履歴と配信状況を確認\n' +
           '③ Email Services で Gmail 連携が Connected か（期限切れで切れると「以前は届いたのに来ない」状態になります。再接続してください）\n' +
-          '④ テンプレートの「To Email」が管理者アドレスになっているか');
+          '④ テンプレートの「To Email」が管理者アドレスになっているか') : alert('EmailJS はテスト送信を受け付けました（HTTP OK）。\n\n' +
+          '数分待っても届かない場合、原因は EmailJS 側か受信側です。次を確認してください:\n' +
+          '① Gmail の「迷惑メール」「プロモーション」「すべてのメール」を確認\n' +
+          '② EmailJS ダッシュボード → Email History で送信履歴と配信状況を確認\n' +
+          '③ Email Services で Gmail 連携が Connected か（期限切れで切れると「以前は届いたのに来ない」状態になります。再接続してください）\n' +
+          '④ テンプレートの「To Email」が管理者アドレスになっているか'));
       } else {
-        alert('テスト送信に失敗しました:\n' + err + '\n\n確認してください:\n' +
+        (window.SFQ_UI ? window.SFQ_UI.alert('テスト送信に失敗しました:\n' + err + '\n\n確認してください:\n' +
           '・EmailJS の Service ID / Template ID / Public Key\n' +
           '・Allowed origins に ' + (origin || 'このサイトのURL') + ' を許可\n' +
-          '・無料枠（200通/月）を超過していないか（EmailJS の Usage）');
+          '・無料枠（200通/月）を超過していないか（EmailJS の Usage）') : alert('テスト送信に失敗しました:\n' + err + '\n\n確認してください:\n' +
+          '・EmailJS の Service ID / Template ID / Public Key\n' +
+          '・Allowed origins に ' + (origin || 'このサイトのURL') + ' を許可\n' +
+          '・無料枠（200通/月）を超過していないか（EmailJS の Usage）'));
       }
     });
   }
@@ -1788,7 +1800,7 @@
   function submitCompose() {
     if (!composeCtx || !db) return;
     var msg = (document.getElementById('sfqc-cmp-text').value || '').trim();
-    if (!msg) { alert('本文を入力してください。'); return; }
+    if (!msg) { (window.SFQ_UI ? window.SFQ_UI.alert('本文を入力してください。') : alert('本文を入力してください。')); return; }
     var when = localInputToMs(document.getElementById('sfqc-cmp-when').value);
     var now = Date.now();
     var publishAt = (when && when > now) ? when : now;
@@ -1797,7 +1809,7 @@
     var done = function (label) {
       toastSafe(label); closeCompose(); if (elAdmin && elAdmin.classList.contains('show')) renderAdmin();
     };
-    var fail = function (e) { alert('保存に失敗しました（Firestoreルールで broadcast を許可してください）: ' + (e && e.message)); };
+    var fail = function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('保存に失敗しました（Firestoreルールで broadcast を許可してください）: ' + (e && e.message)) : alert('保存に失敗しました（Firestoreルールで broadcast を許可してください）: ' + (e && e.message))); };
     if (composeCtx.mode === 'broadcast') {
       var col = db.collection(BROADCAST_COL);
       var rec = { msg: msg, publishAt: publishAt, rev: now, by: currentName || 'admin' };
@@ -1815,10 +1827,10 @@
         logAdmin('一括個別お知らせ', n + '人：' + msg.slice(0, 14));
         previewAnnouncement(msg);
         done(scheduled ? (n + '人へ予約しました') : (n + '人へ送信しました'));
-      }).catch(function (e) { alert('送信に失敗しました: ' + (e && e.message)); });
+      }).catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('送信に失敗しました: ' + (e && e.message)) : alert('送信に失敗しました: ' + (e && e.message))); });
     } else {
       var uid = composeCtx.uid || (document.getElementById('sfqc-cmp-to') && document.getElementById('sfqc-cmp-to').value);
-      if (!uid) { alert('宛先を選択してください。'); return; }
+      if (!uid) { (window.SFQ_UI ? window.SFQ_UI.alert('宛先を選択してください。') : alert('宛先を選択してください。')); return; }
       var u = findUser(uid);
       var arr = (u && Array.isArray(u.notices)) ? u.notices.slice() : [];
       if (composeCtx.id) {
@@ -1833,7 +1845,7 @@
         logAdmin(composeCtx.id ? '個別お知らせ編集' : '個別お知らせ', (u && u.name || '') + '：' + msg.slice(0, 16));
         if (!composeCtx.id) previewAnnouncement(msg);
         done(composeCtx.id ? '保存しました' : (scheduled ? '予約しました' : '送信しました'));
-      }).catch(function (e) { alert('保存に失敗しました: ' + (e && e.message)); });
+      }).catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('保存に失敗しました: ' + (e && e.message)) : alert('保存に失敗しました: ' + (e && e.message))); });
     }
   }
   function previewAnnouncement(msg) {
@@ -1841,25 +1853,25 @@
     showNoticeModal([{ kind: 'bc', id: 'preview', title: '📢 お知らせ', msg: msg, ts: n, rev: n }], { preview: true });
   }
   function editBroadcast(id) { var b = adminBroadcasts.filter(function (x) { return x.id === id; })[0]; if (b) openCompose({ mode: 'broadcast', id: id, msg: b.msg, publishAt: b.publishAt }); }
-  function deleteBroadcast(id) {
+  async function deleteBroadcast(id) {
     if (!isAdmin || !db || !id) return;
-    if (!confirm('この全体お知らせを削除します。よろしいですか？')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation('この全体お知らせを削除します。よろしいですか？') : confirm('この全体お知らせを削除します。よろしいですか？'))) return;
     db.collection(BROADCAST_COL).doc(id).delete().then(function () { logAdmin('一斉お知らせ削除', id); loadBroadcasts(function () { toastSafe('削除しました'); if (elAdmin && elAdmin.classList.contains('show')) renderAdmin(); }); })
-      .catch(function (e) { alert('削除に失敗しました: ' + (e && e.message)); });
+      .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('削除に失敗しました: ' + (e && e.message)) : alert('削除に失敗しました: ' + (e && e.message))); });
   }
   function editNotice(uid, id) {
     var u = findUser(uid); if (!u) return;
     var n = (u.notices || []).filter(function (x) { return (x.id || ('n' + (x.ts || 0))) === id; })[0]; if (!n) return;
     openCompose({ mode: 'notice', uid: uid, name: u.name, id: id, msg: n.msg, publishAt: n.publishAt });
   }
-  function deleteNotice(uid, id) {
+  async function deleteNotice(uid, id) {
     if (!isAdmin || !db || !uid) return;
     var u = findUser(uid); if (!u) return;
-    if (!confirm('「' + (u.name || '') + '」さんへの個別お知らせを削除します。よろしいですか？')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation('「' + (u.name || '') + '」さんへの個別お知らせを削除します。よろしいですか？') : confirm('「' + (u.name || '') + '」さんへの個別お知らせを削除します。よろしいですか？'))) return;
     var arr = (u.notices || []).filter(function (x) { return (x.id || ('n' + (x.ts || 0))) !== id; });
     db.collection(COLLECTION).doc(uid).set({ notices: arr }, { merge: true }).then(function () {
       u.notices = arr; logAdmin('個別お知らせ削除', (u.name || '') + '／' + id); toastSafe('削除しました'); if (elAdmin && elAdmin.classList.contains('show')) renderAdmin();
-    }).catch(function (e) { alert('削除に失敗しました: ' + (e && e.message)); });
+    }).catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('削除に失敗しました: ' + (e && e.message)) : alert('削除に失敗しました: ' + (e && e.message))); });
   }
   function loadBroadcasts(cb) {
     if (!db) { if (cb) cb(); return; }
@@ -1978,21 +1990,21 @@
         (on ? '同じ種類の通知は5分間隔で送信します。' : '有効にするには <b>firebase-config.js</b> の <b>SFQ_EMAILJS</b>（Service ID / Template ID / Public Key）を設定してください（手順はそのファイルのコメント）。') +
       '</div></div>';
   }
-  function toggleFullStop() {
+  async function toggleFullStop() {
     if (!isAdmin || !db) return;
     var on = !(lastMaint && lastMaint.fullStop);
-    if (on && !confirm('🚨 緊急全停止を有効にします。\n全利用者の画面が今すぐロックされます（管理者は対象外）。\n解除も同じボタンから行えます。よろしいですか？')) return;
+    if (on && !(window.SFQ_UI ? await confirmPresentation('🚨 緊急全停止を有効にします。\n全利用者の画面が今すぐロックされます（管理者は対象外）。\n解除も同じボタンから行えます。よろしいですか？') : confirm('🚨 緊急全停止を有効にします。\n全利用者の画面が今すぐロックされます（管理者は対象外）。\n解除も同じボタンから行えます。よろしいですか？'))) return;
     db.collection(BROADCAST_COL).doc(MAINT_DOC).set({ fullStop: on, updated: Date.now(), by: currentName || 'admin' }, { merge: true })
       .then(function () {
         lastMaint = lastMaint || {}; lastMaint.fullStop = on;
         logAdmin('緊急全停止', on ? 'ON' : 'OFF'); toastSafe(on ? '緊急全停止を有効化しました' : '緊急全停止を解除しました');
         if (elAdmin && elAdmin.classList.contains('show')) renderAdmin();
       })
-      .catch(function (e) { alert('変更に失敗しました（Firestoreルールで broadcast を許可してください）: ' + (e && e.message)); });
+      .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('変更に失敗しました（Firestoreルールで broadcast を許可してください）: ' + (e && e.message)) : alert('変更に失敗しました（Firestoreルールで broadcast を許可してください）: ' + (e && e.message))); });
   }
-  function forceLogoutAll() {
+  async function forceLogoutAll() {
     if (!isAdmin || !db) return;
-    if (!confirm('🚪 admin を除く全利用者をログアウトします。\nオンライン中の利用者は即時、オフライン端末は次回接続時にログアウトします。\n実行後は通常どおり再ログインできます。よろしいですか？')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation('🚪 admin を除く全利用者をログアウトします。\nオンライン中の利用者は即時、オフライン端末は次回接続時にログアウトします。\n実行後は通常どおり再ログインできます。よろしいですか？') : confirm('🚪 admin を除く全利用者をログアウトします。\nオンライン中の利用者は即時、オフライン端末は次回接続時にログアウトします。\n実行後は通常どおり再ログインできます。よろしいですか？'))) return;
     var FV = firebase.firestore.FieldValue;
     db.collection(BROADCAST_COL).doc(SESSION_CONTROL_DOC).set({
       forceLogoutAt: FV.serverTimestamp(), updated: FV.serverTimestamp(), by: currentName || 'admin'
@@ -2000,7 +2012,7 @@
       logAdmin('一斉ログアウト', 'adminを除く全利用者');
       toastSafe('全利用者へログアウト命令を送信しました');
       if (elAdmin && elAdmin.classList.contains('show')) renderAdmin();
-    }).catch(function (e) { alert('一斉ログアウトに失敗しました: ' + (e && e.message)); });
+    }).catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('一斉ログアウトに失敗しました: ' + (e && e.message)) : alert('一斉ログアウトに失敗しました: ' + (e && e.message))); });
   }
   function buildMaintDraft() {
     var m = lastMaint || {};
@@ -2063,11 +2075,11 @@
   function maintSplitTasks(v) { return (v || '').split('\n').map(function (s) { return s.trim().slice(0, 80); }).filter(Boolean).slice(0, 8); }
   function bindMaintTpl(card, d, pull) {
     card.querySelectorAll('[data-tpl]').forEach(function (b) {
-      b.addEventListener('click', function () {
+      b.addEventListener('click', async function () {
         pull();
         var pr = b.getAttribute('data-tpl').split(':'), tgt = pr[0], t = MAINT_TASK_TEMPLATES[+pr[1]]; if (!t) return;
         var cur = tgt === 'q' ? d.entry.tasks : tgt === 'r' ? d.recurring.tasks : d.tasks;
-        if (t.tasks.length && cur && cur.length && !confirm('現在の作業内容をテンプレート「' + t.label + '」で置き換えますか？')) return;
+        if (t.tasks.length && cur && cur.length && !(window.SFQ_UI ? await confirmPresentation('現在の作業内容をテンプレート「' + t.label + '」で置き換えますか？') : confirm('現在の作業内容をテンプレート「' + t.label + '」で置き換えますか？'))) return;
         var nv = t.tasks.slice();
         if (tgt === 'q') d.entry.tasks = nv; else if (tgt === 'r') d.recurring.tasks = nv; else d.tasks = nv;
         renderMaintEditor();
@@ -2123,7 +2135,7 @@
     document.getElementById('sfm-q-save').addEventListener('click', function () {
       pull();
       var s = d.entryStart, e = d.entryEnd;
-      if (!s || !e || e <= s) { alert('対象期間（開始・終了日時）を正しく指定してください。'); return; }
+      if (!s || !e || e <= s) { (window.SFQ_UI ? window.SFQ_UI.alert('対象期間（開始・終了日時）を正しく指定してください。') : alert('対象期間（開始・終了日時）を正しく指定してください。')); return; }
       if (!editing) {
         var ds = maintDateStr(s), autoLike = /^MNT-\d{8}-\d{2}$/.test(d.entry.id || '');
         if (!d.entry.id || (autoLike && d.entry.id.indexOf('MNT-' + ds + '-') !== 0)) maintAutoNumberEntry(s);
@@ -2161,8 +2173,8 @@
       b.addEventListener('click', function () { editQueueEntry(+b.getAttribute('data-edq')); });
     });
     card.querySelectorAll('[data-rmq]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (!confirm('このメンテナンスをキューから削除しますか？')) return;
+      b.addEventListener('click', async function () {
+        if (!(window.SFQ_UI ? await confirmPresentation('このメンテナンスをキューから削除しますか？') : confirm('このメンテナンスをキューから削除しますか？'))) return;
         d.queue.splice(+b.getAttribute('data-rmq'), 1);
         saveMaint({ keepOpen: true, toast: '削除しました', after: function () { renderMaintEditor(); } });
       });
@@ -2227,7 +2239,7 @@
       if (!opts.keepOpen) closeCompose();
       if (elAdmin && elAdmin.classList.contains('show')) renderAdmin();
       if (opts.after) opts.after();
-    }).catch(function (e) { alert('保存に失敗しました（Firestoreルールで broadcast を許可してください）: ' + (e && e.message)); });
+    }).catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('保存に失敗しました（Firestoreルールで broadcast を許可してください）: ' + (e && e.message)) : alert('保存に失敗しました（Firestoreルールで broadcast を許可してください）: ' + (e && e.message))); });
   }
   function applyBannerOffset(h) {
     document.body.style.paddingTop = h ? (h + 'px') : '';
@@ -3793,9 +3805,9 @@
   }
 
 
-  function deleteUserDoc(uid, name) {
+  async function deleteUserDoc(uid, name) {
     if (!isAdmin || !db || !uid) return;
-    if (!confirm('「' + name + '」のアカウントデータを完全に削除します。\n（全資格の進捗・利用申請・フィードバックがすべて消えます。取り消せません）\n\n※ログインID自体(Firebase Authentication)はFirebaseコンソールから削除してください。\n\n本当に削除しますか？')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation('「' + name + '」のアカウントデータを完全に削除します。\n（全資格の進捗・利用申請・フィードバックがすべて消えます。取り消せません）\n\n※ログインID自体(Firebase Authentication)はFirebaseコンソールから削除してください。\n\n本当に削除しますか？') : confirm('「' + name + '」のアカウントデータを完全に削除します。\n（全資格の進捗・利用申請・フィードバックがすべて消えます。取り消せません）\n\n※ログインID自体(Firebase Authentication)はFirebaseコンソールから削除してください。\n\n本当に削除しますか？'))) return;
     db.collection(COLLECTION).doc(uid).delete()
       .then(function () {
         adminUsers = adminUsers.filter(function (u) { return u.uid !== uid; });
@@ -3803,16 +3815,19 @@
         logAdmin('完全削除', name);
         toastSafe('「' + name + '」を完全削除しました'); renderAdmin();
       })
-      .catch(function (e) { alert('削除に失敗しました: ' + (e && e.message)); });
+      .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('削除に失敗しました: ' + (e && e.message)) : alert('削除に失敗しました: ' + (e && e.message))); });
   }
 
-  function rejectApplication(uid, name) {
+  async function rejectApplication(uid, name) {
     if (!isAdmin || !db || !uid) return;
     var ru = findUser(uid), rBlocked = !!(ru && ru.access === 'blocked');
-    if (!confirm('「' + name + '」の' + (rBlocked ? '解除申請' : '利用申請') + 'を却下します。\n' +
+    if (!(window.SFQ_UI ? await confirmPresentation('「' + name + '」の' + (rBlocked ? '解除申請' : '利用申請') + 'を却下します。\n' +
       (rBlocked ? '（アカウントは「停止中」のままです。本人は再度、解除を申請できます）'
                 : '（アカウントは「承認待ち」のままで、本人は再申請できます。完全に締め出す場合は「停止」を使ってください）') +
-      '\n\nよろしいですか？')) return;
+      '\n\nよろしいですか？') : confirm('「' + name + '」の' + (rBlocked ? '解除申請' : '利用申請') + 'を却下します。\n' +
+      (rBlocked ? '（アカウントは「停止中」のままです。本人は再度、解除を申請できます）'
+                : '（アカウントは「承認待ち」のままで、本人は再申請できます。完全に締め出す場合は「停止」を使ってください）') +
+      '\n\nよろしいですか？'))) return;
     var FV = firebase.firestore.FieldValue;
     db.collection(COLLECTION).doc(uid).update({ req: FV.delete(), updated: Date.now() })
       .then(function () {
@@ -3821,13 +3836,13 @@
         logAdmin('申請却下', name);
         toastSafe('「' + name + '」の申請を却下しました'); renderAdmin();
       })
-      .catch(function (e) { alert('却下に失敗しました: ' + (e && e.message)); });
+      .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('却下に失敗しました: ' + (e && e.message)) : alert('却下に失敗しました: ' + (e && e.message))); });
   }
 
-  function setAccess(uid, name, state) {
+  async function setAccess(uid, name, state) {
     if (!isAdmin || !db) return;
     var verb = state === 'approved' ? '承認' : '停止';
-    if (!confirm('「' + name + '」を' + verb + 'します。よろしいですか？')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation('「' + name + '」を' + verb + 'します。よろしいですか？') : confirm('「' + name + '」を' + verb + 'します。よろしいですか？'))) return;
     var ts = Date.now();
     var rec = { access: state, updated: ts };
     if (state === 'approved') rec.approvedAt = ts;
@@ -3838,15 +3853,15 @@
         logAdmin(verb, name);
         toastSafe('「' + name + '」を' + verb + 'しました'); renderAdmin();
       })
-      .catch(function (e) { alert('変更に失敗しました: ' + (e && e.message)); });
+      .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('変更に失敗しました: ' + (e && e.message)) : alert('変更に失敗しました: ' + (e && e.message))); });
   }
 
-  function editDisplayName(uid, current) {
+  async function editDisplayName(uid, current) {
     if (!isAdmin || !db) return;
-    var next = prompt('管理者ビューで使う表示名を入力してください。\n空欄で確定すると、申請時の名前に戻ります。', current || '');
+    var next = (window.SFQ_UI ? await promptPresentation('管理者ビューで使う表示名を入力してください。\n空欄で確定すると、申請時の名前に戻ります。', current || '') : prompt('管理者ビューで使う表示名を入力してください。\n空欄で確定すると、申請時の名前に戻ります。', current || ''));
     if (next === null) return;
     next = next.trim();
-    if (next.length > 40) { alert('表示名は40文字以内で入力してください。'); return; }
+    if (next.length > 40) { (window.SFQ_UI ? window.SFQ_UI.alert('表示名は40文字以内で入力してください。') : alert('表示名は40文字以内で入力してください。')); return; }
     var ts = Date.now(), payload = { updated: ts };
     payload.displayName = next ? next : firebase.firestore.FieldValue.delete();
     db.collection(COLLECTION).doc(uid).update(payload)
@@ -3861,42 +3876,43 @@
         toastSafe(next ? '表示名を「' + next + '」に変更しました' : '表示名を申請時の名前に戻しました');
         renderAdmin();
       })
-      .catch(function (e) { alert('表示名の変更に失敗しました: ' + (e && e.message)); });
+      .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('表示名の変更に失敗しました: ' + (e && e.message)) : alert('表示名の変更に失敗しました: ' + (e && e.message))); });
   }
 
-  function setMaintOk(uid, name, on) {
+  async function setMaintOk(uid, name, on) {
     if (!isAdmin || !db) return;
     var verb = on ? 'メンテナンス中も利用できるように' : 'メンテナンス中の利用を';
-    if (!confirm('「' + name + '」を' + verb + (on ? 'します。' : '不可（通常どおり）にします。') + 'よろしいですか？')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation('「' + name + '」を' + verb + (on ? 'します。' : '不可（通常どおり）にします。') + 'よろしいですか？') : confirm('「' + name + '」を' + verb + (on ? 'します。' : '不可（通常どおり）にします。') + 'よろしいですか？'))) return;
     db.collection(COLLECTION).doc(uid).set({ maintOk: on, updated: Date.now() }, { merge: true })
       .then(function () {
         var u = findUser(uid); if (u) { u.maintOk = on; u.updated = Date.now(); }
         logAdmin('メンテ許可', name + '／' + (on ? 'ON' : 'OFF'));
         toastSafe('「' + name + '」のメンテ許可を' + (on ? '付与' : '解除') + 'しました'); renderAdmin();
       })
-      .catch(function (e) { alert('変更に失敗しました: ' + (e && e.message)); });
+      .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('変更に失敗しました: ' + (e && e.message)) : alert('変更に失敗しました: ' + (e && e.message))); });
   }
 
-  function setSpecialistAccess(uid, name, on) {
+  async function setSpecialistAccess(uid, name, on) {
     if (!isAdmin || !db) return;
     var verb = on ? '許可' : '解除';
-    if (!confirm('「' + name + '」のコア資格以降の利用許可を' + (on ? '付与' : '解除') + 'します。よろしいですか？')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation('「' + name + '」のコア資格以降の利用許可を' + (on ? '付与' : '解除') + 'します。よろしいですか？') : confirm('「' + name + '」のコア資格以降の利用許可を' + (on ? '付与' : '解除') + 'します。よろしいですか？'))) return;
     db.collection(COLLECTION).doc(uid).set({ specialistAccess: on, updated: Date.now() }, { merge: true })
       .then(function () {
         var u = findUser(uid); if (u) u.specialistAccess = on;
         logAdmin('専門資格の利用' + verb, name);
         toastSafe('「' + name + '」の専門資格の利用許可を' + (on ? '付与' : '解除') + 'しました'); renderAdmin();
       })
-      .catch(function (e) { alert('変更に失敗しました: ' + (e && e.message)); });
+      .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('変更に失敗しました: ' + (e && e.message)) : alert('変更に失敗しました: ' + (e && e.message))); });
   }
 
-  function sweepExpiredAccess() {
+  async function sweepExpiredAccess() {
     if (!isAdmin || !db) return;
     var now = Date.now();
     var targets = adminUsers.filter(function (u) { return accessExpired(u, now); });
     if (!targets.length) { toastSafe('対象のアカウントはありません'); return; }
-    if (!confirm(INACTIVE_DAYS + '日以上アクセスがない承認済みアカウント ' + targets.length + ' 件の承認を解除します。\n' +
-      '本人は次回ログイン時に再申請が必要になります（学習の進捗は消えません）。よろしいですか？')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation(INACTIVE_DAYS + '日以上アクセスがない承認済みアカウント ' + targets.length + ' 件の承認を解除します。\n' +
+      '本人は次回ログイン時に再申請が必要になります（学習の進捗は消えません）。よろしいですか？') : confirm(INACTIVE_DAYS + '日以上アクセスがない承認済みアカウント ' + targets.length + ' 件の承認を解除します。\n' +
+      '本人は次回ログイン時に再申請が必要になります（学習の進捗は消えません）。よろしいですか？'))) return;
     var ps = targets.map(function (u) {
       var payload = { access: 'pending', expiredAt: now, expiredDays: inactiveDaysOf(u, now), updated: now };
       try { payload.req = firebase.firestore.FieldValue.delete(); } catch (e) {}
@@ -3917,10 +3933,10 @@
     });
   }
 
-  function bulkMaintOk(on) {
+  async function bulkMaintOk(on) {
     if (!isAdmin || !db) return;
     var uids = Object.keys(adminSelUsers); if (!uids.length) return;
-    if (!confirm(uids.length + ' 人のメンテ許可を' + (on ? '付与' : '解除') + 'します。よろしいですか？')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation(uids.length + ' 人のメンテ許可を' + (on ? '付与' : '解除') + 'します。よろしいですか？') : confirm(uids.length + ' 人のメンテ許可を' + (on ? '付与' : '解除') + 'します。よろしいですか？'))) return;
     var ts = Date.now();
     var ps = uids.map(function (uid) {
       return db.collection(COLLECTION).doc(uid).set({ maintOk: on, updated: ts }, { merge: true })
@@ -3936,9 +3952,9 @@
     });
   }
 
-  function bulkApprove(uids) {
+  async function bulkApprove(uids) {
     if (!isAdmin || !db || !uids || !uids.length) return;
-    if (!confirm(uids.length + ' 件の申請をまとめて承認します。よろしいですか？')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation(uids.length + ' 件の申請をまとめて承認します。よろしいですか？') : confirm(uids.length + ' 件の申請をまとめて承認します。よろしいですか？'))) return;
     var ts = Date.now();
     var ps = uids.map(function (uid) {
       return db.collection(COLLECTION).doc(uid).set({ access: 'approved', approvedAt: ts, updated: ts }, { merge: true })
@@ -3963,15 +3979,18 @@
     var uids = Object.keys(adminSelUsers); if (!uids.length) return;
     openCompose({ mode: 'notice', uids: uids });
   }
-  function bulkUnapprove() {
+  async function bulkUnapprove() {
     var uids = Object.keys(adminSelUsers); if (!isAdmin || !db || !uids.length) return;
     var targets = uids.filter(function (uid) { var u = findUser(uid); return u && u.access === 'approved'; });
     var skipped = uids.length - targets.length;
     if (!targets.length) { toastSafe('選択の中に承認済みのアカウントがありません'); return; }
-    if (!confirm(targets.length + ' 人の承認を解除して「承認待ち」に戻します。\n' +
+    if (!(window.SFQ_UI ? await confirmPresentation(targets.length + ' 人の承認を解除して「承認待ち」に戻します。\n' +
       '本人は次回ログイン時に利用申請のやり直しが必要です（学習の進捗は消えません）。\n' +
       (skipped ? '※ 停止中・承認待ちの ' + skipped + ' 件は対象外です。\n' : '') +
-      '\nよろしいですか？')) return;
+      '\nよろしいですか？') : confirm(targets.length + ' 人の承認を解除して「承認待ち」に戻します。\n' +
+      '本人は次回ログイン時に利用申請のやり直しが必要です（学習の進捗は消えません）。\n' +
+      (skipped ? '※ 停止中・承認待ちの ' + skipped + ' 件は対象外です。\n' : '') +
+      '\nよろしいですか？'))) return;
     var FV = firebase.firestore.FieldValue, ts = Date.now();
     Promise.all(targets.map(function (uid) {
       return db.collection(COLLECTION).doc(uid)
@@ -3988,9 +4007,9 @@
       renderAdmin();
     });
   }
-  function bulkBlock() {
+  async function bulkBlock() {
     var uids = Object.keys(adminSelUsers); if (!isAdmin || !db || !uids.length) return;
-    if (!confirm(uids.length + ' 人を一括で「停止」します。よろしいですか？\n（学習できなくなります。解除は各アカウントの「承認」から）')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation(uids.length + ' 人を一括で「停止」します。よろしいですか？\n（学習できなくなります。解除は各アカウントの「承認」から）') : confirm(uids.length + ' 人を一括で「停止」します。よろしいですか？\n（学習できなくなります。解除は各アカウントの「承認」から）'))) return;
     var ts = Date.now();
     Promise.all(uids.map(function (uid) {
       return db.collection(COLLECTION).doc(uid).set({ access: 'blocked', updated: ts }, { merge: true })
@@ -4000,9 +4019,9 @@
       logAdmin('一括停止', n + '人'); toastSafe(n + ' 人を停止しました'); renderAdmin();
     });
   }
-  function bulkResetUsers() {
+  async function bulkResetUsers() {
     var uids = Object.keys(adminSelUsers); if (!isAdmin || !db || !uids.length) return;
-    if (!confirm('⚠️ ' + uids.length + ' 人の学習進捗を全資格まとめてリセットします。\nこの操作は取り消せません。本当に実行しますか？')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation('⚠️ ' + uids.length + ' 人の学習進捗を全資格まとめてリセットします。\nこの操作は取り消せません。本当に実行しますか？') : confirm('⚠️ ' + uids.length + ' 人の学習進捗を全資格まとめてリセットします。\nこの操作は取り消せません。本当に実行しますか？'))) return;
     var FP = firebase.firestore.FieldPath, ts = Date.now();
     Promise.all(uids.map(function (uid) {
       var u = findUser(uid); var ref = db.collection(COLLECTION).doc(uid);
@@ -4017,12 +4036,12 @@
     });
   }
 
-  function revokeAcquire(uid, cert, name) {
+  async function revokeAcquire(uid, cert, name) {
     if (!isAdmin || !db) return;
     var u = findUser(uid); if (!u) return;
     var c = u.certs.filter(function (x) { return x.cert === cert; })[0];
     if (!c || !c.store || !c.store.acquiredDate) { toastSafe('この資格は取得済みではありません'); return; }
-    if (!confirm('「' + name + '」［' + cert + '］の「取得済み」を取り消します。\n本人の学習ロックが解除され、再び学習できるようになります。\n（進捗データはそのまま保持されます）\n\nよろしいですか？')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation('「' + name + '」［' + cert + '］の「取得済み」を取り消します。\n本人の学習ロックが解除され、再び学習できるようになります。\n（進捗データはそのまま保持されます）\n\nよろしいですか？') : confirm('「' + name + '」［' + cert + '］の「取得済み」を取り消します。\n本人の学習ロックが解除され、再び学習できるようになります。\n（進捗データはそのまま保持されます）\n\nよろしいですか？'))) return;
     var ref = db.collection(COLLECTION).doc(uid);
     var FP = firebase.firestore.FieldPath;
     var ns;
@@ -4036,12 +4055,12 @@
         logAdmin('取得済み取消', name + '［' + cert + '］');
         toastSafe('「' + name + '」［' + cert + '］の取得済みを取り消しました'); renderAdmin();
       })
-      .catch(function (e) { alert('取り消しに失敗しました: ' + (e && e.message)); });
+      .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('取り消しに失敗しました: ' + (e && e.message)) : alert('取り消しに失敗しました: ' + (e && e.message))); });
   }
 
-  function adminResetElective(uid, name) {
+  async function adminResetElective(uid, name) {
     if (!isAdmin || !db || !uid) return;
-    if (!confirm('「' + name + '」が選択中の「解除する資格(elective)」をリセットします。\n本人は残りの資格からもう一度選び直せるようになります。\n（取得済みの資格や進捗には影響しません）\n\nよろしいですか？')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation('「' + name + '」が選択中の「解除する資格(elective)」をリセットします。\n本人は残りの資格からもう一度選び直せるようになります。\n（取得済みの資格や進捗には影響しません）\n\nよろしいですか？') : confirm('「' + name + '」が選択中の「解除する資格(elective)」をリセットします。\n本人は残りの資格からもう一度選び直せるようになります。\n（取得済みの資格や進捗には影響しません）\n\nよろしいですか？'))) return;
     var FV = firebase.firestore.FieldValue;
     db.collection(COLLECTION).doc(uid).update({ elective: FV.delete(), updated: Date.now() })
       .then(function () {
@@ -4049,12 +4068,12 @@
         logAdmin('elective リセット', name);
         toastSafe('「' + name + '」の選択をリセットしました'); renderAdmin();
       })
-      .catch(function (e) { alert('リセットに失敗しました: ' + (e && e.message)); });
+      .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('リセットに失敗しました: ' + (e && e.message)) : alert('リセットに失敗しました: ' + (e && e.message))); });
   }
 
-  function resetAccount(uid, cert, name) {
+  async function resetAccount(uid, cert, name) {
     if (!isAdmin || !db) return;
-    if (!confirm('「' + name + '」［' + cert + '］の進捗をリセットします。よろしいですか？')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation('「' + name + '」［' + cert + '］の進捗をリセットします。よろしいですか？') : confirm('「' + name + '」［' + cert + '］の進捗をリセットします。よろしいですか？'))) return;
     var ref = db.collection(COLLECTION).doc(uid);
     var FP = firebase.firestore.FieldPath;
     var p = (cert === '(旧)' || cert === '—')
@@ -4066,12 +4085,12 @@
         logAdmin('進捗リセット', name + '［' + cert + '］');
         toastSafe('「' + name + '」［' + cert + '］をリセットしました'); renderAdmin();
       })
-      .catch(function (e) { alert('リセットに失敗しました: ' + (e && e.message)); });
+      .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('リセットに失敗しました: ' + (e && e.message)) : alert('リセットに失敗しました: ' + (e && e.message))); });
   }
 
-  function deleteAccount(uid, cert, name) {
+  async function deleteAccount(uid, cert, name) {
     if (!isAdmin || !db) return;
-    if (!confirm('「' + name + '」［' + cert + '］の進捗データを削除します。\n（この資格のデータのみ削除。ログインアカウント自体はFirebaseコンソールから削除します）\nよろしいですか？')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation('「' + name + '」［' + cert + '］の進捗データを削除します。\n（この資格のデータのみ削除。ログインアカウント自体はFirebaseコンソールから削除します）\nよろしいですか？') : confirm('「' + name + '」［' + cert + '］の進捗データを削除します。\n（この資格のデータのみ削除。ログインアカウント自体はFirebaseコンソールから削除します）\nよろしいですか？'))) return;
     var ref = db.collection(COLLECTION).doc(uid);
     var FP = firebase.firestore.FieldPath;
     var FV = firebase.firestore.FieldValue;
@@ -4088,7 +4107,7 @@
         logAdmin('進捗削除', name + '［' + cert + '］');
         toastSafe('「' + name + '」［' + cert + '］を削除しました'); renderAdmin();
       })
-      .catch(function (e) { alert('削除に失敗しました: ' + (e && e.message)); });
+      .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('削除に失敗しました: ' + (e && e.message)) : alert('削除に失敗しました: ' + (e && e.message))); });
   }
 
   function fbCatLabel(k) {
@@ -4211,10 +4230,10 @@
     }).join('');
     return head + bar + '<div class="sfqc-fb-list">' + (items || '<div class="sfqc-empty">条件に合う報告がありません。</div>') + '</div><div class="sfqc-divider"></div>';
   }
-  function adminResolveFeedback(fi) {
+  async function adminResolveFeedback(fi) {
     if (!isAdmin || !db) return;
     var r = adminFeedback[fi]; if (!r) return;
-    if (!confirm('この報告を「対応済み」にして削除します。よろしいですか？\n（報告者のデータから取り除かれます）')) return;
+    if (!(window.SFQ_UI ? await confirmPresentation('この報告を「対応済み」にして削除します。よろしいですか？\n（報告者のデータから取り除かれます）') : confirm('この報告を「対応済み」にして削除します。よろしいですか？\n（報告者のデータから取り除かれます）'))) return;
     var FV = firebase.firestore.FieldValue;
     db.collection(COLLECTION).doc(r.uid).update('feedback', FV.arrayRemove(r.fb))
       .then(function () {
@@ -4222,13 +4241,13 @@
         logAdmin('報告対応', (r.name || '') + (r.fb.qid ? '／Q' + r.fb.qid : ''));
         toastSafe('対応済みにしました'); renderAdmin();
       })
-      .catch(function (e) { alert('削除に失敗しました: ' + (e && e.message)); });
+      .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('削除に失敗しました: ' + (e && e.message)) : alert('削除に失敗しました: ' + (e && e.message))); });
   }
-  function replyFeedback(uid, fid, name) {
+  async function replyFeedback(uid, fid, name) {
     if (!isAdmin || !db || !uid || !fid) return;
     var cur = adminFeedback.filter(function (x) { return x.uid === uid && x.fb && String(x.fb.fid) === String(fid); })[0];
     var prev = (cur && cur.reply && cur.reply.msg) || '';
-    var msg = (window.prompt('「' + (name || '') + '」さんへの返信を入力してください（本人のアプリに表示されます）', prev) || '').trim();
+    var msg = ((window.SFQ_UI ? await promptPresentation('「' + (name || '') + '」さんへの返信を入力してください（本人のアプリに表示されます）', prev) : window.prompt('「' + (name || '') + '」さんへの返信を入力してください（本人のアプリに表示されます）', prev)) || '').trim();
     if (!msg) return;
     var reply = { msg: msg.slice(0, 1000), ts: Date.now(), by: currentName || 'admin' };
     db.collection(COLLECTION).doc(uid).update(new firebase.firestore.FieldPath('fbReplies', String(fid)), reply)
@@ -4237,7 +4256,7 @@
         logAdmin('返信', (name || '') + '／Q' + (cur && cur.fb && cur.fb.qid ? cur.fb.qid : '-'));
         toastSafe('返信を送信しました'); renderAdmin();
       })
-      .catch(function (e) { alert('返信に失敗しました: ' + (e && e.message)); });
+      .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('返信に失敗しました: ' + (e && e.message)) : alert('返信に失敗しました: ' + (e && e.message))); });
   }
   function feedbackRows() {
     return adminFeedback.map(function (r) {
@@ -4254,12 +4273,12 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
   function exportFeedbackJson() {
-    if (!adminFeedback.length) { alert('書き出すデータがありません。'); return; }
+    if (!adminFeedback.length) { (window.SFQ_UI ? window.SFQ_UI.alert('書き出すデータがありません。') : alert('書き出すデータがありません。')); return; }
     var blob = new Blob([JSON.stringify(feedbackRows(), null, 2)], { type: 'application/json;charset=utf-8;' });
     dlBlob(blob, 'sfquiz-feedback-' + new Date().toISOString().slice(0, 10) + '.json');
   }
   function exportFeedbackCsv() {
-    if (!adminFeedback.length) { alert('書き出すデータがありません。'); return; }
+    if (!adminFeedback.length) { (window.SFQ_UI ? window.SFQ_UI.alert('書き出すデータがありません。') : alert('書き出すデータがありません。')); return; }
     var head = ['日時', '名前', 'UID', '資格', '問題ID', '種類', '内容', '問題文', '参照', '版', 'UA', 'URL'];
     var lines = [head.join(',')];
     feedbackRows().forEach(function (r) {
@@ -4281,7 +4300,7 @@
   function exportQuestionRates(fmt) {
     var cert = dashCert();
     var rows = questionRateRows(cert);
-    if (!rows.length) { alert('書き出すデータがありません。'); return; }
+    if (!rows.length) { (window.SFQ_UI ? window.SFQ_UI.alert('書き出すデータがありません。') : alert('書き出すデータがありません。')); return; }
     var stamp = new Date().toISOString().slice(0, 10);
     if (fmt === 'json') {
       dlBlob(new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json;charset=utf-8;' }),
@@ -4299,7 +4318,7 @@
   }
 
   function exportCsv() {
-    if (!adminRows.length) { alert('書き出すデータがありません。'); return; }
+    if (!adminRows.length) { (window.SFQ_UI ? window.SFQ_UI.alert('書き出すデータがありません。') : alert('書き出すデータがありません。')); return; }
     var head = [
       'ID', 'メール', 'UID', '資格', '最終更新',
       '解答済み問題', '総回答回数', '正解', '不正解', '正答率(%)', '連続正解',

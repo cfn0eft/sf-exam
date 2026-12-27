@@ -138,7 +138,7 @@
       var previous = await saved();
       var registration = await activateWorker();
       cacheName = PREFIX + Date.now() + '-' + id(); var cache = await caches.open(cacheName);
-      var files = ['certifications/sales-cloud/offline.html', 'quiz-engine.js', 'quiz.css', 'preparation.css', 'apple-ui.js', 'apple-ui.css', 'flight-core.js', 'flight.js', 'changelog.js', 'figures.js', 'manifest.webmanifest', 'icons/sf-exam-glass-ribbon.png', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+      var files = ['certifications/sales-cloud/offline.html', 'quiz-engine.js', 'quiz.css', 'preparation.css', 'apple-ui.js', 'apple-ui.css', 'ui-dialogs.js', 'flight-core.js', 'flight.js', 'changelog.js', 'figures.js', 'manifest.webmanifest', 'icons/sf-exam-glass-ribbon.png', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
       ['domains', 'vocab', 'navmap', 'cram', 'compare', 'lessons'].forEach(function (name) { files.push('certifications/sales-cloud/data/' + name + '.json'); });
       for (var i = 0; i < files.length; i++) {
         status('機内用の画面と教材を保存しています… ' + (i + 1) + '/' + files.length);

@@ -10,12 +10,13 @@ for(const file of files){
  assert.deepEqual(collect(after,/\bid="([^"]+)"/g),oldIds,file+' IDs');assert.deepEqual(collect(after,/\bon(?:click|input|change)="([^"]+)"/g),oldActions,file+' actions');
  assert.equal((after.match(/href="(?:\.\.\/)*apple-ui.css"/g)||[]).length,1);assert.equal((after.match(/src="(?:\.\.\/)*apple-ui.js"/g)||[]).length,1);actions+=oldActions.length;ids+=oldIds.length;
 }
-for(const file of ['quiz-engine.js','cloud-sync.js','question-bank.js','progression.js','firestore.rules','firebase-config.js','flight.js','flight-core.js','question-catalog.json']){
+for(const file of ['question-bank.js','progression.js','firestore.rules','firebase-config.js','flight.js','flight-core.js','question-catalog.json']){
  const before=cp.execFileSync('git',['show',ref+':'+file],{cwd:root});
  let after=fs.readFileSync(path.join(root,file)).toString('utf8').replace(/\r\n/g,'\n');
  // Presentation assets are the only allowed flight adapter difference.
- if(file==='flight.js')after=after.replace("'apple-ui.js', 'apple-ui.css', ",'').replace("'icons/sf-exam-glass-ribbon.png', ",'');
+ if(file==='flight.js')after=after.replace("'apple-ui.js', 'apple-ui.css', 'ui-dialogs.js', ",'').replace("'icons/sf-exam-glass-ribbon.png', ",'');
  assert.deepEqual(after,before.toString('utf8').replace(/\r\n/g,'\n'),file+' logic unchanged');
 }
 const ui=fs.readFileSync(path.join(root,'apple-ui.js'),'utf8');assert(!/fetch\(|XMLHttpRequest|firebase\.|SFQ_BANK\.|\.hist\s*=|resetAll\(/.test(ui));
-console.log(JSON.stringify({passed:true,pages:files.length,idsPreserved:ids,actionsPreserved:actions,coreFilesUnchanged:8,flightLogicUnchanged:true}));
+require('./test-presentation-boundary');
+console.log(JSON.stringify({passed:true,pages:files.length,idsPreserved:ids,actionsPreserved:actions,coreFilesUnchanged:6,flightLogicUnchanged:true,presentationBoundary:true}));
