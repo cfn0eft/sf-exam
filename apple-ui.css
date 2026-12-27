@@ -3,7 +3,9 @@
 :root[data-apple-appearance]{--radius:24px;--shadow:var(--apple-shadow);--shadow-hover:var(--apple-shadow);--ui-card-radius:24px;--ui-control-radius:13px;--tab:78px}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Sans','Noto Sans JP',sans-serif;line-height:1.65;background:var(--bg);color:var(--text)}
 button,input,select,textarea{font-family:inherit}button{letter-spacing:0}button:disabled{cursor:default}
-.apple-wordmark{font-size:19px;font-weight:650;letter-spacing:-.045em;color:var(--text);text-decoration:none;margin-right:14px;white-space:nowrap}
+.apple-wordmark{display:inline-flex;align-items:center;gap:8px;min-height:44px;flex-shrink:0;font-size:19px;font-weight:650;letter-spacing:-.045em;color:var(--text);text-decoration:none;margin-right:14px;white-space:nowrap}
+.apple-brand-logo{display:block;width:36px;height:36px;object-fit:contain;border-radius:10px;flex-shrink:0}.apple-wordmark:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:12px}.hero-copy>.apple-wordmark{margin:0 0 18px;font-size:20px}
+@media(max-width:899px){.topbar .apple-brand-logo{width:30px;height:30px;border-radius:8px}.topbar .apple-wordmark{gap:5px}}
 
 .topbar{background:var(--apple-glass);color:var(--text);box-shadow:none;border-bottom:1px solid var(--border);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .topbar-btn{color:var(--text);font-size:17px;background:transparent}.topbar-btn:hover{background:var(--muted)}.topbar-title{font-size:13px;font-weight:500;color:var(--text-sub)}

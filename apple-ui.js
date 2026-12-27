@@ -92,7 +92,13 @@
  }
  function init(){
   var top=document.querySelector('.topbar');
-  if(top&&!top.querySelector('.apple-wordmark')){var brand=document.createElement('a');brand.className='apple-wordmark';brand.textContent='SF-exam';brand.href=window.SFQ_HOME_URL||'../../index.html';brand.setAttribute('aria-label','資格一覧へ');top.insertBefore(brand,top.firstChild);}
+  var catalog=document.querySelector('.hero-copy');
+  if((top||catalog)&&!document.querySelector('.apple-wordmark')){
+   var brand=document.createElement('a');brand.className='apple-wordmark';brand.href=top?(window.SFQ_HOME_URL||'../../index.html'):'index.html';brand.setAttribute('aria-label','SF-exam 資格一覧へ');
+   var logo=document.createElement('img');logo.className='apple-brand-logo';logo.src=new URL('icons/sf-exam-glass-ribbon.png',new URL(brand.href,location.href)).href;logo.alt='';logo.width=36;logo.height=36;logo.decoding='async';
+   var wordmark=document.createElement('span');wordmark.textContent='SF-exam';brand.append(logo,wordmark);
+   (top||catalog).insertBefore(brand,(top||catalog).firstChild);
+  }
   var names={'.ff-tools-head h2':'教材・演習','.ff-find-head h2':'検索・出題設定','.ff-page-intro h1':'学習統計','.hero h1':'資格一覧'};
   Object.keys(names).forEach(function(selector){var node=document.querySelector(selector);if(node)node.textContent=names[selector];});
   var stats=document.querySelector('.ff-page-intro');if(stats)stats.setAttribute('aria-label','学習統計');
