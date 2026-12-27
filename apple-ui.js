@@ -24,6 +24,7 @@
   hat:'<path d="m2 8 10-5 10 5-10 5L2 8Zm4 3v6c4 3 8 3 12 0v-6m4-3v9"/>',
   search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
   check:'<path d="m5 12 4 4L19 6"/>',
+  chevron:'<path d="m6 9 6 6 6-6"/>',
   alert:'<path d="m12 3 10 18H2L12 3Zm0 6v5m0 3h.01"/>',
   x:'<path d="m6 6 12 12M6 18 18 6"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="m9 3-1 3-3 1-2 5 2 5 3 1 1 3h6l1-3 3-1 2-5-2-5-3-1-1-3H9Z"/>',
@@ -38,19 +39,55 @@
  };
  function svg(name){var node=document.createElementNS('http://www.w3.org/2000/svg','svg');node.setAttribute('viewBox','0 0 24 24');node.setAttribute('fill','none');node.setAttribute('stroke','currentColor');node.setAttribute('stroke-width','1.55');node.setAttribute('stroke-linecap','round');node.setAttribute('stroke-linejoin','round');node.setAttribute('aria-hidden','true');node.setAttribute('focusable','false');node.setAttribute('class','apple-line-icon');node.innerHTML=paths[name]||paths.layers;return node;}
  function slot(node,name){if(!node)return;if(node.dataset.appleLine===name&&node.querySelector('svg'))return;node.replaceChildren(svg(name));node.dataset.appleLine=name;}
- var glyphs={'📖':'book','📚':'library','🏠':'home','📊':'chart','🔤':'library','⏱️':'clock','⏱':'clock','🧠':'review','🔁':'review','🔂':'review','🗓️':'calendar','📅':'calendar','🎯':'target','🎓':'hat','⚡':'flash','📓':'note','📋':'cases','⚙️':'gear','⚙':'gear','🔍':'search','👤':'user','❓':'help','🔔':'bell','🗂️':'folder','🗂':'folder','🚩':'flag','📝':'note','✈':'plane','💾':'download','🔄':'review','🛠️':'gear','🗑️':'x','⌨️':'layers','🔀':'shuffle','💡':'sun','📄':'note','📲':'layers','👑':'user','✅':'check','❌':'x','🤔':'help','🆕':'layers','✨':'flash','📕':'book','🟢':'layers','🟡':'layers','🔴':'layers','⚠️':'alert','🔗':'layers','💼':'cases','🧭':'target','🏷️':'layers','🎛️':'gear','🤖':'layers','🗃️':'library','🖼️':'layers','🔥':'flash','🏅':'hat'};
+ var glyphs={'🅣':'note','★':'star','📖':'book','📚':'library','🏠':'home','📊':'chart','🔤':'library','⏱️':'clock','⏱':'clock','🧠':'review','🔁':'review','🔂':'review','🗓️':'calendar','📅':'calendar','🎯':'target','🎓':'hat','⚡':'flash','📓':'note','📋':'cases','⚙️':'gear','⚙':'gear','🔍':'search','👤':'user','❓':'help','🔔':'bell','🗂️':'folder','🗂':'folder','🚩':'flag','📝':'note','✈':'plane','💾':'download','🔄':'review','🛠️':'gear','🗑️':'x','⌨️':'layers','🔀':'shuffle','💡':'sun','📄':'note','📲':'layers','👑':'user','✅':'check','❌':'x','🤔':'help','🆕':'layers','✨':'flash','📕':'book','🟢':'layers','🟡':'layers','🔴':'layers','⚠️':'alert','🔗':'layers','💼':'cases','🧭':'target','🏷️':'layers','🎛️':'gear','🤖':'layers','🗃️':'library','🖼️':'layers','🔥':'flash','🏅':'hat'};
  function decorate(){
   var fixed={'#nb-home .nav-icon':'home','#nb-study .nav-icon':'book','#nb-apple-review .nav-icon':'review','#nb-apple-materials .nav-icon':'library','#nb-textbook .nav-icon':'book','#nb-vocab .nav-icon':'library','#nb-stats .nav-icon':'chart','#btn-back':'arrow','#btn-mypage':'user','#btn-guide':'help','.hh-gear':'gear'};
   Object.keys(fixed).forEach(function(selector){document.querySelectorAll(selector).forEach(function(node){slot(node,fixed[selector]);});});
   var news=document.getElementById('btn-news');if(news&&!news.querySelector('svg')){Array.from(news.childNodes).forEach(function(n){if(n.nodeType===3)n.remove();});news.insertBefore(svg('bell'),news.firstChild);}
   var backLink=document.querySelector('.topbar>a.topbar-btn');if(backLink)slot(backLink,'folder');
-  document.querySelectorAll('.bi,.qe-ic,.todo-ico,.mp-ic,.card-icon,.lp-news-ic,.lp-focus-icon,.mp-avatar,.qsearch-ic').forEach(function(node){var text=node.textContent.trim();var key=Object.keys(glyphs).find(function(g){return text.includes(g);});if(key)slot(node,glyphs[key]);});
+  document.querySelectorAll('.bi,.qe-ic,.todo-ico,.mp-ic,.card-icon,.lp-news-ic,.lp-focus-icon,.mp-avatar,.qsearch-ic,.hp-ic').forEach(function(node){var text=node.textContent.trim();var key=Object.keys(glyphs).find(function(g){return text.includes(g);});if(key)slot(node,glyphs[key]);});
   document.querySelectorAll('.bmbtn').forEach(function(node){var on=node.getAttribute('aria-pressed')==='true';if(!node.querySelector('svg'))slot(node,'star');node.classList.toggle('apple-starred',on);});
-  document.querySelectorAll('button,summary,.qbadge,.bank-brand,.sec-label,.gc-mtitle,.gc-mname,.hh-cd,.hh-streak').forEach(function(node){
+  document.querySelectorAll('button,summary,label.chip,.qbadge,.bank-brand,.sec-label,.gc-mtitle,.gc-mname,.hh-cd,.hh-streak').forEach(function(node){
    if(node.closest('.choices,.qtext,.exp-box,.les-body,.les-code')||node.matches('.choice'))return;
    var walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT),texts=[];while(walker.nextNode())if(!walker.currentNode.parentElement.closest('svg'))texts.push(walker.currentNode);
    texts.forEach(function(textNode){var text=textNode.nodeValue,key=Object.keys(glyphs).find(function(g){return text.includes(g);});if(!key)return;var clean=text;Object.keys(glyphs).forEach(function(g){clean=clean.split(g).join('');});if(clean===text)return;textNode.nodeValue=clean;if(!node.querySelector('svg')){node.classList.add('apple-icon-control');node.insertBefore(svg(glyphs[key]),node.firstChild);}});
   });
+  refineDisclosures();
+ }
+ function refineDisclosures(){
+  var settings=document.querySelector('.settings-acc'),body=settings&&settings.querySelector('.settings-body');
+  if(body&&!body.dataset.appleGrouped){
+   var bars=body.querySelectorAll(':scope>.filter-bar'),labels=body.querySelectorAll(':scope>.sec-label');
+   if(bars.length===2&&labels.length===2){
+    body.dataset.appleGrouped='true';
+    function group(title,kind,items,label){var section=document.createElement('section');section.className='apple-filter-group apple-filter-'+kind;section.setAttribute('role','group');section.setAttribute('aria-label',title);var heading=label||document.createElement('h3');heading.className='apple-filter-label';heading.textContent=title;var row=document.createElement('div');row.className='filter-bar';items.forEach(function(item){if(item)row.appendChild(item);});section.append(heading,row);return section;}
+    var source=group('出典','source',Array.from(bars[0].children),labels[0]);
+    var sourceLabel=document.createElement('span');sourceLabel.className='apple-filter-hint';sourceLabel.textContent='複数選択可';source.querySelector('.apple-filter-label').appendChild(sourceLabel);
+    var target=group('出題対象','target',Array.from(bars[1].children).filter(function(n){return !['chip-d1','chip-d2','chip-d3','chip-shuf','chip-cshuf'].includes(n.id);}),labels[1]);
+    var difficulty=group('難易度','difficulty',['chip-d1','chip-d2','chip-d3'].map(function(id){return document.getElementById(id);}));
+    var order=group('ランダム出題','order',['chip-shuf','chip-cshuf'].map(function(id){return document.getElementById(id);}));
+    var keyword=document.createElement('div');keyword.className='apple-filter-keyword';var select=document.getElementById('f-kw');if(select)keyword.appendChild(select);
+    var footer=document.createElement('div');footer.className='apple-filter-footer';var count=document.getElementById('f-count'),reset=body.querySelector('.reset-link');if(count)footer.appendChild(count);if(reset)footer.appendChild(reset);
+    bars.forEach(function(bar){bar.remove();});body.append(source,target,difficulty,order,keyword,footer);
+    new MutationObserver(function(){refineDisclosures();}).observe(body,{attributes:true,attributeFilter:['class'],subtree:true});
+   }
+  }
+  document.querySelectorAll('.settings-body button.chip').forEach(function(button){if(button.getAttribute('role')==='checkbox'){button.removeAttribute('aria-pressed');return;}var value=String(button.classList.contains('on'));if(button.getAttribute('aria-pressed')!==value)button.setAttribute('aria-pressed',value);});
+  document.querySelectorAll('#f-kw option').forEach(function(option){if(option.textContent.includes('🏷️'))option.textContent=option.textContent.replace('🏷️','').trim();});
+  document.querySelectorAll('.home-progress .hp-t').forEach(function(title){if(title.textContent!=='資格の取得を記録')title.textContent='資格の取得を記録';});
+  [
+   ['.settings-acc','出題設定','gear'],['.ff-cert-progress','資格の進行・取得設定','hat'],['.ff-review-panel','復習メニュー','review'],['.apple-missions','XP・ミッション','target'],['.ff-badges-disclosure','獲得バッジ','star']
+  ].forEach(function(item){document.querySelectorAll(item[0]).forEach(function(details){
+   var summary=details.querySelector(':scope>summary');if(!summary)return;
+   if(!details.classList.contains('apple-disclosure')){
+    details.classList.add('apple-disclosure');var icon=document.createElement('span');icon.className='apple-disclosure-icon';icon.appendChild(svg(item[2]));
+    var copy=document.createElement('span');copy.className='apple-disclosure-copy';var title=document.createElement('span');title.className='apple-disclosure-title';title.textContent=item[1];copy.appendChild(title);
+    var existing=summary.querySelector('#ff-review-count');if(existing){existing.classList.add('apple-disclosure-meta');copy.appendChild(existing);}
+    if(details.matches('.settings-acc')){var meta=document.createElement('span');meta.className='apple-disclosure-meta';copy.appendChild(meta);}
+    var arrow=document.createElement('span');arrow.className='apple-disclosure-arrow';arrow.appendChild(svg('chevron'));summary.replaceChildren(icon,copy,arrow);
+   }
+   if(details.matches('.settings-acc')){var count=document.getElementById('f-count'),meta=summary.querySelector('.apple-disclosure-meta');var value=count&&count.textContent.trim()||'出典・対象・並び順';if(meta.textContent!==value)meta.textContent=value;}
+  });});
  }
  var learningGroup='study';
  function makeHub(id,title,items){var page=document.createElement('section');page.id='pg-apple-'+id;page.className='page apple-hub';page.setAttribute('aria-label',title);var heading=document.createElement('h1');heading.className='apple-hub-title';heading.textContent=title;page.appendChild(heading);var grid=document.createElement('div');grid.className='apple-hub-grid';page.appendChild(grid);
