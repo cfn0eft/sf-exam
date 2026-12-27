@@ -28,37 +28,46 @@ const p = { acquired, locked: {}, elective: 'agentforce' };
 assert.equal(P.stateOf('sf-admin'), 'open');
 assert.equal(P.stateOf('app-builder'), 'locked');
 assert.equal(P.stateOf('developer', { acquired: { 'app-builder': '2026-01-01' } }), 'open');
-for (const slug of P.POOL) {
-  assert.equal(P.stateOf(slug, p), 'restricted');
-  assert.equal(P.canChoose(slug, p), false);
-  assert.equal(P.unlocked(slug, p), false);
-  assert.equal(P.stateOf(slug, { acquired: { [slug]: '2026-01-01' } }), 'restricted');
+for (const legacy of [undefined, false, true, 'true']) {
+  ctx.SFQ_SPECIALIST_ACCESS = legacy;
+  assert.equal(P.canUseSpecialist(), true, '個別許可の値は専門資格を制限しない');
+  for (const slug of P.POOL) {
+    assert.equal(P.restrictedOf(slug), false);
+    assert.equal(P.stateOf(slug, p), slug === 'agentforce' ? 'open' : 'locked');
+    assert.equal(P.canChoose(slug, { acquired, elective: '' }), true);
+    assert.equal(P.canChoose(slug, { acquired: {}, elective: '' }), false);
+    assert.equal(P.stateOf(slug, { acquired: {}, elective: slug }), 'locked', 'コア取得前の直接URLを解除しない');
+  }
 }
 storage.set('sfq_elective', 'agentforce');
-storage.set('sfqdev_v1', JSON.stringify({ acquiredDate: '2026-01-01', specialistAccess: true }));
-assert.equal(P.stateOf('agentforce'), 'restricted', 'ローカル進捗は許可の代わりにならない');
-ctx.SFQ_SPECIALIST_ACCESS = true;
-assert.equal(P.stateOf('agentforce', p), 'open');
+storage.set('sfqdev_v1', JSON.stringify({ acquiredDate: '2026-01-01', specialistAccess: false }));
+assert.equal(P.stateOf('agentforce'), 'open', 'コア取得後は個別許可なしで選択した資格を学習できる');
 assert.equal(P.stateOf('sales-cloud', p), 'locked');
 assert.equal(P.canChoose('sales-cloud', p), false, '同時に複数資格は選択できない');
 assert.equal(P.canChoose('sales-cloud', { acquired, elective: '' }), true);
 assert.equal(P.canChoose('sales-cloud', { acquired: {}, elective: '' }), false);
 assert.equal(P.stateOf('agentforce', { ...p, locked: { agentforce: 1 } }), 'acquired');
+assert.equal(P.canChoose('sales-cloud', { acquired: {...acquired, agentforce:'2026-04-01'}, elective:'agentforce' }), true, '専門資格取得後は次の1資格を選べる');
 assert.equal(P.stateOf('future-cert', p), 'coming');
+assert(!P.ruleHtml().includes('許可を受けた'));
+assert(P.ruleHtml().includes('1つずつ'));
 ctx.SFQ_PROGRESS = p;
 ctx.CERT_CONFIG = { slug: 'agentforce' };
 P.renderGate();
 assert.equal(node('app-main').inert, false);
 ctx.SFQ_SPECIALIST_ACCESS = false;
 listeners['sfq-progress']();
-assert.equal(node('pgl-title').textContent, '利用できません');
-assert.equal(node('app-main').inert, true);
+assert.equal(node('app-main').inert, false, '旧許可の解除では再ロックしない');
+ctx.SFQ_PROGRESS = { acquired, locked: {}, elective: 'sales-cloud' };
+listeners['sfq-progress']();
+assert.equal(node('app-main').inert, true, '選択していない資格の直接URLはロックを維持');
+assert.equal(node('pgl-title').textContent, 'この資格はまだ解除されていません');
 ctx.SFQ_IS_ADMIN = true;
 for (const slug of P.ORDER.concat(P.POOL)) assert.equal(P.stateOf(slug, {}), 'open');
 listeners['sfq-progress']();
 assert.equal(node('app-main').inert, false);
 ctx.SFQ_IS_ADMIN = false;
-assert.equal(P.stateOf('agentforce'), 'restricted');
+assert.equal(P.stateOf('agentforce'), 'locked');
 // A stale local store must never flash a lock before cloud progress is ready.
 ctx.location.hostname = 'cfn0eft.github.io';
 ctx.CERT_CONFIG = { slug: 'developer' };
@@ -94,4 +103,4 @@ ctx.SFQ_PROGRESS_READY = false;
 assert.equal(P.isReady(), true);
 ctx.SFQ_EMULATOR = true;
 assert.equal(P.isReady(), false, 'エミュレータではクラウド同様に確認を待つ');
-console.log('✅ コア資格・専門資格の許可・取得順・直接URL・許可解除・管理者の回帰テスト成功');
+console.log('✅ 個別許可廃止・コア取得順・専門1資格ずつ・直接URL・認証待ち・管理者の回帰テスト成功');

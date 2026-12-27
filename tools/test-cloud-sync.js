@@ -111,35 +111,27 @@ t('起動時の認証: 復元中は準備画面、未ログイン確定時だけ
   ok(!app.get('sfqc-overlay').classList.contains('show'));
 });
 
-t('専門資格の利用許可: 明示的な許可と利用承認の両方が必要で、解除・ログアウト時に失効する', () => {
-  T.publishSpecialistAccess({ access: 'approved', specialistAccess: true });
-  eq(sandbox.SFQ_SPECIALIST_ACCESS, true);
-  for (const data of [null, {}, { access: 'approved' }, { access: 'approved', specialistAccess: false },
-    { access: 'approved', specialistAccess: 'true' }, { access: 'pending', specialistAccess: true },
-    { access: 'blocked', specialistAccess: true }]) {
-    T.publishSpecialistAccess(data);
-    eq(sandbox.SFQ_SPECIALIST_ACCESS, false);
-  }
-});
-
-t('進捗の通知: 取得済み情報と利用許可がそろってから準備完了を通知する', () => {
+t('専門資格の個別許可は廃止され、旧フィールドは進捗通知や承認を変更しない', () => {
+  eq(typeof T.publishSpecialistAccess, 'undefined');
+  ok(!src.includes('data-specialist-uid'));
+  ok(!src.includes('setSpecialistAccess'));
   const seen = [];
   sandbox.Event = class { constructor(type) { this.type = type; } };
-  sandbox.dispatchEvent = () => seen.push({ ready: sandbox.SFQ_PROGRESS_READY, acquired: sandbox.SFQ_PROGRESS.acquired['app-builder'], specialist: sandbox.SFQ_SPECIALIST_ACCESS });
-  sandbox.SFQ_SPECIALIST_ACCESS = false;
-  T.publishProgress({ access: 'approved', specialistAccess: true, stores: { 'app-builder': { acquiredDate: '2026-09-01' } } });
-  ok(seen.length > 0);
-  seen.forEach(s => { eq(s.ready, true); eq(s.acquired, '2026-09-01'); eq(s.specialist, true); });
-  seen.length = 0;
-  T.publishProgress(null);
-  ok(seen.length > 0);
-  seen.forEach(s => { eq(s.ready, false); eq(s.acquired, undefined); eq(s.specialist, false); });
+  sandbox.dispatchEvent = () => seen.push({ ready: sandbox.SFQ_PROGRESS_READY, acquired: sandbox.SFQ_PROGRESS.acquired['app-builder'] });
+  for (const legacy of [undefined, false, true, 'true']) {
+    seen.length = 0;
+    T.publishProgress({ access: 'approved', specialistAccess: legacy, stores: { 'app-builder': { acquiredDate: '2026-09-01' } } });
+    ok(seen.length > 0);
+    seen.forEach(s => { eq(s.ready, true); eq(s.acquired, '2026-09-01'); });
+  }
+  seen.length = 0; T.publishProgress(null);
+  seen.forEach(s => { eq(s.ready, false); eq(s.acquired, undefined); });
   delete sandbox.dispatchEvent;
 });
 
-t('Firestoreルール: 専門資格の利用許可を本人が作成・変更できない', () => {
+t('Firestoreルール: 旧許可フィールドと本人更新フィールドの境界は維持', () => {
   const keys = rulesSrc.match(/function selfKeys\(\)\s*\{([\s\S]*?)\n\s*\}/)[1];
-  ok(!keys.includes("'specialistAccess'"), '管理者専用の許可を本人に開放しない');
+  ok(!keys.includes("'specialistAccess'"), '廃止済みの旧フィールドを本人更新の対象へ追加しない');
   ok(/request.resource.data.keys\(\).hasOnly\(selfKeys\(\)\)/.test(rulesSrc));
   ok(/affectedKeys\(\).hasOnly\(selfKeys\(\)\)/.test(rulesSrc));
 });

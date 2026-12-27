@@ -112,10 +112,18 @@ test('ログアウト・別アカウント・承認取り消しで保存を削�
     const t = setup(); await t.bank.load('developer'); action(t); await until(async () => !(await record(t.indexedDB)));
   }
 });
-test('専門資格の許可変更でも保存を削除する', async () => {
-  const t = setup(); t.snapshot({ access: 'approved', specialistAccess: true }); await t.bank.load('developer');
-  t.snapshot({ access: 'approved', specialistAccess: false }); await until(async () => !(await record(t.indexedDB)));
+test('廃止した個別許可の値が変わってもキャッシュと進行中の取得を維持する', async () => {
+  const t = setup(); await t.bank.load('developer');
+  const generation = t.bank.generation(), saved = await record(t.indexedDB), initialReads = t.reads.length;
+  for (const legacy of [true, false, undefined, 'true']) {
+    t.snapshot({ access: 'approved', specialistAccess: legacy });
+    assert.equal(t.bank.generation(), generation);
+    assert.deepEqual(await record(t.indexedDB), saved);
+    await t.bank.load('developer');
+  }
+  assert.equal(t.reads.length, initialReads + 4, 'manifestのオンライン承認は毎回確認し本文は再取得しない');
 });
+
 test('異なるアカウントで再表示した場合は本文を再取得する', async () => {
   const t = setup(); await t.bank.load('developer'); const next = setup(t.indexedDB); next.login('other-user');
   await next.bank.load('developer'); assert.equal(next.reads.length, original.chunks.length + 1);

@@ -7,10 +7,11 @@ for(const file of files){
  const before=cp.execFileSync('git',['show',ref+':'+file],{cwd:root,encoding:'utf8'}),after=fs.readFileSync(path.join(root,file),'utf8');
  const collect=(source,regex)=>[...source.matchAll(regex)].map(m=>m[1]);
  const oldIds=collect(before,/\bid="([^"]+)"/g),oldActions=collect(before,/\bon(?:click|input|change)="([^"]+)"/g);
+ if(file==='index.html'){const removed=oldActions.lastIndexOf('if(window.SFQ_PROG)SFQ_PROG.openInfo()');assert(removed>=0);oldActions.splice(removed,1);}
  assert.deepEqual(collect(after,/\bid="([^"]+)"/g),oldIds,file+' IDs');assert.deepEqual(collect(after,/\bon(?:click|input|change)="([^"]+)"/g),oldActions,file+' actions');
  assert.equal((after.match(/href="(?:\.\.\/)*apple-ui.css(?:\?v=\d+)?"/g)||[]).length,1);assert.equal((after.match(/src="(?:\.\.\/)*apple-ui.js(?:\?v=\d+)?"/g)||[]).length,1);actions+=oldActions.length;ids+=oldIds.length;
 }
-for(const file of ['question-bank.js','progression.js','firestore.rules','firebase-config.js','flight.js','flight-core.js','question-catalog.json']){
+for(const file of ['firebase-config.js','flight.js','flight-core.js','question-catalog.json']){
  const before=cp.execFileSync('git',['show',ref+':'+file],{cwd:root});
  let after=fs.readFileSync(path.join(root,file)).toString('utf8').replace(/\r\n/g,'\n');
  // Presentation assets are the only allowed flight adapter difference.
@@ -19,4 +20,4 @@ for(const file of ['question-bank.js','progression.js','firestore.rules','fireba
 }
 const ui=fs.readFileSync(path.join(root,'apple-ui.js'),'utf8');assert(!/fetch\(|XMLHttpRequest|firebase\.|SFQ_BANK\.|\.hist\s*=|resetAll\(/.test(ui));
 require('./test-presentation-boundary');
-console.log(JSON.stringify({passed:true,pages:files.length,idsPreserved:ids,actionsPreserved:actions,coreFilesUnchanged:6,flightLogicUnchanged:true,presentationBoundary:true}));
+console.log(JSON.stringify({passed:true,pages:files.length,idsPreserved:ids,actionsPreserved:actions,coreFilesUnchanged:3,flightLogicUnchanged:true,presentationBoundary:true}));

@@ -73,7 +73,7 @@
         if (snap.metadata.hasPendingWrites) return;
         if (snap.metadata.fromCache) { invalidate('', false); return; }
         var data = snap.exists ? snap.data() : {};
-        var key = [uid, data.access || '', data.specialistAccess === true].join(':');
+        var key = [uid, data.access || ''].join(':');
         if ((confirmedKey && confirmedKey !== key) || data.access === 'blocked' || data.access === 'pending') clearStored();
         confirmedKey = key;
         // Admins may have no own progress document. Server Rules authorize each load.

@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script src="analytics.js?v=228"></script>
-<script src="maintenance.js?v=228"></script>
+<script src="analytics.js?v=229"></script>
+<script src="maintenance.js?v=229"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
 <meta name="description" content="Salesforce 認定資格8種（アドミニストレーター・Platform アプリビルダー・デベロッパー・Agentforce Specialist・Sales Cloud／Service Cloud／Experience Cloud コンサルタント・Sharing and Visibility アーキテクト）の無料学習クイズ。本番形式の模試・分野別の弱点分析・間違いノート・用語帳・SRS復習で合格まで伴走します。">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -142,10 +142,10 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
 .card.planned{cursor:default}.card.planned .card-icon,.card.planned .card-title,.card.planned .card-desc,.card.planned .card-meta{opacity:.82}.planned-source{margin:0 0 12px;font-size:11px;line-height:1.6;color:var(--text-sub)}
 .lp-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:42px;padding-top:20px;border-top:1px solid var(--border);font-size:12px;color:var(--text-sub)}.lp-footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:3px}
 </style>
-<link rel="stylesheet" href="preparation.css?v=228">
-<link rel="stylesheet" href="apple-ui.css?v=228">
-<script defer src="ui-dialogs.js?v=228"></script>
-<script defer src="apple-ui.js?v=228"></script>
+<link rel="stylesheet" href="preparation.css?v=229">
+<link rel="stylesheet" href="apple-ui.css?v=229">
+<script defer src="ui-dialogs.js?v=229"></script>
+<script defer src="apple-ui.js?v=229"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">メインコンテンツへ移動</a>
@@ -218,7 +218,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
   </div>
 </div>
 
-<script src="progression.js?v=228"></script>
+<script src="progression.js?v=229"></script>
 <script>
   const CERTS = [
     { slug:'sf-admin', storageKey:'sfq_v4', icon:'☁️', short:'Platform アドミニストレーター', title:'Salesforce 認定<br>Platform アドミニストレーター',
@@ -330,7 +330,6 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
     var href='certifications/'+c.slug+'/index.html';
     if(!P)return '<a class="card current" data-slug="'+c.slug+'" href="'+href+'"><span class="card-state state-current">学習可</span>'+inner+'</a>';
     var st=P.stateOf(c.slug);
-    if(st==='restricted')return '';
     if(st==='coming')return '<div class="card locked" data-slug="'+c.slug+'" aria-disabled="true"><span class="card-state state-locked">準備中</span>'+inner+'<div class="lock-reason">現在準備中です。</div></div>';
     if(P.acquiredOf(c.slug))return '<a class="card acq" data-slug="'+c.slug+'" href="'+href+'"><span class="card-state state-acquired">取得済み</span>'+inner+'</a>';
     if(st==='open')return '<a class="card current" data-slug="'+c.slug+'" href="'+href+'"><span class="card-state state-current">'+(P.isAdmin()?'確認可':'学習中')+'</span>'+inner+'</a>';
@@ -351,7 +350,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
   function renderFocus(P,acquired){
     var request=++lpFocusRequest;
     var box=document.getElementById('lp-focus'),progress=document.getElementById('lp-progress-value');if(!box)return;
-    if(progress)progress.innerHTML=acquired+' <small>/ '+(P&&P.canUseSpecialist()?CERTS.length:3)+'資格</small>';
+    if(progress)progress.innerHTML=acquired+' <small>/ '+CERTS.length+'資格</small>';
     var current=null,choices=[];
     CERTS.forEach(function(c){if(!P){if(!current)current=c;return;}if(!P.acquiredOf(c.slug)&&P.stateOf(c.slug)==='open'&&!P.isAdmin()&&!current)current=c;if(P.canChoose(c.slug))choices.push(c);});
     if(P&&P.isAdmin()){
@@ -379,8 +378,6 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
       box.innerHTML='<div><span class="lp-focus-label">現在の学習</span><div class="lp-focus-main"><span class="lp-focus-icon">'+current.icon+'</span><div><h2>'+current.short+'</h2><p>前回の続きから学習を再開できます。</p></div></div></div><a class="lp-focus-action" href="certifications/'+current.slug+'/index.html">学習を続ける</a>';
     }else if(choices.length){
       box.innerHTML='<div><span class="lp-focus-label">次のステップ</span><div class="lp-focus-main"><span class="lp-focus-icon">→</span><div><h2>専門資格を1つ選ぶ</h2><p>'+choices.length+'資格から、次に取り組む分野を選択できます。</p></div></div></div><button class="lp-focus-action" type="button" onclick="lpScrollSpecialist()">選択肢を見る</button>';
-    }else if(P&&!P.canUseSpecialist()){
-      box.innerHTML='<div><span class="lp-focus-label">コア資格の学習完了</span><div class="lp-focus-main"><span class="lp-focus-icon">✓</span><div><h2>コア3資格を取得済みです</h2><p>それ以降の資格の学習には、管理者の利用許可が必要です。</p></div></div></div><button class="lp-focus-action" type="button" onclick="if(window.SFQ_PROG)SFQ_PROG.openInfo()">ルールを確認</button>';
     }else{
       box.innerHTML='<div><span class="lp-focus-label">学習ロードマップ</span><div class="lp-focus-main"><span class="lp-focus-icon">✓</span><div><h2>全資格を取得済みです</h2><p>これまでの学習結果は、各資格カードから確認できます。</p></div></div></div><button class="lp-focus-action" type="button" onclick="if(window.SFQ_PROG)SFQ_PROG.openInfo()">ルールを確認</button>';
     }
@@ -389,17 +386,16 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
   function renderCerts(){
     var core=document.getElementById('core-grid'),specialist=document.getElementById('specialist-grid');if(!core||!specialist)return;
     var P = window.SFQ_PROG;
-    var specialistAllowed=!!(P&&P.canUseSpecialist());
     document.querySelectorAll('.cert-group').forEach(function(group){
-      if(group.getAttribute('aria-labelledby')!=='core-title')group.hidden=!specialistAllowed;
+      if(group.getAttribute('aria-labelledby')!=='core-title')group.hidden=false;
     });
     core.innerHTML=CERTS.slice(0,3).map(function(c){return certCard(c,P);}).join('');
-    specialist.innerHTML=specialistAllowed?CERTS.slice(3).map(function(c){return certCard(c,P);}).join(''):'';
+    specialist.innerHTML=CERTS.slice(3).map(function(c){return certCard(c,P);}).join('');
     Object.keys(PLANNED_CERT_GROUPS).forEach(function(group){
       var grid=document.getElementById(group+'-grid');
-      if(grid)grid.innerHTML=specialistAllowed?PLANNED_CERT_GROUPS[group].filter(function(c){return !CERTS.some(function(x){return x.slug===c.slug;});}).map(plannedCard).join(''):'';
+      if(grid)grid.innerHTML=PLANNED_CERT_GROUPS[group].filter(function(c){return !CERTS.some(function(x){return x.slug===c.slug;});}).map(plannedCard).join('');
     });
-    var acquired=P?CERTS.filter(function(c){return (specialistAllowed||P.ORDER.indexOf(c.slug)>=0)&&P.acquiredOf(c.slug);}).length:0;
+    var acquired=P?CERTS.filter(function(c){return P.acquiredOf(c.slug);}).length:0;
     renderFocus(P,acquired);
   }
   window.renderCerts = renderCerts;
@@ -417,11 +413,11 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
-<script src="changelog.js?v=228"></script>
-<script src="question-bank.js?v=228"></script>
-<script src="flight-core.js?v=228"></script>
-<script src="flight.js?v=228"></script>
-<script src="cloud-sync.js?v=228"></script>
+<script src="changelog.js?v=229"></script>
+<script src="question-bank.js?v=229"></script>
+<script src="flight-core.js?v=229"></script>
+<script src="flight.js?v=229"></script>
+<script src="cloud-sync.js?v=229"></script>
 <script>
   function lpNewsLatest(){var c=window.SFQ_CHANGELOG||[];return c.length?c[0].id:'';}
   function lpHasUnseen(){try{return (window.SFQ_CHANGELOG||[]).length>0 && localStorage.getItem('sfq_news_seen')!==lpNewsLatest();}catch(e){return false;}}

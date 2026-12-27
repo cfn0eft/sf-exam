@@ -62,17 +62,16 @@
     if (local && window.SFQ_EMULATOR !== true) return true;
     return window.SFQ_PROGRESS_READY === true;
   }
-  // コア以外はクラウドの管理者専用フィールドによる許可が必要。
-  // ローカル進捗や取得済み状態から利用許可を推測しない。
-  function canUseSpecialist() { return isAdmin() || window.SFQ_SPECIALIST_ACCESS === true; }
-  function restrictedOf(slug) { return ORDER.indexOf(slug) < 0 && !canUseSpecialist(); }
+  // Compatibility API for older entry pages. Specialist access follows the same
+  // login approval as core qualifications; acquisition order remains below.
+  function canUseSpecialist() { return true; }
+  function restrictedOf() { return false; }
   function acquiredOf(slug, p) { p = p || progress(); return !!(p.acquired && p.acquired[slug]); }
   function lockedOf(slug, p) { p = p || progress(); return !!(p.locked && p.locked[slug]); }
   function electiveOf(p) { p = p || progress(); return p.elective || ''; }
 
   function unlocked(slug, p) {
     p = p || progress();
-    if (restrictedOf(slug)) return false;
     if (slug === 'sf-admin') return true;
     if (slug === 'app-builder') return acquiredOf('sf-admin', p);
     if (slug === 'developer') return acquiredOf('app-builder', p);
@@ -89,7 +88,6 @@
   function stateOf(slug, p) {
     p = p || progress();
     if (isAdmin()) return 'open';
-    if (restrictedOf(slug)) return 'restricted';
     if (!isReleased(slug)) return 'coming';
     if (lockedOf(slug, p)) return 'acquired';
     return (unlocked(slug, p) || acquiredOf(slug, p)) ? 'open' : 'locked';
@@ -98,7 +96,6 @@
   function canChoose(slug, p) {
     p = p || progress();
     if (isAdmin()) return false;
-    if (restrictedOf(slug)) return false;
     if (!isPool(slug) || !isReleased(slug)) return false;
     if (!acquiredOf('developer', p)) return false;
     if (acquiredOf(slug, p)) return false;
@@ -108,7 +105,6 @@
 
   function lockReason(slug, p) {
     p = p || progress();
-    if (restrictedOf(slug)) return 'コア資格以降の学習には、管理者による利用許可が必要です。';
     if (slug === 'app-builder') return '「' + NAME['sf-admin'] + '」を取得すると解除されます';
     if (slug === 'developer') return '「' + NAME['app-builder'] + '」を取得すると解除されます';
     if (isPool(slug)) {
@@ -206,12 +202,7 @@
     var actions = document.getElementById('pgl-actions');
     var homeBtn = '<button class="pgl-btn pgl-primary" id="pgl-home">🗂️ 他の資格を選ぶ</button>';
     var reloadBtn = '<button class="pgl-btn pgl-ghost" id="pgl-reload">🔄 再確認</button>';
-    if (st === 'restricted') {
-      ic.textContent = '🔒';
-      title.textContent = '利用できません';
-      sub.textContent = 'この資格は、管理者と許可された利用者だけが学習できます。利用をご希望の場合は管理者にお問い合わせください。';
-      actions.innerHTML = homeBtn + reloadBtn;
-    } else if (st === 'coming') {
+    if (st === 'coming') {
       ic.textContent = '🔜';
       title.textContent = 'この資格はいずれ公開します';
       sub.textContent = '現在準備中です。公開までもうしばらくお待ちください。';
@@ -246,7 +237,7 @@
         '<li>最初は <b>' + NAME['sf-admin'] + '</b> だけが学習できます。</li>' +
         '<li>その資格を <b>「取得済み」</b> にすると <b>次の資格が解除</b> されます（②→③の順）。</li>' +
         '<li>取得済みにした資格は <b>学習・解答ができなくなります</b>。⚠️ <b>一度「取得済み」にすると取り消せません</b>。</li>' +
-        '<li>コア3資格以降は、<b>管理者と利用許可を受けた人だけ</b>が利用できます。許可を受けた人は <b>' + NAME['developer'] + '</b> まで取得すると、専門資格を <b>1つずつ</b> 選んで解除できます。</li>' +
+        '<li>コア3資格以降は、<b>' + NAME['developer'] + '</b> まで取得すると、専門資格を <b>1つずつ</b> 選んで解除できます。</li>' +
       '</ul>' +
       '<div class="pgi-how"><b>「取得済みにする」場所：</b> 各資格ホームの「🎓 資格の取得」カード／👤マイページ／合格した模試の結果画面。</div>';
   }

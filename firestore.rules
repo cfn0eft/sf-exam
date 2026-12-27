@@ -97,16 +97,16 @@ service cloud.firestore {
             (!('access' in resource.data) || resource.data.access != 'blocked'));
     }
 
-    // Only server-owned approval flags grant access. Local progress is not an entitlement.
+    // Login approval is required for every bank; specialist flags are retired.
+    // Qualification acquisition order remains in progression.js as before.
     function mayReadBank(slug) {
       let p = get(/databases/$(database)/documents/progress/$(request.auth.uid)).data;
       return p.get('access', '') == 'approved' &&
-        (slug in ['sf-admin', 'app-builder', 'developer'] ||
-        (slug in ['agentforce', 'sales-cloud', 'service-cloud', 'experience-cloud', 'sharing-visibility',
+        slug in ['sf-admin', 'app-builder', 'developer',
+          'agentforce', 'sales-cloud', 'service-cloud', 'experience-cloud', 'sharing-visibility',
           'platform-administrator-ii', 'agentforce-field-service-operations', 'platform-developer-ii',
           'javascript-developer', 'platform-data-architect', 'platform-integration-architect',
-          'platform-identity-access-management-architect', 'platform-development-lifecycle-deployment-architect'] &&
-          p.get('specialistAccess', false) == true));
+          'platform-identity-access-management-architect', 'platform-development-lifecycle-deployment-architect'];
     }
     function bankReader(slug) {
       return request.auth != null && (isAdmin() || mayReadBank(slug));

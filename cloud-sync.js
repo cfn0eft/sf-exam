@@ -1382,7 +1382,6 @@
   function onLogin(user) {
     window.SFQ_PROGRESS_READY = false;
     window.SFQ_IS_ADMIN = false;
-    publishSpecialistAccess(null);
     currentUser = user;
     currentEmail = user.email || '';
     currentName = currentEmail.split('@')[0];
@@ -1483,13 +1482,6 @@
     });
   }
 
-  function publishSpecialistAccess(data) {
-    var allowed = !!(data && data.access === 'approved' && data.specialistAccess === true);
-    if (window.SFQ_SPECIALIST_ACCESS === allowed) return;
-    window.SFQ_SPECIALIST_ACCESS = allowed;
-    try { window.dispatchEvent(new Event('sfq-progress')); } catch (e) {}
-  }
-
   function publishProgress(data) {
     try {
       var acq = {}, lk = {};
@@ -1502,8 +1494,6 @@
       window.SFQ_IS_ADMIN = !!isAdmin;
       window.SFQ_PROGRESS = { acquired: acq, locked: lk, elective: (data && data.elective) || '' };
       window.SFQ_PROGRESS_READY = !!data;
-      // Specialist-access listeners must see the same complete progress snapshot.
-      publishSpecialistAccess(data);
       window.dispatchEvent(new Event('sfq-progress'));
     } catch (e) {}
   }
@@ -1591,7 +1581,6 @@
       if (snap.metadata && snap.metadata.hasPendingWrites) return;
       var d = (snap.exists && snap.data()) || {};
       var acc = d.access || 'pending';
-      publishSpecialistAccess(d);
       if (watchedAccess === null) { watchedAccess = acc; return; }
       if (acc === watchedAccess) return;
       var prev = watchedAccess; watchedAccess = acc;
@@ -1625,7 +1614,6 @@
       var d = (snap.exists && snap.data()) || {};
       var mok = !!d.maintOk;
       // 未保存の学習データがあっても、権限の解除は即座に反映する。
-      publishSpecialistAccess(d);
       if (mok !== maintExempt) { maintExempt = mok; checkMaintenance(); }
       lastNotices = Array.isArray(d.notices) ? d.notices : [];
       lastRead = (d.read && typeof d.read === 'object') ? d.read : {};
@@ -2707,7 +2695,7 @@
       if (currentUser && d.id === currentUser.uid && Array.isArray(data.adminLog)) adminLogEntries = data.adminLog.slice();
       var netSource = networkDataSource(data), netPruned = pruneNetworkData(netSource, Date.now());
       if (netPruned.changed) netCleanup.push({ uid: d.id, devices: netPruned.devices, access: netPruned.access, fallback: netSource.fallback, updated: netSource.netUpdated || Date.now() });
-      var entry = { uid: d.id, name: nm, baseName: baseName, displayName: displayName, email: email, updated: data.updated || 0, access: (data.access || 'pending'), req: (data.req || null), maintOk: !!data.maintOk, specialistAccess: data.specialistAccess === true, expiredAt: data.expiredAt || 0, approvedAt: data.approvedAt || 0, elective: (data.elective || ''), notices: (Array.isArray(data.notices) ? data.notices : []), read: (data.read && typeof data.read === 'object' ? data.read : {}), lastLogin: data.lastLogin || 0, lastSeen: data.lastSeen || 0, logins: (Array.isArray(data.logins) ? data.logins : []), netDevices: netPruned.devices, netAccess: netPruned.access, netUpdated: netSource.netUpdated || 0, certs: [] };
+      var entry = { uid: d.id, name: nm, baseName: baseName, displayName: displayName, email: email, updated: data.updated || 0, access: (data.access || 'pending'), req: (data.req || null), maintOk: !!data.maintOk, expiredAt: data.expiredAt || 0, approvedAt: data.approvedAt || 0, elective: (data.elective || ''), notices: (Array.isArray(data.notices) ? data.notices : []), read: (data.read && typeof data.read === 'object' ? data.read : {}), lastLogin: data.lastLogin || 0, lastSeen: data.lastSeen || 0, logins: (Array.isArray(data.logins) ? data.logins : []), netDevices: netPruned.devices, netAccess: netPruned.access, netUpdated: netSource.netUpdated || 0, certs: [] };
       var stores = data.stores;
       if (stores && typeof stores === 'object' && Object.keys(stores).length) {
         Object.keys(stores).forEach(function (ck) { if (ck !== NETWORK_STORE_KEY && ck !== FLIGHT_STORE_KEY) entry.certs.push({ cert: ck, store: stores[ck] || emptyStore() }); });
@@ -3459,8 +3447,6 @@
         var maintChip = u.maintOk ? '<span class="sfqc-acc-access maint" title="メンテナンス中でもログイン・学習できます">🛠 メンテ中も可</span>' : '';
         var expChipRow = (u.expiredAt && u.access !== 'approved')
           ? '<span class="sfqc-acc-access maint" title="' + INACTIVE_DAYS + '日以上アクセスがなく承認が失効しました">🧹 休眠失効</span>' : '';
-        var specialistBtn = '<button class="sfqc-act-maint' + (u.specialistAccess ? ' on' : '') + '" data-specialist-uid="' + esc(u.uid) + '" data-specialist-name="' + esc(u.name) + '" data-specialist-state="' + (u.specialistAccess ? '0' : '1') + '" title="コア資格以降の利用許可。ログイン承認と資格取得順の条件も適用されます">' +
-          (u.specialistAccess ? '🔓 専門資格の許可を解除' : '🔒 専門資格を許可') + '</button>';
         var maintBtn = '<button class="sfqc-act-maint' + (u.maintOk ? ' on' : '') + '" data-mok-uid="' + esc(u.uid) + '" data-mok-name="' + esc(u.name) + '" data-mok-state="' + (u.maintOk ? '0' : '1') + '" title="メンテナンス中でも利用できるアカウントにする">' +
           (u.maintOk ? '🛠 メンテ許可を解除' : '🛠 メンテ許可') + '</button>';
         html +=
@@ -3485,7 +3471,7 @@
                 '<span>最終アクセス ' + (u.lastSeen ? esc(fmtAgo(u.lastSeen)) : '—') + '</span>' +
               '</span>' +
               '<span class="sfqc-acc-actions">' +
-                accBtn + specialistBtn + maintBtn +
+                accBtn + maintBtn +
                 '<button class="sfqc-act-detail" data-i="' + i + '">詳細 ▾</button>' +
               '</span>' +
             '</div>' +
@@ -3566,9 +3552,6 @@
     });
     body.querySelectorAll('[data-mok-uid]').forEach(function (b) {
       b.addEventListener('click', function () { setMaintOk(b.getAttribute('data-mok-uid'), b.getAttribute('data-mok-name'), b.getAttribute('data-mok-state') === '1'); });
-    });
-    body.querySelectorAll('[data-specialist-uid]').forEach(function (b) {
-      b.addEventListener('click', function () { setSpecialistAccess(b.getAttribute('data-specialist-uid'), b.getAttribute('data-specialist-name'), b.getAttribute('data-specialist-state') === '1'); });
     });
     body.querySelectorAll('[data-rej-uid]').forEach(function (b) {
       b.addEventListener('click', function () { rejectApplication(b.getAttribute('data-rej-uid'), b.getAttribute('data-rej-name')); });
@@ -3888,19 +3871,6 @@
         var u = findUser(uid); if (u) { u.maintOk = on; u.updated = Date.now(); }
         logAdmin('メンテ許可', name + '／' + (on ? 'ON' : 'OFF'));
         toastSafe('「' + name + '」のメンテ許可を' + (on ? '付与' : '解除') + 'しました'); renderAdmin();
-      })
-      .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('変更に失敗しました: ' + (e && e.message)) : alert('変更に失敗しました: ' + (e && e.message))); });
-  }
-
-  async function setSpecialistAccess(uid, name, on) {
-    if (!isAdmin || !db) return;
-    var verb = on ? '許可' : '解除';
-    if (!(window.SFQ_UI ? await confirmPresentation('「' + name + '」のコア資格以降の利用許可を' + (on ? '付与' : '解除') + 'します。よろしいですか？') : confirm('「' + name + '」のコア資格以降の利用許可を' + (on ? '付与' : '解除') + 'します。よろしいですか？'))) return;
-    db.collection(COLLECTION).doc(uid).set({ specialistAccess: on, updated: Date.now() }, { merge: true })
-      .then(function () {
-        var u = findUser(uid); if (u) u.specialistAccess = on;
-        logAdmin('専門資格の利用' + verb, name);
-        toastSafe('「' + name + '」の専門資格の利用許可を' + (on ? '付与' : '解除') + 'しました'); renderAdmin();
       })
       .catch(function (e) { (window.SFQ_UI ? window.SFQ_UI.alert('変更に失敗しました: ' + (e && e.message)) : alert('変更に失敗しました: ' + (e && e.message))); });
   }
@@ -4360,7 +4330,7 @@
   }
 
   window.__sfqcTest = { statsOf: statsOf, aggregateUser: aggregateUser, perQuestionStats: perQuestionStats, emptyStore: emptyStore,
-    publishSpecialistAccess: publishSpecialistAccess, publishProgress: publishProgress,
+    publishProgress: publishProgress,
     aggregateDomainTime: aggregateDomainTime, getDashDom: getDashDom,
     adminStateHTML: adminStateHTML, showLock: showLock,
     maintStatus: maintStatus, maintShouldBlock: maintShouldBlock,
@@ -4447,7 +4417,6 @@
         currentUser = null; isAdmin = false;
         window.SFQ_PROGRESS_READY = false;
         window.SFQ_IS_ADMIN = false;
-        publishSpecialistAccess(null);
         publishProgress(null);
         stopAccessWatch(); stopAdminPending(); stopUserMessaging(); stopSessionControl(); stopPresence();
         setBadge(''); setStatus(''); showAdminBtn(false); setAdminPending(0); closeAdmin();
