@@ -1,0 +1,17 @@
+'use strict';
+const fs=require('fs'),path=require('path'),cp=require('child_process'),assert=require('assert/strict');
+const root=path.resolve(__dirname,'..'),ref='rollback/apple-ui-before-20261227';
+const files=['index.html',...fs.readdirSync(path.join(root,'certifications')).filter(slug=>fs.existsSync(path.join(root,'certifications',slug,'index.html'))).map(slug=>'certifications/'+slug+'/index.html')];
+let actions=0,ids=0;
+for(const file of files){
+ const before=cp.execFileSync('git',['show',ref+':'+file],{cwd:root,encoding:'utf8'}),after=fs.readFileSync(path.join(root,file),'utf8');
+ const collect=(source,regex)=>[...source.matchAll(regex)].map(m=>m[1]);
+ const oldIds=collect(before,/\bid="([^"]+)"/g),oldActions=collect(before,/\bon(?:click|input|change)="([^"]+)"/g);
+ assert.deepEqual(collect(after,/\bid="([^"]+)"/g),oldIds,file+' IDs');assert.deepEqual(collect(after,/\bon(?:click|input|change)="([^"]+)"/g),oldActions,file+' actions');
+ assert.equal((after.match(/href="(?:\.\.\/)*apple-ui.css"/g)||[]).length,1);assert.equal((after.match(/src="(?:\.\.\/)*apple-ui.js"/g)||[]).length,1);actions+=oldActions.length;ids+=oldIds.length;
+}
+for(const file of ['quiz-engine.js','cloud-sync.js','question-bank.js','progression.js','firestore.rules','firebase-config.js','flight.js','flight-core.js','question-catalog.json']){
+ const before=cp.execFileSync('git',['show',ref+':'+file],{cwd:root});assert.deepEqual(fs.readFileSync(path.join(root,file)).toString('utf8').replace(/\r\n/g,'\n'),before.toString('utf8').replace(/\r\n/g,'\n'),file+' content unchanged');
+}
+const ui=fs.readFileSync(path.join(root,'apple-ui.js'),'utf8');assert(!/fetch\(|XMLHttpRequest|firebase\.|SFQ_BANK\.|\.hist\s*=|resetAll\(/.test(ui));
+console.log(JSON.stringify({passed:true,pages:files.length,idsPreserved:ids,actionsPreserved:actions,coreFilesUnchanged:9}));
