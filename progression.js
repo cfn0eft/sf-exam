@@ -30,7 +30,7 @@
     'sf-admin': 'アドミニストレーター',
     'app-builder': 'アプリケーションビルダー',
     'developer': 'デベロッパー',
-    'agentforce': 'Agentforce Specialist',
+    'agentforce': 'Agentforce スペシャリスト',
     'sales-cloud': 'Agentforce Sales コンサルタント',
     'service-cloud': 'Agentforce Service コンサルタント',
     'experience-cloud': 'Experience Cloud コンサルタント',

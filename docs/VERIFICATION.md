@@ -1,5 +1,24 @@
 # 検証記録
 
+## 2026-12-27 v230 資格名と説明文の日本語化（公開準備）
+
+添付の資格一覧で英語表記が残っていた8資格のtitle/short/certName/shortNameと説明文を日本語化。Administrator IIはPlatform アドミニストレーター上級、Developer IIはPlatform デベロッパー上級、JavaScript DeveloperはJavaScript デベロッパー、アーキテクト/コンサルタント系は公式日本語ページの表記に合わせた。製品/分野名として公式日本語名に含まれるPlatform、Data、Identity and Access Management等はそのまま保持。Agentforce スペシャリスト、追加予定のMuleSoft/コンサルタント/複合資格名も日本語表示へ整理した（追加予定のMuleSoft基礎名はアプリ上の日本語訳）。
+
+各対象資格ページの初期title/meta descriptionも修正。indexの重複した追加予定カード、複合資格の前提名称、Agentforceの進行表示も同じ表記へ揃え、キャッシュ版数をv230に更新した。分岐change/japanese-cert-names-20261227、変更前5428c53（v229）、復元タグrollback/before-japanese-cert-names-20261227。Firebaseの操作は行わない。
+
+検証: npm test（配信/模擬timeout5/cache26）、npm run test:ui（17HTML/ID3643/操作1546）、npm run build、validate-data（エラー0/既存警告18）、progressionが成功。8つの保護対象ソース（採点/同期/配信/ルール/機内/設定/問題カタログ）はv229と不変、16資格のCERT_CONFIGはcertName/shortName以外が全て一致。ID、storageKey、問題数、配点、合格基準、取得順、個別許可廃止の動作は維持する。名前だけの変更に合わせ、新しい恒久テストは追加していない。
+
+実ブラウザーの本番非接続ローカルデモで、資格一覧のSalesforce Certified表記0/日本語のない資格名0、小画面390pxの横はみ出し0を確認。アドミニストレーター上級のカード→資格ページを遷移し、ヘッダー/見出し/titleの日本語名と横はみ出し0を確認。初回に以前の閉じた確認タブを取得できなかったため新しいタブで検証。test:e2eスクリプトはないため未実行。本人の回答/取得済み/認証/承認は操作していない。
+
+公式確認先:
+- https://trailhead.salesforce.com/ja/credentials/platformadministrator-ii
+- https://trailhead.salesforce.com/ja/credentials/platformdeveloperii
+- https://trailhead.salesforce.com/ja/credentials/architectoverview
+- https://trailhead.salesforce.com/ja/credentials/consultantoverview
+- https://trailhead.salesforce.com/ja/content/learn/modules/javascript-developer-certification-maintenance-summer-26/maintain-your-javascript-developer-certification-for-summer-26
+
+次は既存のCI/Pages経路で公開し、本番の資格一覧と配信ファイルを確認。対応表と結果は作業フォルダー外japanese-cert-names.json、japanese-names-tests.json、publication-v230.jsonへ記録する。
+
 ## 2026-12-27 v229 専門資格の個別許可を廃止（本番反映準備）
 
 本人が「ログイン承認と資格の取得順はそのまま、専門資格の個別許可だけ外す」と明示。分岐change/remove-specialist-permission-20261227、変更前c9d4e61（v228）、復元タグrollback/before-specialist-permission-removal-20261227。UI/進行制御/クラウド通知/キャッシュキー/問題配信ルールから旧specialistAccess判定を除き、管理者の専門許可/解除ボタンと処理を削除。canUseSpecialist/restrictedOfは古い入口との互換APIだけ残し、個別許可では制限しない。旧DBフィールドは読み書き/一括削除せず無視する。
