@@ -1,10 +1,8 @@
 /* Presentation only: no grading, account, bank, synchronization or progress mutations. */
 (function(){
  'use strict';
- var root=document.documentElement,key='sfq_apple_appearance_v1';
- function preferred(){try{var value=localStorage.getItem(key);if(value==='light'||value==='dark')return value;}catch(e){}return matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';}
- function apply(value){root.dataset.appleAppearance=value;document.querySelectorAll('.apple-appearance').forEach(function(button){button.textContent=value==='light'?'ダーク':'ライト';button.setAttribute('aria-label',value==='light'?'ダークモードに切り替え':'ライトモードに切り替え');});}
- apply(preferred());
+ var root=document.documentElement;
+ root.dataset.appleAppearance='dark';
  var paths={
   home:'<rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/>',
   book:'<path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/>',
@@ -95,10 +93,6 @@
  function init(){
   var top=document.querySelector('.topbar');
   if(top&&!top.querySelector('.apple-wordmark')){var brand=document.createElement('a');brand.className='apple-wordmark';brand.textContent='SF-exam';brand.href=window.SFQ_HOME_URL||'../../index.html';brand.setAttribute('aria-label','資格一覧へ');top.insertBefore(brand,top.firstChild);}
-  var button=document.createElement('button');button.className='apple-appearance';button.type='button';button.addEventListener('click',function(){var value=root.dataset.appleAppearance==='light'?'dark':'light';try{localStorage.setItem(key,value);}catch(e){}apply(value);});
-  if(top)top.appendChild(button);
-  else{var hero=document.querySelector('.hero-copy');if(hero){button.style.marginBottom='18px';hero.insertBefore(button,hero.firstChild);}}
-  apply(preferred());
   var names={'.ff-tools-head h2':'教材・演習','.ff-find-head h2':'検索・出題設定','.ff-page-intro h1':'学習統計','.hero h1':'資格一覧'};
   Object.keys(names).forEach(function(selector){var node=document.querySelector(selector);if(node)node.textContent=names[selector];});
   var stats=document.querySelector('.ff-page-intro');if(stats)stats.setAttribute('aria-label','学習統計');
