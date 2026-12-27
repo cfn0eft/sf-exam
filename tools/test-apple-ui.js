@@ -8,7 +8,7 @@ for(const file of files){
  const collect=(source,regex)=>[...source.matchAll(regex)].map(m=>m[1]);
  const oldIds=collect(before,/\bid="([^"]+)"/g),oldActions=collect(before,/\bon(?:click|input|change)="([^"]+)"/g);
  assert.deepEqual(collect(after,/\bid="([^"]+)"/g),oldIds,file+' IDs');assert.deepEqual(collect(after,/\bon(?:click|input|change)="([^"]+)"/g),oldActions,file+' actions');
- assert.equal((after.match(/href="(?:\.\.\/)*apple-ui.css"/g)||[]).length,1);assert.equal((after.match(/src="(?:\.\.\/)*apple-ui.js"/g)||[]).length,1);actions+=oldActions.length;ids+=oldIds.length;
+ assert.equal((after.match(/href="(?:\.\.\/)*apple-ui.css(?:\?v=\d+)?"/g)||[]).length,1);assert.equal((after.match(/src="(?:\.\.\/)*apple-ui.js(?:\?v=\d+)?"/g)||[]).length,1);actions+=oldActions.length;ids+=oldIds.length;
 }
 for(const file of ['question-bank.js','progression.js','firestore.rules','firebase-config.js','flight.js','flight-core.js','question-catalog.json']){
  const before=cp.execFileSync('git',['show',ref+':'+file],{cwd:root});
