@@ -1,5 +1,15 @@
 # 検証記録
 
+## 2026-12-31 保存・到達度・構造／読み込み改善（未公開）
+
+npm test（保存12、指標、並列教材、engine53、cloud61、進行、Sales比率1000抽出、配信／模擬timeout5／cache26、flight26、再開10）、npm run test:ui（17HTML／ID3643／操作1546、未変更553関数の境界）、npm run build（接続18ページと原本除外）、npm run test:e2eが成功、すべてexit 0。validate-dataはエラー0／既存警告18。
+
+E2EはChrome、1440×960と390×844の6件／43.0秒。loopbackのAuth9199／Firestore8189、demo-sfq-bank、架空3問・架空アカウントを使用。回答直後ログアウト→再ログイン、独立コンテキスト間の並行回答合算、合格圏の誤表示がないこと、教材失敗中の問題演習と再取得、横はみ出し0、pageerror0を確認。実機2台／本番回答保存とは区別する。エミュレーター終了も正常。
+
+途中失敗: 0カウンター欠落、試験導線、同期管理の予約フィールド名、試験サーバー終了待ち、CLI設定領域へのアクセスを修正して再検証。6件成功後もCLIがexit2となった実行は成功扱いせず、試験専用設定領域へ分離した最終実行のexit0を確認。依存取得はネットワーク不通で失敗し、Playwrightの既存ロックエントリーと読取参照を使用。クリーンnpm ci／リモートCIは未実行。
+
+実機iPhone／Android、実2端末、本番保存、旧版混在、全問題の正誤再監査は未実施。採点結果の比較式・出題抽出は保持し、Salesforce実組織への配置・採点は行っていない。公開／push／本番Firebase設定変更なし。設計はRELIABILITY.md、外側のconsultant-audit-20261231/IMPLEMENTED.mdとreliability-*.logに証跡。
+
 ## 2026-12-27 v230 資格名と説明文の日本語化（公開準備）
 
 添付の資格一覧で英語表記が残っていた8資格のtitle/short/certName/shortNameと説明文を日本語化。Administrator IIはPlatform アドミニストレーター上級、Developer IIはPlatform デベロッパー上級、JavaScript DeveloperはJavaScript デベロッパー、アーキテクト/コンサルタント系は公式日本語ページの表記に合わせた。製品/分野名として公式日本語名に含まれるPlatform、Data、Identity and Access Management等はそのまま保持。Agentforce スペシャリスト、追加予定のMuleSoft/コンサルタント/複合資格名も日本語表示へ整理した（追加予定のMuleSoft基礎名はアプリ上の日本語訳）。

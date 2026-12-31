@@ -11,6 +11,8 @@ function walk(dir){
     assert.notEqual(entry.name,'questions.json','Private question originals must not be published');
     if(!file.endsWith('.html'))continue;
     const html=fs.readFileSync(file,'utf8');
+    if(html.includes('quiz-engine.js'))for(const asset of ['progress-metrics.js','cert-loader.js'])assert(html.includes(asset),'Missing shared study dependency: '+asset);
+    if(html.includes('cloud-sync.js'))for(const asset of ['progress-sync.js','progress-firestore.js'])assert(html.includes(asset),'Missing durable progress dependency: '+asset);
     assert.ok(!/<script\b[^>]*\bsrc=["'][^"']*firebase-config\.js/i.test(html),'Config must not need a separate request: '+file);
     if(path.relative(out,file).replaceAll('\\','/')==='certifications/sales-cloud/offline.html'){
       assert.ok(html.includes('SFQ_FLIGHT_PAGE=true'),'Offline adapter must be explicit');

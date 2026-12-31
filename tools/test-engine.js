@@ -82,6 +82,7 @@ sandbox.window = sandbox;
 sandbox.window.CERT_CONFIG = { slug: 'sf-admin', certName: 'テスト資格', examN: 60, examMin: 105, pass: 65, storageKey: 'sfq_test' };
 vm.createContext(sandbox);
 
+for(const file of ['progress-metrics.js','cert-loader.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),sandbox);
 const engineSrc = fs.readFileSync(path.join(__dirname, '..', 'quiz-engine.js'), 'utf8');
 vm.runInContext(engineSrc, sandbox, { filename: 'quiz-engine.js' });
 

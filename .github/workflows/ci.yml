@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -35,9 +37,17 @@ jobs:
         run: node tools/test-gateway-resume.js
       - name: 公開HTMLの接続設定と問題原本の除外を検証
         run: node tools/build-site.js && node tools/test-built-site.js
+      - name: 永続保存・到達度・教材の並列読込を検証
+        run: node tools/test-progress-sync.js && node tools/test-progress-metrics.js && node tools/test-cert-loader.js
+      - name: ダイアログとUIの回帰を検証
+        run: npm run test:ui
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
+      - name: ブラウザー試験用Chromiumを準備
+        run: npx playwright install --with-deps chromium
+      - name: ローカル認証・Firestoreと実ブラウザーで保存と再開を検証
+        run: npm run test:e2e
       - name: Firestoreの権限ルールを検証
         run: npx firebase emulators:exec --only firestore --project demo-sfq-bank "node tools/test-bank-rules.js"

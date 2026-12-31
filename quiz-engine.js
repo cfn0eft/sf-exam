@@ -349,6 +349,11 @@ window.__setStore=function(o){ if(!o||typeof o!=='object')return; store=o; if(!s
 window.__refreshUI=function(){ try{buildKwFilter();}catch(e){} try{applyFilters();}catch(e){} try{homeStats();}catch(e){} try{renderTextbook();}catch(e){} try{renderNavMap();}catch(e){} try{renderChapNav();}catch(e){} };
 function getH(id){return store.hist[id]||{c:0,w:0};}
 function recH(id,ok,low,opts){
+  const previous=store.hist[id];
+  if(!previous||!((previous.c||0)+(previous.w||0))){
+    if(!store.first)store.first={};
+    if(!store.first[id])store.first[id]={ok:!!ok,hint:!!(opts&&opts.hintUsed),ts:Date.now()};
+  }
   if(!store.hist[id])store.hist[id]={c:0,w:0};
   if(ok){store.hist[id].c++;store.streak=(store.streak||0)+1;}
   else{store.hist[id].w++;store.streak=0;}
@@ -407,29 +412,51 @@ function getVM(k){return store.vm[k]||0;}
 function setVM(k,v){store.vm[k]=v;save();}
 
 function buildDomainIndex(){DOMAIN_BY={};(DOMAIN_DEFS||[]).forEach(d=>{DOMAIN_BY[d.code]=d;});}
+let materialState='loading',materialFailures=[],materialMissing=[],materialRequest=0;
+async function refreshMaterials(generation){
+  const request=++materialRequest;
+  materialState='loading';showMaterialsState();
+  const results=await window.SFQ_MATERIALS.load(fetch,DATA_DIR,['vocab.json','navmap.json','cram.json','compare.json','lessons.json']);
+  if(generation!==window.SFQ_BANK.generation()||request!==materialRequest)return;
+  const values=Object.fromEntries(results.map(r=>[r.file,r.data||[]]));
+  CHDATA=values['vocab.json'];NAVDATA=values['navmap.json'];CRAMDATA=values['cram.json'];COMPDATA=values['compare.json'];LESSDATA=values['lessons.json'];
+  materialFailures=results.filter(r=>r.error&&!r.missing).map(r=>r.file);
+  materialMissing=results.filter(r=>r.missing).map(r=>r.file);
+  materialState=materialFailures.length?'error':'ready';
+  applyCertText();showMaterialsState();
+  renderTextbook();renderNavMap();renderChapNav();renderCram();
+  const active=document.querySelector('.page.active');
+  if(active&&active.id==='pg-vocab')initVocab();
+  if(active&&active.id==='pg-lessons')renderLessonList();
+}
+function showMaterialsState(){
+  ['pg-apple-materials','pg-textbook','pg-vocab','pg-lessons','pg-cram'].forEach(id=>{
+    const host=document.getElementById(id);if(!host)return;
+    let box=host.querySelector('.materials-status');
+    if(!box){box=document.createElement('div');box.className='materials-status card';box.setAttribute('role','status');host.prepend(box);}
+    box.hidden=materialState==='ready'&&!materialMissing.length;
+    box.replaceChildren();
+    const text=document.createElement('p');
+    text.textContent=materialState==='loading'?'教材を読み込んでいます。問題演習はすぐに始められます。':materialState==='error'?'一部の教材を取得できませんでした。問題演習と取得済み教材は利用できます。':'この資格では一部の教材は未提供です。';box.appendChild(text);
+    if(materialState==='error'){const retry=document.createElement('button');retry.type='button';retry.className='btn bp';retry.textContent='教材を再読み込み';retry.onclick=()=>refreshMaterials(window.SFQ_BANK.generation());box.appendChild(retry);}
+  });
+}
 async function loadCertData(){
-  async function gj(f){try{const r=await fetch(DATA_DIR+f,{cache:'no-cache'});if(!r.ok)return null;return await r.json();}catch(e){return null;}}
-  const dom=await gj('domains.json');
+  const generation=window.SFQ_BANK.generation();
+  // Start optional material requests together, but do not block question practice.
+  refreshMaterials(generation).catch(()=>{materialState='error';showMaterialsState();});
+  const result=await window.SFQ_MATERIALS.load(fetch,DATA_DIR,['domains.json']);
+  const dom=result[0].data;
   DOMAIN_TIME_PREFIX=dom&&typeof dom.timeKeyPrefix==='string'?dom.timeKeyPrefix:'';
   DOMAIN_LEGACY_TIME=Object.fromEntries((dom&&Array.isArray(dom.legacyTimeDomains)?dom.legacyTimeDomains:[]).map(d=>[d.code,d]));
-  if(dom){ if(Array.isArray(dom)){DOMAIN_DEFS=dom;} else {DOMAIN_DEFS=dom.domains||[]; if(dom.map)QDOMAIN=Object.assign({},dom.map);} }
+  if(dom){if(Array.isArray(dom))DOMAIN_DEFS=dom;else{DOMAIN_DEFS=dom.domains||[];if(dom.map)QDOMAIN=Object.assign({},dom.map);}}
   if((!DOMAIN_DEFS||!DOMAIN_DEFS.length)&&Array.isArray(CFG.domains))DOMAIN_DEFS=CFG.domains;
+  if(!DOMAIN_DEFS||!DOMAIN_DEFS.length)throw new Error('出題分野を取得できませんでした。再読み込みしてください。');
   buildDomainIndex();
-  const qGeneration=window.SFQ_BANK.generation();
   const qs=await window.SFQ_BANK.load(CFG.slug,()=>bankStatus('問題を読み込んでいます。','loading',1));
   QDATA=Array.isArray(qs)?qs.filter(q=>q&&q.question&&q.choices&&q.answers):[];
-  QDATA.forEach(q=>{
-    if(q.multi==null)q.multi=Array.isArray(q.answers)&&q.answers.length>1;
-    if(!q.domain&&QDOMAIN[q.id])q.domain=QDOMAIN[q.id];
-    if(q.domain&&QDOMAIN[q.id]==null)QDOMAIN[q.id]=q.domain;
-  });
-  bankStatus('教科書や用語帳を準備しています。', 'loading', 2);
-  CHDATA=(await gj('vocab.json'))||[];
-  NAVDATA=(await gj('navmap.json'))||[];
-  CRAMDATA=(await gj('cram.json'))||[];
-  COMPDATA=(await gj('compare.json'))||[];
-  LESSDATA=(await gj('lessons.json'))||[];
-  if(qGeneration!==window.SFQ_BANK.generation()){QDATA=[];throw new Error('利用状態が変わりました。再読み込みしてください。');}
+  QDATA.forEach(q=>{if(q.multi==null)q.multi=Array.isArray(q.answers)&&q.answers.length>1;if(!q.domain&&QDOMAIN[q.id])q.domain=QDOMAIN[q.id];if(q.domain&&QDOMAIN[q.id]==null)QDOMAIN[q.id]=q.domain;});
+  if(generation!==window.SFQ_BANK.generation()){QDATA=[];throw new Error('利用状態が変わりました。再読み込みしてください。');}
   allQ=[...QDATA];filtQ=[...allQ];
   if(srcSel.size)srcSel=new Set(Array.from(srcSel).filter(s=>allQ.some(q=>hasSource(q,s))));
 }
@@ -1635,7 +1662,7 @@ function checkAnswer(){
   var _sa2=document.getElementById('s-act');if(_sa2)_sa2.style.display='none';
   const _sec=Math.round((Date.now()-(sQStart||Date.now()))/1000);
   recStudyTime(domainOf(q.id),isOk,_sec);
-  recH(q.id,isOk,sLowConf);
+  recH(q.id,isOk,sLowConf,{hintUsed:sHint>0});
   if(loopMode){const _k=q.id;loopStreak[_k]=isOk?((loopStreak[_k]||0)+1):0;if((loopStreak[_k]||0)<2)sQueue.push(q);else toast('✓ 習得！');}
   if(isOk&&sLowConf)toast('🤔 自信なし → 復習リストに追加');
   if(isOk){sOk++;setText('sess-ok-txt','✓ '+sOk);}else{sNg++;setText('sess-ng-txt','✗ '+sNg);}
@@ -1818,11 +1845,11 @@ function readinessTrendHTML(){
   var ys=function(p){return pad+(H-2*pad)*(1-(p-min)/(max-min));};
   var d=rz.map(function(x,i){return (i?'L':'M')+xs(i).toFixed(1)+' '+ys(x.p).toFixed(1);}).join(' ');
   var passY=ys(PASS).toFixed(1),last=rz[rz.length-1].p,first=rz[0].p,diff=last-first;
-  return '<div class="card"><div class="sec-label" style="margin-top:0">📈 合格確度の推移</div>'
+  return '<div class="card"><div class="sec-label" style="margin-top:0">📈 累計正答率の推移</div>'
     +'<svg viewBox="0 0 '+W+' '+H+'" class="rdz-svg" preserveAspectRatio="none">'
     +'<line x1="0" y1="'+passY+'" x2="'+W+'" y2="'+passY+'" class="rdz-pass"/>'
     +'<path d="'+d+'" class="rdz-line"/></svg>'
-    +'<div class="an-note">直近 '+rz.length+' 点。現在 <b>'+last+'%</b>（合格ライン '+PASS+'%）'+(diff>=0?'・期間 +'+diff+'pt':'・期間 '+diff+'pt')+'。横線＝合格ライン。</div></div>';
+    +'<div class="an-note">直近 '+rz.length+' 点。現在 <b>'+last+'%</b>（参考: 本番の合格基準 '+PASS+'%）'+(diff>=0?'・期間 +'+diff+'pt':'・期間 '+diff+'pt')+'。横線は本番の合格基準です。累計正答率は合格可能性ではありません。</div></div>';
 }
 
 function caseList(){
@@ -1879,7 +1906,7 @@ const GUIDE=[
     {ic:'🟢',name:'難易度（易/標準/難）',desc:'問題ごとに難易度を表示。出題設定で難易度のしぼり込みもできます。'}
   ]},
   {cat:'📊 分析する（統計）', items:[
-    {ic:'🎯',name:'合格可能性・推移',desc:'総合到達度と、合格確度の伸びを折れ線グラフで確認。',act:'stats'},
+    {ic:'🎯',name:'回答記録・推移',desc:'累計正答率の変化と、本番形式模試の記録を確認。',act:'stats'},
     {ic:'🔎',name:'弱点の根本原因',desc:'つまずき方・最も弱い分野・時間のかかる分野を診断して助言。'},
     {ic:'🧮',name:'分野×難易度ヒート',desc:'どの分野・難易度で取りこぼしているか一目で。'},
     {ic:'⏱️',name:'学習時間・時間帯',desc:'分野別の学習時間と、正答率の高い「好調な時間帯」。'},
@@ -2168,7 +2195,7 @@ function finishExam(){
   const pct=Math.round(ok/eN*100),pass=pct>=PASS;
   const secsUsed=eTimed?(eBudget-Math.max(0,eSecs)):Math.max(0,eSecs);
   if(!store.exams)store.exams=[];
-  store.exams.push({ts:Date.now(),pct:pct,ok:ok,n:eN,pass:pass,byd:byd,secsUsed:secsUsed,custom:(eN!==EXAM_N||!eTimed)});
+  store.exams.push({ts:Date.now(),pct:pct,ok:ok,n:eN,pass:pass,byd:byd,questionIds:eQ.map(q=>q.id),secsUsed:secsUsed,custom:(eN!==EXAM_N||!eTimed)});
   if(store.exams.length>50)store.exams=store.exams.slice(-50);
   try{pushRecentExam(eQ.map(q=>q.id));}catch(e){}
   store.xp=(store.xp||0)+30+(pass?100:0);
@@ -2392,29 +2419,12 @@ function diffHeatHTML(){
     +'<div class="an-note">セル＝その分野・難易度での正答率。難で苦戦＝理解不足、易で取りこぼし＝注意不足のサイン。難易度はデータ設定値（未設定は正答率から推定）。</div></div>';
 }
 
+function learningSummaryHTML(){
+  const questions=allQ.map(q=>Object.assign({},q,{domain:domainOf(q.id)}));
+  return window.SFQ_METRICS.render(window.SFQ_METRICS.summarize(store,questions,DOMAIN_DEFS,EXAM_N,PASS));
+}
 function renderStatsSummary(){
-  const host=document.getElementById('stats-summary');if(!host)return;
-  const ds=domainStats().filter(d=>d.t>0);
-  if(!ds.length){host.innerHTML='';return;}
-  let g=0,y=0,r=0;
-  ds.forEach(d=>{if(d.pct>=PASS)g++;else if(d.pct>=50)y++;else r++;});
-  let tc=0,tt=0;Object.values(store.hist).forEach(h=>{tc+=h.c;tt+=h.c+h.w;});
-  const overall=tt?Math.round(tc/tt*100):0,pass=overall>=PASS;
-  const col=pass?'var(--success)':overall>=PASS-10?'var(--warning)':'var(--danger)';
-  const label=pass?'合格圏に到達':overall>=PASS-10?'合格まであと少し':'基礎固めが必要';
-  const c=2*Math.PI*19,off=c*(1-overall/100);
-  const weak=ds.filter(d=>d.pct<50).map(d=>domainDef(d.code).name);
-  host.innerHTML='<div class="card"><div class="stat-summary">'
-    +'<div class="ss-ring"><svg width="54" height="54" viewBox="0 0 54 54">'
-    +'<circle cx="27" cy="27" r="19" fill="none" stroke="var(--border)" stroke-width="6"/>'
-    +'<circle cx="27" cy="27" r="19" fill="none" stroke="'+col+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 27 27)"/>'
-    +'</svg><div class="ss-t" style="color:'+col+'">'+overall+'%</div></div>'
-    +'<div><div class="ss-lab">'+label+'</div><div class="ss-sub">総合到達度（合格ライン '+PASS+'%）</div></div></div>'
-    +'<div class="ss-pills"><div class="ss-pill g"><div class="n">'+g+'</div><div class="l">合格圏</div></div>'
-    +'<div class="ss-pill y"><div class="n">'+y+'</div><div class="l">あと一歩</div></div>'
-    +'<div class="ss-pill r"><div class="n">'+r+'</div><div class="l">要強化</div></div></div>'
-    +(weak.length?'<div class="ss-note">要強化：<b>'+escH(weak.join('・'))+'</b> <button class="dom-focus-btn" onclick="startWeakDomains()">弱点を出題 →</button></div>':'')
-    +'</div>';
+  const host=document.getElementById('stats-summary');if(host)host.innerHTML=learningSummaryHTML();
 }
 
 function domainStats(){
@@ -2693,11 +2703,6 @@ function clearPlan(){
 function renderMypage(){
   const host=document.getElementById('mypage-body');if(!host)return;
   const acc=(typeof window.__sfqAccount==='function')?window.__sfqAccount():{loggedIn:false,local:true};
-  let tc=0,tt=0;Object.values(store.hist).forEach(h=>{tc+=h.c;tt+=h.c+h.w;});
-  const overall=tt?Math.round(tc/tt*100):0,pass=overall>=PASS;
-  const ringCol=pass?'var(--success)':overall>=PASS-10?'var(--warning)':'var(--danger)';
-  const ringLab=pass?'合格圏に到達':overall>=PASS-10?'合格まであと少し':'基礎固めが必要';
-  const c=2*Math.PI*26,off=c*(1-overall/100);
   const answered=answeredCount();
   const days=Object.keys(store.daily||{}).filter(k=>(store.daily[k]||0)>0).length;
   const mastered=Object.values(store.vm||{}).filter(v=>v>=2).length;
@@ -2737,8 +2742,8 @@ function renderMypage(){
     +'<div class="mp-acqhint">資格は<b>ステップ制</b>です。取得済みにすると次の資格が解除されます。<button class="mp-acqinfo" onclick="if(window.SFQ_PROG)SFQ_PROG.openInfo()">❓ くわしく</button></div>'
     +'</div>'
     +'<div class="sec-label">学習の記録</div>'
-    +'<div class="card"><div class="mp-sumtop"><div class="mp-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--border)" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="'+ringCol+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 32 32)"/></svg><div class="mp-rt" style="color:'+ringCol+'">'+overall+'%</div></div>'
-    +'<div><div class="mp-sumlab">'+ringLab+'</div><div class="mp-sumsub">総合到達度（合格ライン '+PASS+'%）</div></div></div>'
+    +learningSummaryHTML()
+    +'<div class="card">'
     +'<div class="mp-grid">'
     +'<div class="mp-mini"><div class="n">'+answered+'</div><div class="l">解答済み</div></div>'
     +'<div class="mp-mini"><div class="n">🔥'+streak+'</div><div class="l">連続日数</div></div>'

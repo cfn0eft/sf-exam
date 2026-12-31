@@ -1,5 +1,13 @@
 # PROGRESS — 自律改善ループ 実行ログ
 
+## 2026-12-31 改善①②⑤（ローカル、未公開）
+
+利用者の選択に対応し、初学者の本試験合格を目的に保存・学習指標・構造と読込を改善。アカウント別の永続変更キューとトランザクション同期、累計正答率と受験準備目安の分離、補助教材の並列・非同期取得、描画監視の縮小、共通依存生成、実ブラウザー試験を実装した。分岐change/reliability-20261231、基準v230/27fab74。問題ID、取得順、承認制、本人履歴は保持。
+
+最終npm test、test:ui、build、test:e2e成功。E2EはローカルAuth/Firestoreと架空データ、ChromeのPC幅と390px幅で6件／43.0秒。途中の予約フィールド名・試験終了処理・CLI設定領域の不具合を修正後、CLI全体exit 0を確認。詳細はdocs/RELIABILITY.md、docs/VERIFICATION.md、作業フォルダー外側のconsultant-audit-20261231/IMPLEMENTED.md。
+
+次は公開指示時の版数更新、クリーンCI、実機・旧版更新・本番保存の確認。今回は公開／push／本番Firebase変更なし。旧版との混在で同じ保存保護を保証しない。
+
 ## 2026-12-27 v230 資格名と説明文の日本語化（公開準備）
 
 添付の資格一覧で英語表記が残っていた8資格のtitle/short/certName/shortNameと説明文を日本語化。Administrator IIはPlatform アドミニストレーター上級、Developer IIはPlatform デベロッパー上級、JavaScript DeveloperはJavaScript デベロッパー、アーキテクト/コンサルタント系は公式日本語ページの表記に合わせた。製品/分野名として公式日本語名に含まれるPlatform、Data、Identity and Access Management等はそのまま保持。Agentforce スペシャリスト、追加予定のMuleSoft/コンサルタント/複合資格名も日本語表示へ整理した（追加予定のMuleSoft基礎名はアプリ上の日本語訳）。

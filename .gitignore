@@ -8,3 +8,8 @@
 node_modules/
 *-debug.log
 _site/
+
+# Synthetic browser-test outputs
+test-results/
+playwright-report/
+.emulator-config/

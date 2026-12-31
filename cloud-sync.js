@@ -1050,8 +1050,15 @@
       .then(function () {})
       .catch(function (e) { busy(false); setMsg(friendlyErr(e && e.code), 'err'); });
   }
-  function doLogout() {
+  async function doLogout() {
     if (!auth) return;
+    if (progressSync) {
+      var outgoing = progressSync;
+      outgoing.record(window.__getStore ? window.__getStore() : outgoing.snapshot());
+      await Promise.race([outgoing.flush().catch(function () {}), new Promise(function (resolve) { setTimeout(resolve, 1500); })]);
+      if (!outgoing.durable()) { setStatus('未送信データを保存できません。同期を完了してからログアウトしてください。'); return; }
+      outgoing.dispose(); if (progressSync === outgoing) progressSync = null;
+    }
     if (currentUser && currentUser.uid) clearNetworkSessionMark(currentUser.uid);
     if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
     cloudDirty = false; saveRetry = 0;
@@ -1084,6 +1091,8 @@
     out.push('sfq_elective', 'sfq_feedback_pending', 'sfq_fbreply_seen');
     if (uid) {
       out.push('sfq_access_' + uid, 'sfq_force_logout_seen_' + uid, 'sfq_device_id_' + uid);
+      var outboxPrefix = 'sfq-progress-outbox-v1:' + encodeURIComponent(uid) + ':';
+      for (var i = 0; i < localStorage.length; i++) { var key = localStorage.key(i); if (key && key.indexOf(outboxPrefix) === 0) out.push(key); }
       if (window.SFQ_FLIGHT && typeof window.SFQ_FLIGHT.localKeys === 'function') out = out.concat(window.SFQ_FLIGHT.localKeys(uid));
     }
     return out;
@@ -1368,18 +1377,30 @@
 
   function docPayload(store) { return { store: store, name: currentName, email: currentEmail, updated: Date.now() }; }
 
+  var progressSync = null;
+  function startProgressSync(user, data) {
+    if (!window.SFQ_SYNC || !window.SFQ_FIRESTORE_SYNC) throw new Error('保存機能を読み込めません。再読み込みしてください。');
+    if (progressSync) progressSync.dispose();
+    var account = user.uid, name = currentName, email = currentEmail;
+    var client = 'c_' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '_' + Math.random().toString(36).slice(2));
+    var controller = window.SFQ_SYNC.create({ storage: localStorage, uid: account, cert: CERT_KEY, client: client,
+      initial: (data.stores && data.stores[CERT_KEY]) || emptyStore(),
+      receipts: data.stores && data.stores._sfqSync && data.stores._sfqSync[CERT_KEY],
+      getCurrent: function () { return progressSync === controller && currentUser && currentUser.uid === account && window.__getStore ? window.__getStore() : controller.snapshot(); },
+      send: window.SFQ_FIRESTORE_SYNC.transport({db: db, FieldPath: firebase.firestore.FieldPath, uid: account, cert: CERT_KEY, name: name, email: email, core: window.SFQ_SYNC, empty: emptyStore}),
+      onStore: function (store) { if (progressSync !== controller || !currentUser || currentUser.uid !== account) return; window.__setStore(store); cloudDirty = controller.pending().length > 0; if (window.__refreshUI) window.__refreshUI(); },
+      onStatus: function (message) { if (progressSync === controller && currentUser && currentUser.uid === account) setStatus(message); }
+    });
+    progressSync = controller; return controller;
+  }
   function saveCertStore(uid, st) {
-    var ref = db.collection(COLLECTION).doc(uid);
-    var FP = firebase.firestore.FieldPath;
-    return ref.update(new FP('stores', CERT_KEY), st, 'name', currentName, 'email', currentEmail, 'updated', Date.now())
-      .catch(function () {
-        var obj = { stores: {}, name: currentName, email: currentEmail, updated: Date.now() };
-        obj.stores[CERT_KEY] = st;
-        return ref.set(obj, { merge: true });
-      });
+    if (!progressSync || !currentUser || currentUser.uid !== uid) return Promise.reject(new Error('保存先のアカウントを確認できません。'));
+    progressSync.record(st); return progressSync.flush();
   }
 
   function onLogin(user) {
+    if (progressSync) { progressSync.dispose(); progressSync = null; }
+    if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
     window.SFQ_PROGRESS_READY = false;
     window.SFQ_IS_ADMIN = false;
     currentUser = user;
@@ -1397,6 +1418,7 @@
     if (!isAdmin) startAccessWatch(user.uid);
     db.collection(COLLECTION).doc(user.uid).get().then(async function (doc) {
       var data = (doc.exists && doc.data()) || {};
+      if (!currentUser || currentUser.uid !== user.uid) return;
       if (shouldRecordNetwork(isAdmin, data)) recordNetworkVisit(user.uid);
 
       if (!isAdmin) {
@@ -1433,7 +1455,6 @@
       cacheApproval(user.uid);
       recordLogin(user.uid, data);
       startPresence(user.uid);
-      if (!isAdmin) startUserMessaging(user.uid);
 
       if (!window.__setStore) {
         setStatus(''); setMsg(''); if (elPw) elPw.value = '';
@@ -1443,10 +1464,11 @@
 
       setStatus('読込中…');
       var certStore = data.stores && data.stores[CERT_KEY];
+      var sync = startProgressSync(user, data);
       if (certStore) {
-        window.__setStore(certStore);
+        window.__setStore(sync.snapshot());
         if (window.__refreshUI) window.__refreshUI();
-        setStatus('同期済み');
+        setStatus(sync.pending().length ? '端末保存済み・同期待ち' : '同期完了');
       } else {
         var seed = emptyStore();
         try {
@@ -1456,16 +1478,21 @@
           }
         } catch (e) {}
         try { localStorage.setItem(MIGRATE_FLAG, '1'); } catch (e) {}
-        window.__setStore(seed);
+        if (sync.pending().length) seed = sync.snapshot();
+        sync.record(seed); window.__setStore(sync.snapshot());
         if (window.__refreshUI) window.__refreshUI();
         saveCertStore(user.uid, seed).catch(function () {});
-        setStatus('同期済み');
+        setStatus('端末保存済み・同期待ち');
       }
+      if (!isAdmin) startUserMessaging(user.uid);
+      if (sync.pending().length) window.__cloudSave();
       setMsg(''); if (elPw) elPw.value = ''; hideOverlay();
       surfaceReplies(data.fbReplies);
       syncNewsSeen(data);
     }).catch(function (error) {
       try { console.warn('[cloud-sync] progress restore failed', error.code || error.message); } catch (e) {}
+      if (!currentUser || currentUser.uid !== user.uid) return;
+      if (window.__setStore && !progressSync && !error.flightSyncPending) { showLock('error'); return; }
       if (error.flightSyncPending) {
         hideOverlay(); setStatus('機内の履歴は同期待ちです');
         var flightMessage='機内の学習履歴はこの端末に残っています。通信を確認して、もう一度読み込んでください。';
@@ -1487,7 +1514,7 @@
       var acq = {}, lk = {};
       var stores = (data && data.stores) || {};
       Object.keys(stores).forEach(function (slug) {
-        if (slug === NETWORK_STORE_KEY || slug === FLIGHT_STORE_KEY) return;
+        if (slug === NETWORK_STORE_KEY || slug === FLIGHT_STORE_KEY || slug === '_sfqSync') return;
         var s = stores[slug];
         if (s && s.acquiredDate) { acq[slug] = s.acquiredDate; if (s.acqLock) lk[slug] = 1; }
       });
@@ -1623,10 +1650,10 @@
       surfaceReplies(d.fbReplies);
 
       if (d.access && d.access !== 'approved') return;
-      if (cloudDirty) return;
       publishProgress(d);
       if (window.__setStore) {
         var cs = d.stores && d.stores[CERT_KEY];
+        if (cs && progressSync) cs = progressSync.observe(cs, d.stores._sfqSync && d.stores._sfqSync[CERT_KEY]);
         if (cs) {
           try {
             var cur = window.__getStore && window.__getStore();
@@ -2289,7 +2316,8 @@
     if (!currentUser || !db) return;
     if (accessLocked) return;
     if (window.SFQ_PROG && window.SFQ_PROG.restrictedOf(CERT_KEY)) return;
-    setStatus('保存中…');
+    if (!progressSync) return;
+    progressSync.record(window.__getStore ? window.__getStore() : progressSync.snapshot());
     cloudDirty = true;
     if (saveTimer) clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
@@ -2297,16 +2325,25 @@
       var st = window.__getStore ? window.__getStore() : null;
       if (window.SFQ_PROG && window.SFQ_PROG.restrictedOf(CERT_KEY)) { cloudDirty = false; return; }
       if (!st) { cloudDirty = false; return; }
-      saveCertStore(currentUser.uid, st)
-        .then(function () { cloudDirty = false; saveRetry = 0; setStatus('保存済み'); })
+      var owner = progressSync;
+      owner.flush()
+        .then(function () { if (progressSync !== owner) return; cloudDirty = owner.pending().length > 0; saveRetry = 0; })
         .catch(function () {
+          if (progressSync !== owner) return;
           saveRetry = Math.min(saveRetry + 1, 6);
-          setStatus('オフライン（自動で再試行します）');
+          setStatus(owner.durable() ? '端末保存済み・同期を再試行します' : '端末保存と同期に失敗・画面を閉じないでください');
           if (saveTimer) clearTimeout(saveTimer);
           saveTimer = setTimeout(window.__cloudSave, Math.min(30000, 800 * Math.pow(2, saveRetry)));
         });
     }, 800);
   };
+
+  window.addEventListener('online', function () { if (progressSync) window.__cloudSave(); });
+  window.addEventListener('pagehide', function () {
+    if (!progressSync) return;
+    progressSync.record(window.__getStore ? window.__getStore() : progressSync.snapshot());
+    progressSync.flush().catch(function () {});
+  });
 
   window.__cloudSubmitFeedback = function (report) {
     if (!currentUser || !db) return false;
@@ -2698,7 +2735,7 @@
       var entry = { uid: d.id, name: nm, baseName: baseName, displayName: displayName, email: email, updated: data.updated || 0, access: (data.access || 'pending'), req: (data.req || null), maintOk: !!data.maintOk, expiredAt: data.expiredAt || 0, approvedAt: data.approvedAt || 0, elective: (data.elective || ''), notices: (Array.isArray(data.notices) ? data.notices : []), read: (data.read && typeof data.read === 'object' ? data.read : {}), lastLogin: data.lastLogin || 0, lastSeen: data.lastSeen || 0, logins: (Array.isArray(data.logins) ? data.logins : []), netDevices: netPruned.devices, netAccess: netPruned.access, netUpdated: netSource.netUpdated || 0, certs: [] };
       var stores = data.stores;
       if (stores && typeof stores === 'object' && Object.keys(stores).length) {
-        Object.keys(stores).forEach(function (ck) { if (ck !== NETWORK_STORE_KEY && ck !== FLIGHT_STORE_KEY) entry.certs.push({ cert: ck, store: stores[ck] || emptyStore() }); });
+        Object.keys(stores).forEach(function (ck) { if (ck !== NETWORK_STORE_KEY && ck !== FLIGHT_STORE_KEY && ck !== '_sfqSync') entry.certs.push({ cert: ck, store: stores[ck] || emptyStore() }); });
       }
       if (!entry.certs.length && data.store) {
         entry.certs.push({ cert: '(旧)', store: data.store });
@@ -4412,6 +4449,7 @@
         onLogin(user);
       } else {
         if (accountDeleteBusy) return;
+        if (progressSync) { progressSync.dispose(); progressSync = null; }
         if (currentUser && currentUser.uid) clearNetworkSessionMark(currentUser.uid);
         currentDeviceId = '';
         currentUser = null; isAdmin = false;
